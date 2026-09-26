@@ -1,0 +1,56 @@
+// Telemetry records for the Protobuf vs. FlatBuffers benchmark.
+//
+// A table defines a record with typed fields that can be omitted.
+// [Type] defines a variable-length vector of elements of that type.
+// Strings and vectors can be absent (null); numeric scalars default to zero.
+// An enum defines named values with an explicit underlying integer type.
+
+/// Key-value metadata associated with each log or metric.
+table Attribute {
+  key:string;
+  value:string;
+}
+
+/// Stores one telemetry metric.
+table Metric {
+  name:string;
+  value:double;
+
+  /// Metadata associated with this metric.
+  attributes:[Attribute];
+}
+
+/// Severity of a log.
+enum Severity : byte {
+  SEVERITY_UNSPECIFIED = 0,
+  SEVERITY_DEBUG = 1,
+  SEVERITY_INFO = 2,
+  SEVERITY_WARN = 3,
+  SEVERITY_ERROR = 4
+}
+
+/// Stores one log entry.
+table Log {
+  timestamp:ulong;
+  severity:Severity = SEVERITY_UNSPECIFIED;
+  message:string;
+
+  /// Metadata associated with this log entry.
+  attributes:[Attribute];
+}
+
+/// Stores a batch of metrics and logs from a service.
+table TelemetryBatch {
+  batch_id:ulong;
+  service_name:string;
+  timestamp:ulong;
+
+  /// Metrics included in this batch.
+  metrics:[Metric];
+
+  /// Log entries included in this batch.
+  logs:[Log];
+}
+
+// The entry point for reading the serialized telemetry batch.
+root_type TelemetryBatch;
