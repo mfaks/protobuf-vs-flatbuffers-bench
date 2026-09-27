@@ -5,6 +5,8 @@
 // Strings and vectors can be absent (null); numeric scalars default to zero.
 // An enum defines named values with an explicit underlying integer type.
 
+namespace telemetry.flatbuffers;
+
 /// Key-value metadata associated with each log or metric.
 table Attribute {
   key:string;

@@ -7,6 +7,8 @@
 
 syntax = "proto3";
 
+package telemetry.protobuf;
+
 // Key-value metadata associated with each log or metric.
 message Attribute {
   string key = 1;
