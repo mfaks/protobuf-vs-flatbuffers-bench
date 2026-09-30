@@ -28,9 +28,10 @@ add_executable(telemetry_benchmark
     "${CMAKE_CURRENT_BINARY_DIR}/telemetry_generated.h"
     src/telemetry_generator.cpp
     src/protobuf_serializer.cpp
+    src/flatbuffers_serializer.cpp
 )
 
-# Add the Protobuf generated header and .cc file to the target/
+# Add the Protobuf generated header and .cc file to the target,
 protobuf_generate(TARGET telemetry_benchmark APPEND_PATH)
 
 # FlatBuffers generates a header only. Regenerate it when the schema changes.
