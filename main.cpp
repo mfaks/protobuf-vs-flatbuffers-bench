@@ -1,6 +1,6 @@
-#include "src/telemetry_generator.h"
-#include "src/protobuf_serializer.h"
-#include "src/flatbuffers_serializer.h"
+#include "telemetry/telemetry_generator.h"
+#include "serialization/protobuf_serializer.h"
+#include "serialization/flatbuffers_serializer.h"
 #include "telemetry.pb.h"
 #include "telemetry_generated.h"
 

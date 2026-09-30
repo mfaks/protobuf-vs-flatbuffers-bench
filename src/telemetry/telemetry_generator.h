@@ -1,7 +1,7 @@
 #ifndef TELEMETRY_GENERATOR_H
 #define TELEMETRY_GENERATOR_H
 
-#include "telemetry/telemetry.h"
+#include "telemetry.h"
 #include <cstddef>
 
 namespace telemetry {

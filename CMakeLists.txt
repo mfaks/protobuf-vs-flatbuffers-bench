@@ -26,9 +26,9 @@ add_executable(telemetry_benchmark
     main.cpp
     schemas/telemetry.proto
     "${CMAKE_CURRENT_BINARY_DIR}/telemetry_generated.h"
-    src/telemetry_generator.cpp
-    src/protobuf_serializer.cpp
-    src/flatbuffers_serializer.cpp
+    src/telemetry/telemetry_generator.cpp
+    src/serialization/protobuf_serializer.cpp
+    src/serialization/flatbuffers_serializer.cpp
 )
 
 # Add the Protobuf generated header and .cc file to the target,
@@ -43,8 +43,11 @@ add_custom_command(
     VERBATIM
 )
 
-# Add the build directory to the header search paths for generated headers.
-target_include_directories(telemetry_benchmark PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+# Add source headers and generated headers to the header search paths.
+target_include_directories(telemetry_benchmark PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src"
+    "${CMAKE_CURRENT_BINARY_DIR}"
+)
 
 # Link the executable with Protobuf and FlatBuffers.
 target_link_libraries(telemetry_benchmark PRIVATE protobuf::libprotobuf flatbuffers)
