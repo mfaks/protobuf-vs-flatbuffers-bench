@@ -27,6 +27,7 @@ add_executable(telemetry_benchmark
     schemas/telemetry.proto
     "${CMAKE_CURRENT_BINARY_DIR}/telemetry_generated.h"
     src/telemetry_generator.cpp
+    src/protobuf_serializer.cpp
 )
 
 # Add the Protobuf generated header and .cc file to the target/
