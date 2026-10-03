@@ -73,7 +73,7 @@ add_executable(telemetry_benchmark main.cpp)
 target_link_libraries(telemetry_benchmark PRIVATE telemetry_core)
 
 # Keep registrations directly in the executable; benchmark_main supplies main().
-add_executable(telemetry_benchmarks benchmarks/serialization_benchmark.cpp)
+add_executable(telemetry_benchmarks benchmarks/serialization_benchmark.cpp benchmarks/access_benchmark.cpp)
 target_link_libraries(telemetry_benchmarks PRIVATE
     telemetry_core
     benchmark::benchmark_main
