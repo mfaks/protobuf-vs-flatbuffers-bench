@@ -199,5 +199,8 @@ int main()
         return 1;
     }
 
+    // Release Protobuf's global allocations before exiting to ensure Valgrind verifies all heap memory was freed.
+    google::protobuf::ShutdownProtobufLibrary();
+
     return 0;
 }
