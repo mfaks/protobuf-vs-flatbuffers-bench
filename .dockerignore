@@ -1,0 +1,9 @@
+# Generated macOS and Linux build directories.
+/build/
+/build-*/
+
+# Git metadata is not needed in the Docker build context.
+/.git/
+
+# Benchmark results and profiling reports are not needed to build the image.
+/results/

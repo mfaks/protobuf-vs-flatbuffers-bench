@@ -1,1 +1,3 @@
+# Generated macOS and Linux build directories.
 /build/
+/build-*/
