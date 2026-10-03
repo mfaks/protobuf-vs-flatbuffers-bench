@@ -11,7 +11,7 @@ set(CMAKE_CXX_EXTENSIONS OFF) # Use standard C++ mode instead of extensions spec
 # Load the installed Protobuf package's targets and code generation helper.
 find_package(Protobuf CONFIG REQUIRED)
 
-# FlatBuffers documentation recommends building it with it the project for CMake.
+# Build pinned dependencies from source as part of this project.
 include(FetchContent)
 set(FLATBUFFERS_INSTALL OFF CACHE BOOL "Install FlatBuffers")
 FetchContent_Declare(flatbuffers
@@ -22,8 +22,21 @@ FetchContent_Declare(flatbuffers
 )
 FetchContent_MakeAvailable(flatbuffers)
 
-add_executable(telemetry_benchmark
-    main.cpp
+# Only consume the benchmark libraries; disable their tests and install rules.
+set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
+set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+    googlebenchmark
+    GIT_REPOSITORY https://github.com/google/benchmark.git
+    GIT_TAG v1.9.5
+    GIT_SHALLOW TRUE
+    EXCLUDE_FROM_ALL
+)
+FetchContent_MakeAvailable(googlebenchmark)
+
+# Compile common code once, then link it into both executables.
+add_library(telemetry_core STATIC
     schemas/telemetry.proto
     "${CMAKE_CURRENT_BINARY_DIR}/telemetry_generated.h"
     src/telemetry/telemetry_generator.cpp
@@ -31,8 +44,8 @@ add_executable(telemetry_benchmark
     src/serialization/flatbuffers_serializer.cpp
 )
 
-# Add the Protobuf generated header and .cc file to the target,
-protobuf_generate(TARGET telemetry_benchmark APPEND_PATH)
+# Generate Protobuf sources once and compile them into the core library.
+protobuf_generate(TARGET telemetry_core APPEND_PATH)
 
 # FlatBuffers generates a header only. Regenerate it when the schema changes.
 add_custom_command(
@@ -43,11 +56,25 @@ add_custom_command(
     VERBATIM
 )
 
-# Add source headers and generated headers to the header search paths.
-target_include_directories(telemetry_benchmark PRIVATE
+# PUBLIC exposes these include paths to executables linking telemetry_core.
+target_include_directories(telemetry_core PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
     "${CMAKE_CURRENT_BINARY_DIR}"
 )
 
-# Link the executable with Protobuf and FlatBuffers.
-target_link_libraries(telemetry_benchmark PRIVATE protobuf::libprotobuf flatbuffers)
+# Consumers also read generated types, so propagate their dependencies.
+target_link_libraries(telemetry_core PUBLIC
+    protobuf::libprotobuf
+    flatbuffers
+)
+
+# Correctness checks retain the entry point defined in main.cpp.
+add_executable(telemetry_benchmark main.cpp)
+target_link_libraries(telemetry_benchmark PRIVATE telemetry_core)
+
+# Keep registrations directly in the executable; benchmark_main supplies main().
+add_executable(telemetry_benchmarks benchmarks/serialization_benchmark.cpp)
+target_link_libraries(telemetry_benchmarks PRIVATE
+    telemetry_core
+    benchmark::benchmark_main
+)

@@ -8,15 +8,14 @@
 #include <cstdint>
 #include <iostream>
 
-int main()
+bool check_batch(std::size_t metric_count, std::size_t log_count)
 {
-    // Generate one metric and one log.
-    const auto batch = telemetry::generate_batch(1, 1);
+    const auto batch = telemetry::generate_batch(metric_count, log_count);
 
-    // Serialize the batch as Protobuf.
+    // Serialize the batch using Protobuf.
     const auto encoded_protobuf = telemetry::serialize_protobuf(batch);
 
-    // Serialize the batch as FlatBuffers.
+    // Serialize the batch using FlatBuffers.
     const auto encoded_flatbuffers = telemetry::serialize_flatbuffers(batch);
 
     // Parse the Protobuf buffer.
@@ -24,7 +23,7 @@ int main()
     if (!decoded_protobuf.ParseFromString(encoded_protobuf))
     {
         std::cerr << "Failed to parse Protobuf batch\n";
-        return 1;
+        return false;
     }
 
     // Verify the FlatBuffers buffer before reading it.
@@ -32,7 +31,7 @@ int main()
     if (!telemetry::flatbuffers::VerifyTelemetryBatchBuffer(flatbuffers_verifier))
     {
         std::cerr << "Invalid FlatBuffers buffer\n";
-        return 1;
+        return false;
     }
 
     // This view points into encoded_flatbuffers
@@ -47,7 +46,7 @@ int main()
         static_cast<std::size_t>(decoded_protobuf.logs_size()) != batch.logs.size())
     {
         std::cerr << "Protobuf batch does not match the original\n";
-        return 1;
+        return false;
     }
 
     // In the flatbuffer Optional strings and vectors can be null even in a structurally valid buffer.
@@ -61,7 +60,7 @@ int main()
         flatbuffers_view->logs()->size() != batch.logs.size())
     {
         std::cerr << "FlatBuffers batch does not match the original\n";
-        return 1;
+        return false;
     }
 
     // Check metrics and their attributes.
@@ -81,7 +80,7 @@ int main()
             static_cast<std::size_t>(protobuf_metric.attributes_size()) != original.attributes.size())
         {
             std::cerr << "Protobuf metric mismatch at index " << i << '\n';
-            return 1;
+            return false;
         }
 
         // Check FlatBuffers metric fields and attribute count.
@@ -92,7 +91,7 @@ int main()
             flatbuffers_metric->attributes()->size() != original.attributes.size())
         {
             std::cerr << "FlatBuffers metric mismatch at index " << i << '\n';
-            return 1;
+            return false;
         }
 
         // Compare each metric attribute against the original in both formats.
@@ -106,7 +105,7 @@ int main()
                 protobuf_attribute.value() != original_attribute.value)
             {
                 std::cerr << "Protobuf attribute mismatch in metric " << i << " at index " << j << '\n';
-                return 1;
+                return false;
             }
 
             if (!flatbuffers_attribute ||
@@ -116,7 +115,7 @@ int main()
                 flatbuffers_attribute->value()->str() != original_attribute.value)
             {
                 std::cerr << "FlatBuffers attribute mismatch in metric " << i << " at index " << j << '\n';
-                return 1;
+                return false;
             }
         }
     }
@@ -135,7 +134,7 @@ int main()
             static_cast<std::size_t>(protobuf_log.attributes_size()) != original.attributes.size())
         {
             std::cerr << "Protobuf log mismatch at index " << i << '\n';
-            return 1;
+            return false;
         }
 
         // Check FlatBuffers log fields and attribute count.
@@ -147,7 +146,7 @@ int main()
             flatbuffers_log->attributes()->size() != original.attributes.size())
         {
             std::cerr << "FlatBuffers log mismatch at index " << i << '\n';
-            return 1;
+            return false;
         }
 
         // Compare each log attribute against the original in both formats.
@@ -161,7 +160,7 @@ int main()
                 protobuf_attribute.value() != original_attribute.value)
             {
                 std::cerr << "Protobuf attribute mismatch in log " << i << " at index " << j << '\n';
-                return 1;
+                return false;
             }
 
             if (!flatbuffers_attribute ||
@@ -171,7 +170,7 @@ int main()
                 flatbuffers_attribute->value()->str() != original_attribute.value)
             {
                 std::cerr << "FlatBuffers attribute mismatch in log " << i << " at index " << j << '\n';
-                return 1;
+                return false;
             }
         }
     }
@@ -179,8 +178,26 @@ int main()
     // Print payload sizes and record counts.
     std::cout << "Protobuf encoded size: " << encoded_protobuf.size() << " bytes\n";
     std::cout << "FlatBuffers encoded size: " << encoded_flatbuffers.size() << " bytes\n";
-    std::cout << "Protobuf decoded: metrics=" << decoded_protobuf.metrics_size()<< ", logs=" << decoded_protobuf.logs_size() << '\n';
+    std::cout << "Protobuf decoded: metrics=" << decoded_protobuf.metrics_size() << ", logs=" << decoded_protobuf.logs_size() << '\n';
     std::cout << "FlatBuffers read: metrics=" << flatbuffers_view->metrics()->size() << ", logs=" << flatbuffers_view->logs()->size() << '\n';
+
+    // If all checks pass, return true.
+    return true;
+}
+
+int main()
+{
+    // Check benchmark workloads.
+    if (!check_batch(1, 0) ||
+        !check_batch(10, 10) ||
+        !check_batch(100, 500) ||
+        !check_batch(1000, 5000) ||
+        !check_batch(0, 0) ||
+        !check_batch(10, 0) ||
+        !check_batch(0, 10))
+    {
+        return 1;
+    }
 
     return 0;
 }
