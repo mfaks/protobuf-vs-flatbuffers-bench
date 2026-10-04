@@ -48,7 +48,15 @@ FetchContent_Declare(httplib
     GIT_SHALLOW TRUE
     EXCLUDE_FROM_ALL
 )
-FetchContent_MakeAvailable(flatbuffers googlebenchmark httplib)
+set(JSON_BuildTests OFF CACHE BOOL "" FORCE)
+set(JSON_Install OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(nlohmann_json
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG v3.12.0
+    GIT_SHALLOW TRUE
+    EXCLUDE_FROM_ALL
+)
+FetchContent_MakeAvailable(flatbuffers googlebenchmark httplib nlohmann_json)
 
 # FlatBuffers only generates a header so rebuild it when the schema changes.
 add_custom_command(
@@ -96,4 +104,20 @@ add_executable(telemetry_benchmarks
 target_link_libraries(telemetry_benchmarks PRIVATE
     telemetry_core
     benchmark::benchmark_main
+)
+
+# HTTP ingestion server that receives and processes telemetry.
+add_executable(telemetry_server src/server/main.cpp)
+target_link_libraries(telemetry_server PRIVATE
+    telemetry_core
+    httplib::httplib
+    nlohmann_json::nlohmann_json
+)
+
+# Client that checks both ingestion endpoints.
+add_executable(telemetry_client src/client/main.cpp)
+target_link_libraries(telemetry_client PRIVATE
+    telemetry_core
+    httplib::httplib
+    nlohmann_json::nlohmann_json
 )
