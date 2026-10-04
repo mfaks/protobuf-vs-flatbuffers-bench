@@ -1,41 +1,65 @@
-# Require CMake 3.28 or newer.
+# Require CMake 3.28 or newer for EXCLUDE_FROM_ALL in FetchContent_Declare.
 cmake_minimum_required(VERSION 3.28)
-
-# Name the project and enable C++.
 project(TelemetryBenchmark LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 20) # Select C++20.
-set(CMAKE_CXX_STANDARD_REQUIRED ON) # Require the specified C++ standard.
-set(CMAKE_CXX_EXTENSIONS OFF) # Use standard C++ mode instead of extensions specific to the compiler.
+# Require C++20 without compiler extensions.
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Load the installed Protobuf package's targets and code generation helper.
+# Default to Release build.
+set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+
+# Use the Protobuf to obtain protobuf_generate.
 find_package(Protobuf CONFIG REQUIRED)
 
-# Build pinned dependencies from source as part of this project.
+# Download and build the dependencies at pinned versions.
 include(FetchContent)
-set(FLATBUFFERS_INSTALL OFF CACHE BOOL "Install FlatBuffers")
+
+# Disable dependency tests and install rules not required.
+set(FLATBUFFERS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(FLATBUFFERS_INSTALL OFF CACHE BOOL "" FORCE)
+set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
+set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+set(HTTPLIB_INSTALL OFF CACHE BOOL "" FORCE)
+
+# Disable optional httplib TLS and compression support for a consistent build.
+set(HTTPLIB_USE_OPENSSL_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
+set(HTTPLIB_USE_ZLIB_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
+set(HTTPLIB_USE_BROTLI_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
+set(HTTPLIB_USE_ZSTD_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
+
 FetchContent_Declare(flatbuffers
     GIT_REPOSITORY https://github.com/google/flatbuffers.git
     GIT_TAG v25.12.19
     GIT_SHALLOW TRUE
     EXCLUDE_FROM_ALL
 )
-FetchContent_MakeAvailable(flatbuffers)
-
-# Only consume the benchmark libraries; disable their tests and install rules.
-set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
-set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
-set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
-FetchContent_Declare(
-    googlebenchmark
+FetchContent_Declare(googlebenchmark
     GIT_REPOSITORY https://github.com/google/benchmark.git
     GIT_TAG v1.9.5
     GIT_SHALLOW TRUE
     EXCLUDE_FROM_ALL
 )
-FetchContent_MakeAvailable(googlebenchmark)
+FetchContent_Declare(httplib
+    GIT_REPOSITORY https://github.com/yhirose/cpp-httplib.git
+    GIT_TAG v0.59.0
+    GIT_SHALLOW TRUE
+    EXCLUDE_FROM_ALL
+)
+FetchContent_MakeAvailable(flatbuffers googlebenchmark httplib)
 
-# Compile common code once, then link it into both executables.
+# FlatBuffers only generates a header so rebuild it when the schema changes.
+add_custom_command(
+    OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/telemetry_generated.h"
+    COMMAND flatc --cpp -o "${CMAKE_CURRENT_BINARY_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/schemas/telemetry.fbs"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/schemas/telemetry.fbs" flatc
+    COMMENT "Generating C++ from telemetry.fbs"
+    VERBATIM
+)
+
+# Create a static library that is built once and linked into each executable.
 add_library(telemetry_core STATIC
     schemas/telemetry.proto
     "${CMAKE_CURRENT_BINARY_DIR}/telemetry_generated.h"
@@ -45,36 +69,30 @@ add_library(telemetry_core STATIC
     src/serialization/flatbuffers_serializer.cpp
 )
 
-# Generate Protobuf sources once and compile them into the core library.
+# Generate C++ from telemetry.proto and add it to telemetry_core.
 protobuf_generate(TARGET telemetry_core APPEND_PATH)
 
-# FlatBuffers generates a header only. Regenerate it when the schema changes.
-add_custom_command(
-    OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/telemetry_generated.h"
-    COMMAND flatc --cpp -o "${CMAKE_CURRENT_BINARY_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/schemas/telemetry.fbs"
-    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/schemas/telemetry.fbs" flatc
-    COMMENT "Generating C++ from telemetry.fbs"
-    VERBATIM
-)
-
-# PUBLIC exposes these include paths to executables linking telemetry_core.
+# Anything linking telemetry_core can include headers from src/ and the generated headers.
 target_include_directories(telemetry_core PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
     "${CMAKE_CURRENT_BINARY_DIR}"
 )
 
-# Consumers also read generated types, so propagate their dependencies.
+# The generated headers need Protobuf and FlatBuffers so pass them on to anything that links telemetry_core.
 target_link_libraries(telemetry_core PUBLIC
     protobuf::libprotobuf
     flatbuffers
 )
 
-# Correctness checks retain the entry point defined in main.cpp.
+# Runs correctness checks from main.cpp
 add_executable(telemetry_benchmark main.cpp)
 target_link_libraries(telemetry_benchmark PRIVATE telemetry_core)
 
-# Keep registrations directly in the executable; benchmark_main supplies main().
-add_executable(telemetry_benchmarks benchmarks/serialization_benchmark.cpp benchmarks/access_benchmark.cpp)
+# Compile benchmark source files directly into the benchmark executable.
+add_executable(telemetry_benchmarks
+    benchmarks/serialization_benchmark.cpp
+    benchmarks/access_benchmark.cpp
+)
 target_link_libraries(telemetry_benchmarks PRIVATE
     telemetry_core
     benchmark::benchmark_main
