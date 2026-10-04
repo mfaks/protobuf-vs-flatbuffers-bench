@@ -1,6 +1,5 @@
 #include "flatbuffers_serializer.h"
 #include "telemetry_generated.h"
-#include "flatbuffers/flatbuffers.h"
 
 #include <vector>
 
@@ -54,8 +53,10 @@ namespace telemetry
             {
                 const auto key = builder.CreateString(attribute.key);
                 const auto value = builder.CreateString(attribute.value);
+
                 attributes.push_back(flatbuffers::CreateAttribute(builder, key, value));
             }
+
             const auto attributes_vector = builder.CreateVector(attributes);
             logs.push_back(flatbuffers::CreateLog(builder, timestamp, severity, message, attributes_vector));
         }

@@ -5,23 +5,25 @@
 #include <cstdint>
 #include <vector>
 
-// Default member initializers give numeric fields zero values and severity its explicit default.
-
-namespace telemetry {
-
-    struct Attribute {
+// Shared telemetry model. Numbers default to zero and severity defaults to SEVERITY_UNSPECIFIED.
+namespace telemetry
+{
+    struct Attribute
+    {
         std::string key;
         std::string value;
     };
 
-    struct Metric {
+    struct Metric
+    {
         std::string name;
         double value{};
         std::vector<Attribute> attributes;
     };
 
     // A scoped enum keeps enumerator names within Severity and prevents implicit conversion to integers.
-    enum class Severity {
+    enum class Severity
+    {
         SEVERITY_UNSPECIFIED = 0,
         SEVERITY_DEBUG = 1,
         SEVERITY_INFO = 2,
@@ -29,14 +31,16 @@ namespace telemetry {
         SEVERITY_ERROR = 4,
     };
 
-    struct Log {
+    struct Log
+    {
         std::uint64_t timestamp{};
         Severity severity{Severity::SEVERITY_UNSPECIFIED};
         std::string message;
         std::vector<Attribute> attributes;
     };
 
-    struct TelemetryBatch {
+    struct TelemetryBatch
+    {
         std::uint64_t batch_id{};
         std::string service_name;
         std::uint64_t timestamp{};

@@ -4,9 +4,10 @@
 #include "telemetry/telemetry.h"
 #include <string>
 
-namespace telemetry {
+namespace telemetry
+{
     // Return Protobuf binary bytes; throw std::runtime_error if serialization fails.
-    std::string serialize_protobuf(const TelemetryBatch& batch);
+    std::string serialize_protobuf(const TelemetryBatch &batch);
 }
 
 #endif // PROTOBUF_SERIALIZER_H

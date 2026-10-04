@@ -1,15 +1,18 @@
 #include "telemetry_generator.h"
 
-namespace telemetry {
-    TelemetryBatch generate_batch(std::size_t metric_count, std::size_t log_count) {
+namespace telemetry
+{
+    TelemetryBatch generate_batch(std::size_t metric_count, std::size_t log_count)
+    {
         TelemetryBatch batch{};
         batch.batch_id = 1;
         batch.service_name = "benchmark-service";
         batch.timestamp = 1767225600; // January 1, 2026, 00:00:00 UTC.
 
-        // Reserve space for metrics to avoid reallocations while filling the batch
+        // Reserve space for metrics to avoid reallocations while filling the batch.
         batch.metrics.reserve(metric_count);
-        for (std::size_t i = 0; i < metric_count; i++) {
+        for (std::size_t i = 0; i < metric_count; i++)
+        {
             Metric metric{};
             metric.name = "metric_" + std::to_string(i);
             metric.value = static_cast<double>(i);
@@ -17,9 +20,10 @@ namespace telemetry {
             batch.metrics.push_back(metric);
         }
 
-        // Reserve space for logs to avoid reallocations while filling the batch
+        // Reserve space for logs to avoid reallocations while filling the batch.
         batch.logs.reserve(log_count);
-        for (std::size_t i = 0; i < log_count; i++) {
+        for (std::size_t i = 0; i < log_count; i++)
+        {
             Log log{};
             log.timestamp = batch.timestamp + i;
             log.severity = Severity::SEVERITY_INFO;

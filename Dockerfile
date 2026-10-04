@@ -1,4 +1,4 @@
-# Use the latest stable Alpine Linux version.
+# Pin the Alpine Linux version for lightweight reproducible builds.
 FROM alpine:3.24.2
 
 # Install build tools, Protobuf, and memory profiling tools without keeping the package cache.
@@ -11,7 +11,7 @@ RUN apk add --no-cache \
     valgrind \
     valgrind-scripts
 
-# Use an explicit working directory for project commands.
+# Use a working directory for project commands.
 WORKDIR /workspace
 
 # Run sh by default when the container starts.
