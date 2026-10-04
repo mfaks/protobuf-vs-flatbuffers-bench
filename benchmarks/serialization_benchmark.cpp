@@ -10,7 +10,7 @@
 namespace
 {
     // Measure Protobuf encoding time including memory allocation and cleanup.
-    void BM_EncodeProtobuf(benchmark::State& state)
+    void BM_EncodeProtobuf(benchmark::State &state)
     {
         // Generate input before the benchmark loop to exclude generation time.
         const auto batch = telemetry::generate_batch(
@@ -27,7 +27,7 @@ namespace
             auto encoded = telemetry::serialize_protobuf(batch);
 
             // Keep output visible to the compiler to help preserve encoding work.
-            auto* data = encoded.data();
+            auto *data = encoded.data();
             auto size = encoded.size();
             benchmark::DoNotOptimize(data);
             benchmark::DoNotOptimize(size);
@@ -45,7 +45,7 @@ namespace
     }
 
     // Measure FlatBuffers encoding time including the output copy and cleanup.
-    void BM_EncodeFlatbuffer(benchmark::State& state)
+    void BM_EncodeFlatBuffers(benchmark::State &state)
     {
         // Generate input before the benchmark loop to exclude generation time.
         const auto batch = telemetry::generate_batch(
@@ -62,7 +62,7 @@ namespace
             auto encoded = telemetry::serialize_flatbuffers(batch);
 
             // Keep output visible to the compiler to help preserve encoding work.
-            auto* data = encoded.data();
+            auto *data = encoded.data();
             auto size = encoded.size();
             benchmark::DoNotOptimize(data);
             benchmark::DoNotOptimize(size);
@@ -82,6 +82,6 @@ namespace
     BENCHMARK(BM_EncodeProtobuf)
         ->Apply(workloads);
 
-    BENCHMARK(BM_EncodeFlatbuffer)
+    BENCHMARK(BM_EncodeFlatBuffers)
         ->Apply(workloads);
 } // namespace

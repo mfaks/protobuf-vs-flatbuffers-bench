@@ -1,202 +1,57 @@
 #include "workloads.h"
 #include "telemetry/telemetry_generator.h"
+#include "telemetry/telemetry_processing.h"
 #include "serialization/protobuf_serializer.h"
 #include "serialization/flatbuffers_serializer.h"
 #include "telemetry.pb.h"
 #include "telemetry_generated.h"
 
 #include <benchmark/benchmark.h>
-#include <flatbuffers/verifier.h>
 
-#include <cstddef>
 #include <cstdint>
-#include <string_view>
 
 namespace
 {
-    // Store sums for correctness checks and to help prevent reads from being optimized away.
-    struct ReadResult
-    {
-        std::uint64_t integer_sum = 0;
-        void add(std::uint64_t field)
-        {
-            integer_sum += field;
-        }
+    using telemetry::ReadResult;
 
-        double metric_sum = 0.0;
-        void add_metric(double value)
-        {
-            metric_sum += value;
-        }
-
-        std::uint64_t string_byte_sum = 0;
-        void add_text(std::string_view text)
-        {
-            add(text.size());
-            for (unsigned char character : text)
-            {
-                string_byte_sum += character;
-            }
-        }
-
-        // Compare read summaries outside timing with equality operator to check for differences in results.
-        bool operator==(const ReadResult &) const = default;
-    };
-
-    // Read original telemetry before timing to calculate the expected summary.
-    // Note: Full selects every field while partial reads select the batch ID and first metric value.
-    template <bool Full>
-    ReadResult read_batch(const telemetry::TelemetryBatch &batch)
+    // Partial reads take only the batch ID and the first metric value (zero if there are no metrics).
+    ReadResult read_partial(const telemetry::TelemetryBatch &batch)
     {
         ReadResult result;
-        result.add(batch.batch_id);
-        if constexpr (!Full)
-        {
-            // Use zero as the default value when the batch has no first metric to read.
-            result.add_metric(batch.metrics.empty() ? 0.0 : batch.metrics.front().value);
-        }
-        else
-        {
-            result.add_text(batch.service_name);
-            result.add(batch.timestamp);
-            result.add(batch.metrics.size());
-            for (const auto &metric : batch.metrics)
-            {
-                result.add_text(metric.name);
-                result.add_metric(metric.value);
-                result.add(metric.attributes.size());
-                for (const auto &attribute : metric.attributes)
-                {
-                    result.add_text(attribute.key);
-                    result.add_text(attribute.value);
-                }
-            }
-            result.add(batch.logs.size());
-            for (const auto &log : batch.logs)
-            {
-                result.add(log.timestamp);
-                result.add(static_cast<std::uint64_t>(log.severity));
-                result.add_text(log.message);
-                result.add(log.attributes.size());
-                for (const auto &attribute : log.attributes)
-                {
-                    result.add_text(attribute.key);
-                    result.add_text(attribute.value);
-                }
-            }
-        }
+        result.integer_sum = batch.batch_id;
+        result.metric_sum = batch.metrics.empty() ? 0.0 : batch.metrics.front().value;
         return result;
     }
 
-    // Read selected Protobuf fields and take the sum of their values without copying strings.
-    template <bool Full>
-    ReadResult read_batch(const telemetry::protobuf::TelemetryBatch &batch)
+    ReadResult read_partial(const telemetry::protobuf::TelemetryBatch &batch)
     {
         ReadResult result;
-        result.add(batch.batch_id());
-        if constexpr (!Full)
-        {
-            // Use zero as the default value when the batch has no first metric to read.
-            result.add_metric(batch.metrics_size() == 0 ? 0.0 : batch.metrics(0).value());
-        }
-        else
-        {
-            result.add_text(batch.service_name());
-            result.add(batch.timestamp());
-            result.add(batch.metrics_size());
-            for (const auto &metric : batch.metrics())
-            {
-                result.add_text(metric.name());
-                result.add_metric(metric.value());
-                result.add(metric.attributes_size());
-                for (const auto &attribute : metric.attributes())
-                {
-                    result.add_text(attribute.key());
-                    result.add_text(attribute.value());
-                }
-            }
-            result.add(batch.logs_size());
-            for (const auto &log : batch.logs())
-            {
-                result.add(log.timestamp());
-                result.add(static_cast<std::uint64_t>(log.severity()));
-                result.add_text(log.message());
-                result.add(log.attributes_size());
-                for (const auto &attribute : log.attributes())
-                {
-                    result.add_text(attribute.key());
-                    result.add_text(attribute.value());
-                }
-            }
-        }
+        result.integer_sum = batch.batch_id();
+        result.metric_sum = batch.metrics_size() == 0 ? 0.0 : batch.metrics(0).value();
         return result;
     }
 
-    // Helper to view string bytes without copying and treat missing strings as empty.
-    std::string_view text_view(const flatbuffers::String *text)
-    {
-        // Return an empty view if the string is missing.
-        return text ? std::string_view(text->data(), text->size()) : std::string_view{};
-    }
-
-    // Read selected FlatBuffers fields and sum their values without copying strings.
-    template <bool Full>
-    ReadResult read_batch(const telemetry::flatbuffers::TelemetryBatch &batch)
+    ReadResult read_partial(const telemetry::flatbuffers::TelemetryBatch &batch)
     {
         ReadResult result;
-        result.add(batch.batch_id());
+        result.integer_sum = batch.batch_id();
         const auto *metrics = batch.metrics();
-        if constexpr (!Full)
+        result.metric_sum = metrics && metrics->size() > 0 ? metrics->Get(0)->value() : 0.0;
+        return result;
+    }
+
+    // Full reads use process_batch, which reads every field without copying strings.
+    template <bool Full, typename Batch>
+    ReadResult read_batch(const Batch &batch)
+    {
+        if constexpr (Full)
         {
-            // Use zero if the metrics vector is missing or empty.
-            result.add_metric(metrics && metrics->size() > 0 ? metrics->Get(0)->value() : 0.0);
+            return telemetry::process_batch(batch);
         }
         else
         {
-            result.add_text(text_view(batch.service_name()));
-            result.add(batch.timestamp());
-            result.add(metrics ? metrics->size() : 0);
-            if (metrics)
-            {
-                for (const auto *metric : *metrics)
-                {
-                    result.add_text(text_view(metric->name()));
-                    result.add_metric(metric->value());
-                    const auto *attributes = metric->attributes();
-                    result.add(attributes ? attributes->size() : 0);
-                    if (attributes)
-                    {
-                        for (const auto *attribute : *attributes)
-                        {
-                            result.add_text(text_view(attribute->key()));
-                            result.add_text(text_view(attribute->value()));
-                        }
-                    }
-                }
-            }
-            const auto *logs = batch.logs();
-            result.add(logs ? logs->size() : 0);
-            if (logs)
-            {
-                for (const auto *log : *logs)
-                {
-                    result.add(log->timestamp());
-                    result.add(static_cast<std::uint64_t>(log->severity()));
-                    result.add_text(text_view(log->message()));
-                    const auto *attributes = log->attributes();
-                    result.add(attributes ? attributes->size() : 0);
-                    if (attributes)
-                    {
-                        for (const auto *attribute : *attributes)
-                        {
-                            result.add_text(text_view(attribute->key()));
-                            result.add_text(text_view(attribute->value()));
-                        }
-                    }
-                }
-            }
+            return read_partial(batch);
         }
-        return result;
     }
 
     // Measure Protobuf read time including message parsing and cleanup.
