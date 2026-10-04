@@ -1,4 +1,5 @@
 #include "telemetry/telemetry_generator.h"
+#include "telemetry/telemetry_processing.h"
 #include "serialization/protobuf_serializer.h"
 #include "serialization/flatbuffers_serializer.h"
 #include "telemetry.pb.h"
@@ -36,6 +37,15 @@ bool check_batch(std::size_t metric_count, std::size_t log_count)
 
     // This view points into encoded_flatbuffers
     const auto *flatbuffers_view = telemetry::flatbuffers::GetTelemetryBatch(encoded_flatbuffers.data());
+
+    // Compare processing summaries against the original batch for every workload.
+    const auto expected = telemetry::process_batch(batch);
+    if (telemetry::process_batch(decoded_protobuf) != expected ||
+        telemetry::process_batch(*flatbuffers_view) != expected)
+    {
+        std::cerr << "Processing summary does not match the original batch\n";
+        return false;
+    }
 
     // Check metadata and record counts for both formats.
     // Note: Protobuf counts are int so they are cast to match C++ vectors' size type.

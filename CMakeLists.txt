@@ -40,6 +40,7 @@ add_library(telemetry_core STATIC
     schemas/telemetry.proto
     "${CMAKE_CURRENT_BINARY_DIR}/telemetry_generated.h"
     src/telemetry/telemetry_generator.cpp
+    src/telemetry/telemetry_processing.cpp
     src/serialization/protobuf_serializer.cpp
     src/serialization/flatbuffers_serializer.cpp
 )
