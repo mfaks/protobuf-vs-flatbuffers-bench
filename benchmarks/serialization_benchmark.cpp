@@ -1,87 +1,48 @@
-#include "workloads.h"
-#include "telemetry/telemetry_generator.h"
-#include "serialization/protobuf_serializer.h"
 #include "serialization/flatbuffers_serializer.h"
+#include "serialization/protobuf_serializer.h"
+#include "telemetry/telemetry_generator.h"
+#include "workloads.h"
 
 #include <benchmark/benchmark.h>
+
 #include <cstddef>
 #include <cstdint>
 
 namespace
 {
-    // Measure Protobuf encoding time including memory allocation and cleanup.
-    void BM_EncodeProtobuf(benchmark::State &state)
+    // The timed loop includes serialization, allocation, and cleanup.
+    template <typename Encode> void BM_Encode(benchmark::State& state, Encode encode)
     {
         // Generate input before the benchmark loop to exclude generation time.
         const auto batch = telemetry::generate_batch(
-            static_cast<std::size_t>(state.range(0)), // Metric count.
-            static_cast<std::size_t>(state.range(1))  // Log count.
+            static_cast<std::size_t>(state.range(0)), static_cast<std::size_t>(state.range(1))
         );
 
-        // Serialize a sample before timing to determine the payload size.
-        const auto encoded_sample = telemetry::serialize_protobuf(batch);
+        // The sample gives the payload size without an extra encode in the timed loop.
+        const auto encoded_sample = encode(batch);
 
-        // Encode one batch per iteration including memory allocation and cleanup.
         for (auto _ : state)
         {
-            auto encoded = telemetry::serialize_protobuf(batch);
+            auto encoded = encode(batch);
 
-            // Keep output visible to the compiler to help preserve encoding work.
-            auto *data = encoded.data();
+            // DoNotOptimize and ClobberMemory prevent dead-code removal of serialization.
+            auto* data = encoded.data();
             auto size = encoded.size();
             benchmark::DoNotOptimize(data);
             benchmark::DoNotOptimize(size);
             benchmark::ClobberMemory();
         }
 
-        // Report serialized bytes per batch after timing to exclude reporting work.
+        // Report counters after the timed loop to exclude their cost from the measurement.
         state.counters["payload_bytes"] = static_cast<double>(encoded_sample.size());
-
-        // Count completed batches so Google Benchmark reports batches per second.
         state.SetItemsProcessed(state.iterations());
-
-        // Count output bytes so Google Benchmark reports bytes produced per second.
         state.SetBytesProcessed(state.iterations() * static_cast<std::int64_t>(encoded_sample.size()));
     }
 
-    // Measure FlatBuffers encoding time including the output copy and cleanup.
-    void BM_EncodeFlatBuffers(benchmark::State &state)
-    {
-        // Generate input before the benchmark loop to exclude generation time.
-        const auto batch = telemetry::generate_batch(
-            static_cast<std::size_t>(state.range(0)), // Metric count.
-            static_cast<std::size_t>(state.range(1))  // Log count.
-        );
+    // Each registration below binds one serializer to BM_Encode and gives the case a name.
+    BENCHMARK_CAPTURE(BM_Encode, Protobuf, telemetry::serialize_protobuf)->Name("BM_EncodeProtobuf")->Apply(workloads);
 
-        // Serialize a sample before timing to determine the payload size.
-        const auto encoded_sample = telemetry::serialize_flatbuffers(batch);
-
-        // Encode one batch per iteration including the output string copy and cleanup.
-        for (auto _ : state)
-        {
-            auto encoded = telemetry::serialize_flatbuffers(batch);
-
-            // Keep output visible to the compiler to help preserve encoding work.
-            auto *data = encoded.data();
-            auto size = encoded.size();
-            benchmark::DoNotOptimize(data);
-            benchmark::DoNotOptimize(size);
-            benchmark::ClobberMemory();
-        }
-
-        // Report serialized bytes per batch after timing to exclude reporting work.
-        state.counters["payload_bytes"] = static_cast<double>(encoded_sample.size());
-
-        // Count completed batches so Google Benchmark reports batches per second.
-        state.SetItemsProcessed(state.iterations());
-
-        // Count output bytes so Google Benchmark reports bytes produced per second.
-        state.SetBytesProcessed(state.iterations() * static_cast<std::int64_t>(encoded_sample.size()));
-    }
-
-    BENCHMARK(BM_EncodeProtobuf)
-        ->Apply(workloads);
-
-    BENCHMARK(BM_EncodeFlatBuffers)
+    BENCHMARK_CAPTURE(BM_Encode, FlatBuffers, telemetry::serialize_flatbuffers)
+        ->Name("BM_EncodeFlatBuffers")
         ->Apply(workloads);
 } // namespace
