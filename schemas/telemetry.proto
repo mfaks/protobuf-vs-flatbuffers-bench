@@ -1,30 +1,20 @@
-// Telemetry records for the Protobuf vs. FlatBuffers benchmark.
-//
-// A message defines a record with typed fields.
-// Each field number identifies that field in the binary encoding.
-// "repeated" defines an ordered collection of zero or more values.
-// An enum defines named numeric values.
-
+// This schema matches the FlatBuffers schema in schemas/telemetry.fbs.
+// The two schemas are kept the same for fair benchmarking.
 syntax = "proto3";
 
 package telemetry.protobuf;
 
-// Key-value metadata associated with each log or metric.
 message Attribute {
   string key = 1;
   string value = 2;
 }
 
-// Stores one telemetry metric.
 message Metric {
   string name = 1;
   double value = 2;
-
-  // Metadata associated with this metric.
   repeated Attribute attributes = 3;
 }
 
-// Severity of a log.
 enum Severity {
   SEVERITY_UNSPECIFIED = 0;
   SEVERITY_DEBUG = 1;
@@ -33,25 +23,17 @@ enum Severity {
   SEVERITY_ERROR = 4;
 }
 
-// Stores one log entry.
 message Log {
   uint64 timestamp = 1;
   Severity severity = 2;
   string message = 3;
-
-  // Metadata associated with this log entry.
   repeated Attribute attributes = 4;
 }
 
-// Stores a batch of metrics and logs from a service.
 message TelemetryBatch {
   uint64 batch_id = 1;
   string service_name = 2;
   uint64 timestamp = 3;
-
-  // Metrics included in this batch.
   repeated Metric metrics = 4;
-
-  // Log entries included in this batch.
   repeated Log logs = 5;
 }

@@ -1,0 +1,28 @@
+---
+Language: Cpp
+# Based on LLVM with adjustments to match existing 4-space indent and Allman braces
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+BreakBeforeBraces: Allman
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortBlocksOnASingleLine: false
+IndentCaseLabels: true
+ColumnLimit: 120
+AlignAfterOpenBracket: BlockIndent
+AlignOperands: Align
+AlignTrailingComments: true
+NamespaceIndentation: All
+BinPackArguments: true
+BinPackParameters: false
+AllowAllParametersOfDeclarationOnNextLine: false
+AllowAllArgumentsOnNextLine: true
+SpaceBeforeParens: ControlStatements
+PointerAlignment: Left
+ReferenceAlignment: Pointer
+SortIncludes: true
+IncludeBlocks: Preserve
+InsertNewlineAtEOF: true

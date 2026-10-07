@@ -1,11 +1,10 @@
 #ifndef TELEMETRY_H
 #define TELEMETRY_H
 
-#include <string>
 #include <cstdint>
+#include <string>
 #include <vector>
 
-// Shared telemetry model. Numbers default to zero and severity defaults to SEVERITY_UNSPECIFIED.
 namespace telemetry
 {
     struct Attribute
@@ -21,7 +20,6 @@ namespace telemetry
         std::vector<Attribute> attributes;
     };
 
-    // A scoped enum keeps enumerator names within Severity and prevents implicit conversion to integers.
     enum class Severity
     {
         SEVERITY_UNSPECIFIED = 0,
@@ -47,6 +45,6 @@ namespace telemetry
         std::vector<Metric> metrics;
         std::vector<Log> logs;
     };
-}
+} // namespace telemetry
 
-#endif // TELEMETRY_H
+#endif

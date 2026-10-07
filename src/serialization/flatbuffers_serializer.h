@@ -6,8 +6,7 @@
 
 namespace telemetry
 {
-    // Return FlatBuffers binary bytes.
-    std::string serialize_flatbuffers(const TelemetryBatch &batch);
+    std::string serialize_flatbuffers(const TelemetryBatch& batch);
 }
 
-#endif // FLATBUFFERS_SERIALIZER_H
+#endif

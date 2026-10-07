@@ -3,15 +3,11 @@
 
 #include <benchmark/benchmark.h>
 
-// Register four workloads: tiny, small, medium, and large.
-// Arguments: {metric count, log count}.
-inline void workloads(benchmark::Benchmark *benchmark)
+// Applies the standard workload sizes to a benchmark.
+// Each argument pair sets the metric count and the log count.
+inline void workloads(benchmark::Benchmark* benchmark)
 {
-    benchmark
-        ->Args({1, 0})
-        ->Args({10, 10})
-        ->Args({100, 500})
-        ->Args({1000, 5000});
+    benchmark->Args({1, 0})->Args({10, 10})->Args({100, 500})->Args({1000, 5000});
 }
 
-#endif // WORKLOADS_H
+#endif

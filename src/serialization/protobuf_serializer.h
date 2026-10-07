@@ -6,8 +6,7 @@
 
 namespace telemetry
 {
-    // Return Protobuf binary bytes; throw std::runtime_error if serialization fails.
-    std::string serialize_protobuf(const TelemetryBatch &batch);
-}
+    std::string serialize_protobuf(const TelemetryBatch& batch);
+} // namespace telemetry
 
-#endif // PROTOBUF_SERIALIZER_H
+#endif
