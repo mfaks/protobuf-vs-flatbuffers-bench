@@ -83,7 +83,8 @@ run_massif() {
         do
             name="$bench-$(echo "$size" | tr / -)"
             echo "Profiling $name"
-            valgrind --tool=massif \
+            # Google Benchmark re-executes itself to disable ASLR. Follow it, or Massif writes no profile.
+            valgrind --tool=massif --trace-children=yes \
                 --massif-out-file="results/massif-$name-$STAMP.out" \
                 ./build-valgrind/telemetry_benchmarks \
                 --benchmark_filter="^$bench/$size\$" --benchmark_min_time=0.01s \
