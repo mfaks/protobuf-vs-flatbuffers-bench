@@ -87,7 +87,8 @@ namespace
 
     // This benchmark measures a FlatBuffers read.
     // The read has no parse step and no copy.
-    template <bool Full> void BM_ReadFlatBuffers(benchmark::State& state)
+    // Verify=true verifies the buffer in each iteration like a server does for untrusted input.
+    template <bool Full, bool Verify = false> void BM_ReadFlatBuffers(benchmark::State& state)
     {
         const auto batch = telemetry::generate_batch(state.range(0), state.range(1));
         const auto encoded = telemetry::serialize_flatbuffers(batch);
@@ -116,6 +117,15 @@ namespace
         for (auto _ : state)
         {
             benchmark::DoNotOptimize(data);
+            if constexpr (Verify)
+            {
+                flatbuffers::Verifier timed_verifier(data, size);
+                if (!telemetry::flatbuffers::VerifyTelemetryBatchBuffer(timed_verifier))
+                {
+                    state.SkipWithError("Invalid FlatBuffers batch");
+                    break;
+                }
+            }
             auto* root = telemetry::flatbuffers::GetTelemetryBatch(data);
             auto result = read_batch<Full>(*root);
             benchmark::DoNotOptimize(result);
@@ -126,7 +136,7 @@ namespace
         state.SetItemsProcessed(state.iterations());
     }
 
-    // The template argument Full selects the read mode for all four benchmarks below.
+    // The template argument Full selects the read mode for the benchmarks below.
     // Full=false selects a partial read. Full=true selects a full read.
     BENCHMARK_TEMPLATE(BM_ReadProtobuf, false)->Name("BM_ParseAndReadPartialProtobuf")->Apply(workloads);
 
@@ -135,4 +145,6 @@ namespace
     BENCHMARK_TEMPLATE(BM_ReadProtobuf, true)->Name("BM_ParseAndReadFullProtobuf")->Apply(workloads);
 
     BENCHMARK_TEMPLATE(BM_ReadFlatBuffers, true)->Name("BM_ReadFullFlatBuffers")->Apply(workloads);
+
+    BENCHMARK_TEMPLATE(BM_ReadFlatBuffers, true, true)->Name("BM_VerifyAndReadFullFlatBuffers")->Apply(workloads);
 } // namespace

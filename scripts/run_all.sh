@@ -51,6 +51,7 @@ run_benchmarks() {
         date
         uname -a
         cc --version 2>/dev/null | head -1
+        protoc --version 2>/dev/null || true
         grep -m1 "model name" /proc/cpuinfo 2>/dev/null || \
             sysctl -n machdep.cpu.brand_string 2>/dev/null || true
     } > "results/env-$STAMP.txt"
