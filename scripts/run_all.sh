@@ -75,18 +75,22 @@ run_valgrind() {
 
 # This step uses the build-valgrind directory from run_valgrind.
 run_massif() {
-    echo "== Massif heap profiles (medium workload, 100 metrics / 500 logs) =="
-    for bench in BM_EncodeProtobuf BM_EncodeFlatBuffers \
-                 BM_ParseAndReadFullProtobuf BM_ReadFullFlatBuffers
+    echo "== Massif heap profiles (all workloads) =="
+    for size in 1/0 10/10 100/500 1000/5000
     do
-        echo "Profiling $bench"
-        valgrind --tool=massif --stacks=yes \
-            --massif-out-file="results/massif-$bench-$STAMP.out" \
-            ./build-valgrind/telemetry_benchmarks \
-            --benchmark_filter="^$bench/100/500\$" --benchmark_min_time=0.01s \
-            > /dev/null
-        ms_print "results/massif-$bench-$STAMP.out" \
-            > "results/massif-$bench-$STAMP.txt"
+        for bench in BM_EncodeProtobuf BM_EncodeFlatBuffers \
+                     BM_ParseAndReadFullProtobuf BM_ReadFullFlatBuffers
+        do
+            name="$bench-$(echo "$size" | tr / -)"
+            echo "Profiling $name"
+            valgrind --tool=massif \
+                --massif-out-file="results/massif-$name-$STAMP.out" \
+                ./build-valgrind/telemetry_benchmarks \
+                --benchmark_filter="^$bench/$size\$" --benchmark_min_time=0.01s \
+                > /dev/null
+            ms_print "results/massif-$name-$STAMP.out" \
+                > "results/massif-$name-$STAMP.txt"
+        done
     done
 }
 
