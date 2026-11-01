@@ -16,7 +16,7 @@ PORT=${PORT:-8091}
 STAMP=$(date +%Y%m%d-%H%M%S)
 mkdir -p results
 
-# Build the Release targets into the build directory. Later steps use this directory.
+# Build the Release targets into the build directory.
 build() {
     echo "== Building (Release, $JOBS job(s)) =="
     cmake -S . -B build -DCMAKE_BUILD_TYPE=Release > /dev/null
@@ -69,7 +69,7 @@ run_valgrind() {
     cmake -S . -B build-valgrind -DCMAKE_BUILD_TYPE=Debug > /dev/null
     cmake --build build-valgrind --parallel "$JOBS" > /dev/null
     valgrind --leak-check=full --error-exitcode=1 \
-        ./build-valgrind/telemetry_benchmark > "results/valgrind-$STAMP.log"
+        ./build-valgrind/telemetry_benchmark > "results/valgrind-$STAMP.log" 2>&1
     tail -4 "results/valgrind-$STAMP.log"
 }
 
@@ -95,11 +95,11 @@ then
     for arg in "$@"
     do
         case $arg in
-            checks) build && run_checks ;;
-            benchmarks) build && run_benchmarks ;;
+            checks) build; run_checks ;;
+            benchmarks) build; run_benchmarks ;;
             valgrind) run_valgrind ;;
             # The massif step needs the Debug build from the valgrind step.
-            massif) run_valgrind && run_massif ;;
+            massif) run_valgrind; run_massif ;;
             *) echo "Unknown option: $arg"; exit 1 ;;
         esac
     done
