@@ -9,7 +9,12 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
 
-find_package(Protobuf REQUIRED)
+# Prefer Protobuf's own CMake config. It links the Abseil libraries that Debug builds need.
+# Older packages without a config (such as Ubuntu's) fall back to the CMake module.
+find_package(Protobuf CONFIG)
+if(NOT Protobuf_FOUND)
+    find_package(Protobuf REQUIRED)
+endif()
 
 include(FetchContent)
 
