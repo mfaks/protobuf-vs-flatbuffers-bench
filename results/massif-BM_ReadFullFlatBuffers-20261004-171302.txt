@@ -1,0 +1,544 @@
+--------------------------------------------------------------------------------
+Command:            ./build-linux-valgrind/telemetry_benchmarks --benchmark_filter=^BM_ReadFullFlatBuffers/100/500$ --benchmark_min_time=0.01s
+Massif arguments:   --stacks=yes --massif-out-file=results/massif-BM_ReadFullFlatBuffers-20261004-171302.out
+ms_print arguments: results/massif-BM_ReadFullFlatBuffers-20261004-171302.out
+--------------------------------------------------------------------------------
+
+
+    KB
+330.1^               #                                                        
+     |               #                                                        
+     |               #                                                        
+     |               #                                                        
+     |               #                                                        
+     |               #                                                        
+     |               # :: :::::::::::::::::::::::::::::::@:::::@:::::@::::::@ 
+     |               # :: ::: :::::::::::::::::::::::::::@:::::@:::::@::::::@ 
+     |               #::::::: :::::::::::::::::::::::::::@:::::@:::::@::::::@ 
+     |               #::::::: :::::::::::::::::::::::::::@:::::@:::::@::::::@ 
+     |               #::::::: :::::::::::::::::::::::::::@:::::@:::::@::::::@ 
+     |               #::::::: :::::::::::::::::::::::::::@:::::@:::::@::::::@ 
+     |               #::::::: :::::::::::::::::::::::::::@:::::@:::::@::::::@ 
+     |               #::::::: :::::::::::::::::::::::::::@:::::@:::::@::::::@ 
+     |              @#::::::: :::::::::::::::::::::::::::@:::::@:::::@::::::@ 
+     |             :@#::::::: :::::::::::::::::::::::::::@:::::@:::::@::::::@:
+     |             :@#::::::: :::::::::::::::::::::::::::@:::::@:::::@::::::@:
+     |             :@#::::::: :::::::::::::::::::::::::::@:::::@:::::@::::::@:
+     |             :@#::::::: :::::::::::::::::::::::::::@:::::@:::::@::::::@:
+     |             :@#::::::: :::::::::::::::::::::::::::@:::::@:::::@::::::@:
+   0 +----------------------------------------------------------------------->Mi
+     0                                                                   73.75
+
+Number of snapshots: 88
+ Detailed snapshots: [4, 5, 14, 15 (peak), 54, 64, 74, 84]
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  0              0                0                0             0            0
+  1        883,267            1,328                0             0        1,328
+  2      1,620,681            1,392                0             0        1,392
+  3      2,920,675            1,328                0             0        1,328
+  4      3,749,464            1,328                0             0        1,328
+00.00% (0B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  5      5,062,542            1,328                0             0        1,328
+00.00% (0B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  6      5,671,066            1,328                0             0        1,328
+  7      6,940,321            1,328                0             0        1,328
+  8      8,271,865            1,328                0             0        1,328
+  9      9,393,803            1,328                0             0        1,328
+ 10     10,422,037            1,328                0             0        1,328
+ 11     11,448,316            1,328                0             0        1,328
+ 12     12,683,280            1,328                0             0        1,328
+ 13     13,966,078           92,400           88,852         1,468        2,080
+ 14     15,099,628          110,760           92,351         1,497       16,912
+83.38% (92,351B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->66.57% (73,728B) 0x4D1B39B: ??? (in /usr/lib/libstdc++.so.6.0.34)
+| ->66.57% (73,728B) 0x40FCA9B: ??? (in /lib/ld-musl-aarch64.so.1)
+|   
+->08.02% (8,879B) in 90 places, all below massif's threshold (1.00%)
+| 
+->04.16% (4,608B) 0x4F3AEE7: ??? (in /usr/lib/libgcc_s.so.1)
+| ->03.24% (3,584B) 0x4F3B367: ??? (in /usr/lib/libgcc_s.so.1)
+| | ->01.62% (1,792B) in 7 places, all below massif's threshold (1.00%)
+| | | 
+| | ->01.62% (1,792B) 0x4F3C93F: __register_frame_info_bases (in /usr/lib/libgcc_s.so.1)
+| |   ->01.62% (1,792B) in 7 places, all below massif's threshold (1.00%)
+| |     
+| ->00.92% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->01.30% (1,440B) 0x504D01F: ??? (in /usr/lib/libabsl_raw_hash_set.so.2508.0.0)
+| ->01.30% (1,440B) 0x504DFF3: ??? (in /usr/lib/libabsl_raw_hash_set.so.2508.0.0)
+| | ->01.16% (1,288B) 0x4A42B37: google::protobuf::DescriptorPool::Tables::Tables() (in /usr/lib/libprotobuf.so.31.1.0)
+| | | ->01.16% (1,288B) 0x4A4CC77: google::protobuf::DescriptorPool::DescriptorPool(google::protobuf::DescriptorDatabase*, google::protobuf::DescriptorPool::ErrorCollector*) (in /usr/lib/libprotobuf.so.31.1.0)
+| | |   ->01.16% (1,288B) 0x4A4D0AB: google::protobuf::DescriptorPool::internal_generated_pool() (in /usr/lib/libprotobuf.so.31.1.0)
+| | |     ->01.16% (1,288B) 0x4A4D8F3: google::protobuf::DescriptorPool::InternalAddGeneratedFile(void const*, int) (in /usr/lib/libprotobuf.so.31.1.0)
+| | |       ->01.16% (1,288B) 0x4AE1C2B: google::protobuf::internal::AddDescriptors(google::protobuf::internal::DescriptorTable const*) (in /usr/lib/libprotobuf.so.31.1.0)
+| | |         ->01.16% (1,288B) 0x4A1EBD3: ??? (in /usr/lib/libprotobuf.so.31.1.0)
+| | |           ->01.16% (1,288B) 0x40FCA9B: ??? (in /lib/ld-musl-aarch64.so.1)
+| | |             
+| | ->00.14% (152B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->01.16% (1,280B) 0x4AA6DBF: ??? (in /usr/lib/libprotobuf.so.31.1.0)
+| ->01.16% (1,280B) 0x4AA9F1F: ??? (in /usr/lib/libprotobuf.so.31.1.0)
+|   ->01.16% (1,280B) in 2 places, all below massif's threshold (1.00%)
+|     
+->01.14% (1,264B) 0x40E3F0B: fdopen (in /lib/ld-musl-aarch64.so.1)
+| 
+->01.04% (1,152B) 0x402CF8F: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) [clone .isra.0] (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+  ->01.04% (1,152B) 0x402D283: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+  | ->01.04% (1,152B) in 6 places, all below massif's threshold (1.00%)
+  |   
+  ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 15     16,365,161          338,040          321,518         6,442       10,080
+95.11% (321,518B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->26.21% (88,600B) 0x401B567: flatbuffers::vector_downward<unsigned int>::reallocate(unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->26.21% (88,600B) 0x40173FB: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| | ->26.21% (88,600B) 0x400B97B: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| |   ->26.21% (88,600B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| |     ->26.21% (88,600B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| |       ->26.21% (88,600B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| |         ->26.21% (88,600B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| |           ->26.21% (88,600B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| |             ->26.21% (88,600B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| |               ->26.21% (88,600B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| |                 ->26.21% (88,600B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| |                   
+| ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->21.81% (73,728B) 0x4D1B39B: ??? (in /usr/lib/libstdc++.so.6.0.34)
+| ->21.81% (73,728B) 0x40FCA9B: ??? (in /lib/ld-musl-aarch64.so.1)
+|   
+->17.47% (59,064B) 0x40188F7: flatbuffers::FlatBufferBuilderImpl<false>::EndTable(unsigned int) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->17.47% (59,064B) 0x4016AE3: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->17.47% (59,064B) 0x400B97B: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->17.47% (59,064B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->17.47% (59,064B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->17.47% (59,064B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->17.47% (59,064B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->17.47% (59,064B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->17.47% (59,064B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->17.47% (59,064B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   ->17.47% (59,064B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                     
+->10.65% (36,000B) 0x400FC4B: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->10.65% (36,000B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->10.65% (36,000B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->10.65% (36,000B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->10.65% (36,000B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->10.65% (36,000B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->10.65% (36,000B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->10.65% (36,000B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->10.65% (36,000B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->10.65% (36,000B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->09.47% (32,000B) 0x400F3CB: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->09.47% (32,000B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->09.47% (32,000B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->09.47% (32,000B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->09.47% (32,000B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->09.47% (32,000B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->09.47% (32,000B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->09.47% (32,000B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->09.47% (32,000B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->09.47% (32,000B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->04.35% (14,718B) in 113 places, all below massif's threshold (1.00%)
+| 
+->01.89% (6,400B) 0x400E98F: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->01.89% (6,400B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->01.89% (6,400B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->01.89% (6,400B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->01.89% (6,400B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->01.89% (6,400B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->01.89% (6,400B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->01.89% (6,400B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->01.89% (6,400B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->01.89% (6,400B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->01.89% (6,400B) 0x400ED93: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->01.89% (6,400B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->01.89% (6,400B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->01.89% (6,400B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->01.89% (6,400B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->01.89% (6,400B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->01.89% (6,400B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->01.89% (6,400B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->01.89% (6,400B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->01.89% (6,400B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->01.36% (4,608B) 0x4F3AEE7: ??? (in /usr/lib/libgcc_s.so.1)
+  ->01.06% (3,584B) 0x4F3B367: ??? (in /usr/lib/libgcc_s.so.1)
+  | ->01.06% (3,584B) in 8 places, all below massif's threshold (1.00%)
+  |   
+  ->00.30% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 16     17,698,522          208,064          191,531         6,501       10,032
+ 17     18,462,903          246,920          230,984         6,464        9,472
+ 18     19,796,020          246,920          230,984         6,464        9,472
+ 19     21,092,924          208,064          191,531         6,501       10,032
+ 20     21,890,741          246,920          230,984         6,464        9,472
+ 21     23,223,858          246,920          230,984         6,464        9,472
+ 22     24,590,522          246,920          230,984         6,464        9,472
+ 23     25,957,186          246,920          230,984         6,464        9,472
+ 24     26,640,518          246,920          230,984         6,464        9,472
+ 25     27,665,516          246,920          230,984         6,464        9,472
+ 26     28,690,514          246,920          230,984         6,464        9,472
+ 27     29,715,512          246,920          230,984         6,464        9,472
+ 28     30,740,510          246,920          230,984         6,464        9,472
+ 29     31,765,508          246,920          230,984         6,464        9,472
+ 30     32,790,506          246,920          230,984         6,464        9,472
+ 31     33,815,504          246,920          230,984         6,464        9,472
+ 32     34,840,502          246,920          230,984         6,464        9,472
+ 33     35,865,500          246,920          230,984         6,464        9,472
+ 34     36,890,498          246,920          230,984         6,464        9,472
+ 35     37,915,496          246,920          230,984         6,464        9,472
+ 36     38,940,494          246,920          230,984         6,464        9,472
+ 37     39,649,697          182,720          166,639         5,825       10,256
+ 38     40,359,019          249,560          233,095         6,481        9,984
+ 39     41,343,343          246,920          230,984         6,464        9,472
+ 40     42,368,341          246,920          230,984         6,464        9,472
+ 41     43,393,339          246,920          230,984         6,464        9,472
+ 42     44,418,337          246,920          230,984         6,464        9,472
+ 43     45,443,335          246,920          230,984         6,464        9,472
+ 44     46,468,333          246,920          230,984         6,464        9,472
+ 45     47,493,331          246,920          230,984         6,464        9,472
+ 46     48,518,329          246,920          230,984         6,464        9,472
+ 47     49,543,327          246,920          230,984         6,464        9,472
+ 48     50,568,325          246,920          230,984         6,464        9,472
+ 49     51,593,323          246,920          230,984         6,464        9,472
+ 50     52,276,655          246,920          230,984         6,464        9,472
+ 51     52,959,987          246,920          230,984         6,464        9,472
+ 52     53,643,319          246,920          230,984         6,464        9,472
+ 53     54,326,651          246,920          230,984         6,464        9,472
+ 54     55,009,983          246,920          230,984         6,464        9,472
+93.55% (230,984B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->29.86% (73,728B) 0x4D1B39B: ??? (in /usr/lib/libstdc++.so.6.0.34)
+| ->29.86% (73,728B) 0x40FCA9B: ??? (in /lib/ld-musl-aarch64.so.1)
+|   
+->24.04% (59,353B) 0x4017A17: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->24.04% (59,353B) 0x400B97B: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->24.04% (59,353B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->24.04% (59,353B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->24.04% (59,353B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->24.04% (59,353B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->24.04% (59,353B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->24.04% (59,353B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->24.04% (59,353B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->24.04% (59,353B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->14.58% (36,000B) 0x400FC4B: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->14.58% (36,000B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->14.58% (36,000B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->14.58% (36,000B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->14.58% (36,000B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->14.58% (36,000B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->14.58% (36,000B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->14.58% (36,000B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->14.58% (36,000B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->14.58% (36,000B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->12.96% (32,000B) 0x400F3CB: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->12.96% (32,000B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->12.96% (32,000B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->12.96% (32,000B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->12.96% (32,000B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->12.96% (32,000B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->12.96% (32,000B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->12.96% (32,000B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->12.96% (32,000B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->12.96% (32,000B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->05.06% (12,495B) in 122 places, all below massif's threshold (1.00%)
+| 
+->02.59% (6,400B) 0x400E98F: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->02.59% (6,400B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->02.59% (6,400B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->02.59% (6,400B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->02.59% (6,400B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->02.59% (6,400B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->02.59% (6,400B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->02.59% (6,400B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->02.59% (6,400B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->02.59% (6,400B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->02.59% (6,400B) 0x400ED93: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->02.59% (6,400B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->02.59% (6,400B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->02.59% (6,400B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->02.59% (6,400B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->02.59% (6,400B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->02.59% (6,400B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->02.59% (6,400B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->02.59% (6,400B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->02.59% (6,400B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->01.87% (4,608B) 0x4F3AEE7: ??? (in /usr/lib/libgcc_s.so.1)
+  ->01.45% (3,584B) 0x4F3B367: ??? (in /usr/lib/libgcc_s.so.1)
+  | ->01.45% (3,584B) in 8 places, all below massif's threshold (1.00%)
+  |   
+  ->00.41% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 55     55,693,315          246,920          230,984         6,464        9,472
+ 56     56,376,647          246,920          230,984         6,464        9,472
+ 57     57,059,979          246,920          230,984         6,464        9,472
+ 58     57,743,311          246,920          230,984         6,464        9,472
+ 59     58,426,643          246,920          230,984         6,464        9,472
+ 60     59,109,975          246,920          230,984         6,464        9,472
+ 61     59,793,307          246,920          230,984         6,464        9,472
+ 62     60,476,639          246,920          230,984         6,464        9,472
+ 63     61,159,971          246,920          230,984         6,464        9,472
+ 64     61,843,303          246,920          230,984         6,464        9,472
+93.55% (230,984B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->29.86% (73,728B) 0x4D1B39B: ??? (in /usr/lib/libstdc++.so.6.0.34)
+| ->29.86% (73,728B) 0x40FCA9B: ??? (in /lib/ld-musl-aarch64.so.1)
+|   
+->24.04% (59,353B) 0x4017A17: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->24.04% (59,353B) 0x400B97B: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->24.04% (59,353B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->24.04% (59,353B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->24.04% (59,353B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->24.04% (59,353B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->24.04% (59,353B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->24.04% (59,353B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->24.04% (59,353B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->24.04% (59,353B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->14.58% (36,000B) 0x400FC4B: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->14.58% (36,000B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->14.58% (36,000B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->14.58% (36,000B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->14.58% (36,000B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->14.58% (36,000B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->14.58% (36,000B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->14.58% (36,000B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->14.58% (36,000B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->14.58% (36,000B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->12.96% (32,000B) 0x400F3CB: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->12.96% (32,000B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->12.96% (32,000B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->12.96% (32,000B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->12.96% (32,000B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->12.96% (32,000B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->12.96% (32,000B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->12.96% (32,000B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->12.96% (32,000B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->12.96% (32,000B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->05.06% (12,495B) in 122 places, all below massif's threshold (1.00%)
+| 
+->02.59% (6,400B) 0x400E98F: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->02.59% (6,400B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->02.59% (6,400B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->02.59% (6,400B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->02.59% (6,400B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->02.59% (6,400B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->02.59% (6,400B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->02.59% (6,400B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->02.59% (6,400B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->02.59% (6,400B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->02.59% (6,400B) 0x400ED93: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->02.59% (6,400B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->02.59% (6,400B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->02.59% (6,400B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->02.59% (6,400B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->02.59% (6,400B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->02.59% (6,400B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->02.59% (6,400B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->02.59% (6,400B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->02.59% (6,400B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->01.87% (4,608B) 0x4F3AEE7: ??? (in /usr/lib/libgcc_s.so.1)
+  ->01.45% (3,584B) 0x4F3B367: ??? (in /usr/lib/libgcc_s.so.1)
+  | ->01.45% (3,584B) in 8 places, all below massif's threshold (1.00%)
+  |   
+  ->00.41% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 65     62,526,635          246,920          230,984         6,464        9,472
+ 66     63,209,967          246,920          230,984         6,464        9,472
+ 67     63,893,299          246,920          230,984         6,464        9,472
+ 68     64,576,631          246,920          230,984         6,464        9,472
+ 69     65,259,963          246,920          230,984         6,464        9,472
+ 70     65,943,295          246,920          230,984         6,464        9,472
+ 71     66,626,627          246,920          230,984         6,464        9,472
+ 72     67,309,959          246,920          230,984         6,464        9,472
+ 73     67,993,291          246,920          230,984         6,464        9,472
+ 74     68,676,623          246,920          230,984         6,464        9,472
+93.55% (230,984B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->29.86% (73,728B) 0x4D1B39B: ??? (in /usr/lib/libstdc++.so.6.0.34)
+| ->29.86% (73,728B) 0x40FCA9B: ??? (in /lib/ld-musl-aarch64.so.1)
+|   
+->24.04% (59,353B) 0x4017A17: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->24.04% (59,353B) 0x400B97B: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->24.04% (59,353B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->24.04% (59,353B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->24.04% (59,353B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->24.04% (59,353B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->24.04% (59,353B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->24.04% (59,353B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->24.04% (59,353B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->24.04% (59,353B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->14.58% (36,000B) 0x400FC4B: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->14.58% (36,000B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->14.58% (36,000B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->14.58% (36,000B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->14.58% (36,000B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->14.58% (36,000B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->14.58% (36,000B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->14.58% (36,000B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->14.58% (36,000B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->14.58% (36,000B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->12.96% (32,000B) 0x400F3CB: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->12.96% (32,000B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->12.96% (32,000B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->12.96% (32,000B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->12.96% (32,000B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->12.96% (32,000B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->12.96% (32,000B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->12.96% (32,000B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->12.96% (32,000B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->12.96% (32,000B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->05.06% (12,495B) in 122 places, all below massif's threshold (1.00%)
+| 
+->02.59% (6,400B) 0x400E98F: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->02.59% (6,400B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->02.59% (6,400B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->02.59% (6,400B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->02.59% (6,400B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->02.59% (6,400B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->02.59% (6,400B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->02.59% (6,400B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->02.59% (6,400B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->02.59% (6,400B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->02.59% (6,400B) 0x400ED93: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->02.59% (6,400B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->02.59% (6,400B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->02.59% (6,400B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->02.59% (6,400B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->02.59% (6,400B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->02.59% (6,400B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->02.59% (6,400B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->02.59% (6,400B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->02.59% (6,400B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->01.87% (4,608B) 0x4F3AEE7: ??? (in /usr/lib/libgcc_s.so.1)
+  ->01.45% (3,584B) 0x4F3B367: ??? (in /usr/lib/libgcc_s.so.1)
+  | ->01.45% (3,584B) in 8 places, all below massif's threshold (1.00%)
+  |   
+  ->00.41% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 75     69,359,955          246,920          230,984         6,464        9,472
+ 76     70,043,287          246,920          230,984         6,464        9,472
+ 77     70,726,619          246,920          230,984         6,464        9,472
+ 78     71,409,951          246,920          230,984         6,464        9,472
+ 79     72,093,283          246,920          230,984         6,464        9,472
+ 80     72,776,615          246,920          230,984         6,464        9,472
+ 81     73,459,947          246,920          230,984         6,464        9,472
+ 82     74,143,279          246,920          230,984         6,464        9,472
+ 83     74,826,611          246,920          230,984         6,464        9,472
+ 84     75,509,943          246,920          230,984         6,464        9,472
+93.55% (230,984B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->29.86% (73,728B) 0x4D1B39B: ??? (in /usr/lib/libstdc++.so.6.0.34)
+| ->29.86% (73,728B) 0x40FCA9B: ??? (in /lib/ld-musl-aarch64.so.1)
+|   
+->24.04% (59,353B) 0x4017A17: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->24.04% (59,353B) 0x400B97B: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->24.04% (59,353B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->24.04% (59,353B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->24.04% (59,353B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->24.04% (59,353B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->24.04% (59,353B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->24.04% (59,353B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->24.04% (59,353B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->24.04% (59,353B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->14.58% (36,000B) 0x400FC4B: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->14.58% (36,000B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->14.58% (36,000B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->14.58% (36,000B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->14.58% (36,000B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->14.58% (36,000B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->14.58% (36,000B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->14.58% (36,000B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->14.58% (36,000B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->14.58% (36,000B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->12.96% (32,000B) 0x400F3CB: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->12.96% (32,000B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->12.96% (32,000B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->12.96% (32,000B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->12.96% (32,000B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->12.96% (32,000B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->12.96% (32,000B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->12.96% (32,000B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->12.96% (32,000B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->12.96% (32,000B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->05.06% (12,495B) in 122 places, all below massif's threshold (1.00%)
+| 
+->02.59% (6,400B) 0x400E98F: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->02.59% (6,400B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->02.59% (6,400B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->02.59% (6,400B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->02.59% (6,400B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->02.59% (6,400B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->02.59% (6,400B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->02.59% (6,400B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->02.59% (6,400B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->02.59% (6,400B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->02.59% (6,400B) 0x400ED93: telemetry::generate_batch(unsigned long, unsigned long) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+| ->02.59% (6,400B) 0x400B96F: void (anonymous namespace)::BM_ReadFlatBuffers<true>(benchmark::State&) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|   ->02.59% (6,400B) 0x406434F: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|     ->02.59% (6,400B) 0x4045E3F: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|       ->02.59% (6,400B) 0x4047303: benchmark::internal::BenchmarkRunner::DoNIterations() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|         ->02.59% (6,400B) 0x4048B57: benchmark::internal::BenchmarkRunner::DoOneRepetition() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|           ->02.59% (6,400B) 0x40258A3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|             ->02.59% (6,400B) 0x40279BF: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|               ->02.59% (6,400B) 0x4027C37: benchmark::RunSpecifiedBenchmarks() (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                 ->02.59% (6,400B) 0x400959B: main (in /workspace/build-linux-valgrind/telemetry_benchmarks)
+|                   
+->01.87% (4,608B) 0x4F3AEE7: ??? (in /usr/lib/libgcc_s.so.1)
+  ->01.45% (3,584B) 0x4F3B367: ??? (in /usr/lib/libgcc_s.so.1)
+  | ->01.45% (3,584B) in 8 places, all below massif's threshold (1.00%)
+  |   
+  ->00.41% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 85     76,119,130           86,712           85,125           851          736
+ 86     76,727,884           86,520           85,125           851          544
+ 87     77,337,204           86,712           85,125           851          736
