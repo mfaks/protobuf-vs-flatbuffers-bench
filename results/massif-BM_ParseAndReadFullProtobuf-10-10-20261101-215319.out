@@ -1,0 +1,1659 @@
+desc: --massif-out-file=results/massif-BM_ParseAndReadFullProtobuf-10-10-20261101-215319.out
+cmd: ./build-valgrind/telemetry_benchmarks --benchmark_filter=^BM_ParseAndReadFullProtobuf/10/10$ --benchmark_min_time=0.01s
+time_unit: i
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=1946376
+mem_heap_B=73728
+mem_heap_extra_B=8
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=2133603
+mem_heap_B=80026
+mem_heap_extra_B=702
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=3
+#-----------
+time=2298736
+mem_heap_B=82478
+mem_heap_extra_B=826
+mem_stacks_B=0
+heap_tree=detailed
+n4: 82478 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4DC5863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x447AB13: call_init (dl-init.c:74)
+   n1: 73728 0x447AB13: call_init (dl-init.c:26)
+    n1: 73728 0x447AC23: _dl_init (dl-init.c:121)
+     n0: 73728 0x4490A77: (below main) (dl-start.S:46)
+ n0: 5326 in 29 places, all below massif's threshold (1.00%)
+ n1: 2080 0x50DE9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x50DEA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x40239FB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x50C8613: call_init (libc-start.c:145)
+     n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x42FC457: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x42FC813: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x50C8613: call_init (libc-start.c:145)
+      n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1344 0x431F35B: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1344 0x4319F07: allocate (alloc_traits.h:482)
+   n1: 1344 0x4319F07: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1344 0x4316D0B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 1344 0x4313BC7: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 1344 0x430FB8B: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 1344 0x430CBF7: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 1344 0x402505B: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 1344 in 7 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=4
+#-----------
+time=2513398
+mem_heap_B=86050
+mem_heap_extra_B=982
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=5
+#-----------
+time=2660422
+mem_heap_B=86146
+mem_heap_extra_B=990
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=2839795
+mem_heap_B=86150
+mem_heap_extra_B=1002
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=3015020
+mem_heap_B=86149
+mem_heap_extra_B=1003
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=8
+#-----------
+time=3226066
+mem_heap_B=86781
+mem_heap_extra_B=1003
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=9
+#-----------
+time=3394425
+mem_heap_B=86159
+mem_heap_extra_B=993
+mem_stacks_B=0
+heap_tree=detailed
+n5: 86159 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4DC5863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x447AB13: call_init (dl-init.c:74)
+   n1: 73728 0x447AB13: call_init (dl-init.c:26)
+    n1: 73728 0x447AC23: _dl_init (dl-init.c:121)
+     n0: 73728 0x4490A77: (below main) (dl-start.S:46)
+ n0: 5935 in 38 places, all below massif's threshold (1.00%)
+ n1: 3072 0x4335F9B: std::__new_allocator<std::__detail::_State<char> >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 3072 0x4328EAF: allocate (alloc_traits.h:482)
+   n1: 3072 0x4328EAF: std::_Vector_base<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 3072 0x4323F6B: void std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::_M_realloc_insert<std::__detail::_State<char> >(__gnu_cxx::__normal_iterator<std::__detail::_State<char>*, std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > > >, std::__detail::_State<char>&&) (vector.tcc:459)
+     n1: 3072 0x4321D0B: std::__detail::_State<char>& std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::emplace_back<std::__detail::_State<char> >(std::__detail::_State<char>&&) (vector.tcc:123)
+      n1: 3072 0x4320653: std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::push_back(std::__detail::_State<char>&&) (stl_vector.h:1299)
+       n2: 3072 0x431D543: std::__detail::_NFA<std::__cxx11::regex_traits<char> >::_M_insert_state(std::__detail::_State<char>) (regex_automaton.h:328)
+        n1: 3072 0x4329127: std::__detail::_NFA<std::__cxx11::regex_traits<char> >::_M_insert_matcher(std::function<bool (char)>) (regex_automaton.h:271)
+         n1: 3072 0x4324F9B: void std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_insert_char_matcher<false, false>() (regex_compiler.tcc:385)
+          n1: 3072 0x432227B: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_atom() (regex_compiler.tcc:311)
+           n1: 3072 0x4320763: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_term() (regex_compiler.tcc:133)
+            n1: 3072 0x431D6A7: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:115)
+             n2: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+              n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+               n2: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                 n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                  n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                   n2: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                    n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                     n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                      n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                       n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                        n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                         n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                          n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                           n2: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                            n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                             n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                              n1: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                               n0: 3072 0x431D6CF: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                            n0: 0 in 1 place, below massif's threshold (1.00%)
+                    n0: 0 in 1 place, below massif's threshold (1.00%)
+                n0: 0 in 1 place, below massif's threshold (1.00%)
+              n0: 0 in 1 place, below massif's threshold (1.00%)
+        n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 2080 0x50DE9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x50DEA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x40239FB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x50C8613: call_init (libc-start.c:145)
+     n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x42FC457: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x42FC813: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x50C8613: call_init (libc-start.c:145)
+      n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1344 0x431F35B: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1344 0x4319F07: allocate (alloc_traits.h:482)
+   n1: 1344 0x4319F07: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1344 0x4316D0B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 1344 0x4313BC7: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 1344 0x430FB8B: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 1344 0x430CBF7: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 1344 0x402505B: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 1344 in 7 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=10
+#-----------
+time=3519462
+mem_heap_B=86161
+mem_heap_extra_B=991
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=11
+#-----------
+time=3764693
+mem_heap_B=86152
+mem_heap_extra_B=1000
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=12
+#-----------
+time=3968271
+mem_heap_B=86156
+mem_heap_extra_B=996
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=4194149
+mem_heap_B=86154
+mem_heap_extra_B=998
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=14
+#-----------
+time=4355256
+mem_heap_B=86661
+mem_heap_extra_B=1035
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=15
+#-----------
+time=4602365
+mem_heap_B=86652
+mem_heap_extra_B=1044
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=16
+#-----------
+time=4791411
+mem_heap_B=86656
+mem_heap_extra_B=1040
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=17
+#-----------
+time=5001740
+mem_heap_B=86662
+mem_heap_extra_B=1034
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=18
+#-----------
+time=5115599
+mem_heap_B=86664
+mem_heap_extra_B=1032
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=5289164
+mem_heap_B=86666
+mem_heap_extra_B=1030
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=20
+#-----------
+time=5498479
+mem_heap_B=92158
+mem_heap_extra_B=946
+mem_stacks_B=0
+heap_tree=detailed
+n5: 92158 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4DC5863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x447AB13: call_init (dl-init.c:74)
+   n1: 73728 0x447AB13: call_init (dl-init.c:26)
+    n1: 73728 0x447AC23: _dl_init (dl-init.c:121)
+     n0: 73728 0x4490A77: (below main) (dl-start.S:46)
+ n1: 8192 0x4E4625B: std::basic_filebuf<char, std::char_traits<char> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 8192 0x4E4A277: std::basic_filebuf<char, std::char_traits<char> >::open(char const*, std::_Ios_Openmode) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+   n1: 8192 0x4E4B123: std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream(char const*, std::_Ios_Openmode) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    n1: 8192 0x4369CE3: benchmark::(anonymous namespace)::GetCPUCyclesPerSecond(benchmark::CPUInfo::Scaling) (sysinfo.cc:687)
+     n1: 8192 0x436A513: benchmark::CPUInfo::CPUInfo() (sysinfo.cc:890)
+      n1: 8192 0x436A437: benchmark::CPUInfo::Get() (sysinfo.cc:883)
+       n1: 8192 0x43620E7: benchmark::BenchmarkReporter::Context::Context() (reporter.cc:107)
+        n1: 8192 0x42F9A57: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:410)
+         n1: 8192 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+          n1: 8192 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+           n0: 8192 0x4051143: main (benchmark_main.cc:18)
+ n0: 6814 in 42 places, all below massif's threshold (1.00%)
+ n1: 2080 0x50DE9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x50DEA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x40239FB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x50C8613: call_init (libc-start.c:145)
+     n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x42FC457: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x42FC813: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x50C8613: call_init (libc-start.c:145)
+      n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1344 0x431F35B: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1344 0x4319F07: allocate (alloc_traits.h:482)
+   n1: 1344 0x4319F07: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1344 0x4316D0B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 1344 0x4313BC7: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 1344 0x430FB8B: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 1344 0x430CBF7: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 1344 0x402505B: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 1344 in 7 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=21
+#-----------
+time=5637621
+mem_heap_B=100689
+mem_heap_extra_B=983
+mem_stacks_B=0
+heap_tree=peak
+n5: 100689 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4DC5863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x447AB13: call_init (dl-init.c:74)
+   n1: 73728 0x447AB13: call_init (dl-init.c:26)
+    n1: 73728 0x447AC23: _dl_init (dl-init.c:121)
+     n0: 73728 0x4490A77: (below main) (dl-start.S:46)
+ n1: 16384 0x4E4625B: std::basic_filebuf<char, std::char_traits<char> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 16384 0x4E4A277: std::basic_filebuf<char, std::char_traits<char> >::open(char const*, std::_Ios_Openmode) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+   n3: 16384 0x4E4B123: std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream(char const*, std::_Ios_Openmode) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    n1: 8192 0x4368EE7: benchmark::(anonymous namespace)::GetCacheSizesFromKVFS() (sysinfo.cc:278)
+     n1: 8192 0x4369427: benchmark::(anonymous namespace)::GetCacheSizes() (sysinfo.cc:445)
+      n1: 8192 0x436A52B: benchmark::CPUInfo::CPUInfo() (sysinfo.cc:891)
+       n1: 8192 0x436A437: benchmark::CPUInfo::Get() (sysinfo.cc:883)
+        n1: 8192 0x43620E7: benchmark::BenchmarkReporter::Context::Context() (reporter.cc:107)
+         n1: 8192 0x42F9A57: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:410)
+          n1: 8192 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+           n1: 8192 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+            n0: 8192 0x4051143: main (benchmark_main.cc:18)
+    n1: 8192 0x436A77B: bool benchmark::(anonymous namespace)::ReadFromFile<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) (sysinfo.cc:218)
+     n1: 8192 0x43690D7: benchmark::(anonymous namespace)::GetCacheSizesFromKVFS() (sysinfo.cc:298)
+      n1: 8192 0x4369427: benchmark::(anonymous namespace)::GetCacheSizes() (sysinfo.cc:445)
+       n1: 8192 0x436A52B: benchmark::CPUInfo::CPUInfo() (sysinfo.cc:891)
+        n1: 8192 0x436A437: benchmark::CPUInfo::Get() (sysinfo.cc:883)
+         n1: 8192 0x43620E7: benchmark::BenchmarkReporter::Context::Context() (reporter.cc:107)
+          n1: 8192 0x42F9A57: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:410)
+           n1: 8192 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+            n1: 8192 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+             n0: 8192 0x4051143: main (benchmark_main.cc:18)
+    n0: 0 in 1 place, below massif's threshold (1.00%)
+ n0: 7153 in 42 places, all below massif's threshold (1.00%)
+ n1: 2080 0x50DE9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x50DEA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x40239FB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x50C8613: call_init (libc-start.c:145)
+     n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x42FC457: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x42FC813: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x50C8613: call_init (libc-start.c:145)
+      n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1344 0x431F35B: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1344 0x4319F07: allocate (alloc_traits.h:482)
+   n1: 1344 0x4319F07: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1344 0x4316D0B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 1344 0x4313BC7: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 1344 0x430FB8B: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 1344 0x430CBF7: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 1344 0x402505B: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 1344 in 7 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=22
+#-----------
+time=5757602
+mem_heap_B=92683
+mem_heap_extra_B=981
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=5930778
+mem_heap_B=85402
+mem_heap_extra_B=1142
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=24
+#-----------
+time=6179494
+mem_heap_B=91929
+mem_heap_extra_B=2303
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=6419949
+mem_heap_B=96168
+mem_heap_extra_B=3376
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=6579606
+mem_heap_B=85451
+mem_heap_extra_B=1165
+mem_stacks_B=0
+heap_tree=detailed
+n4: 85451 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4DC5863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x447AB13: call_init (dl-init.c:74)
+   n1: 73728 0x447AB13: call_init (dl-init.c:26)
+    n1: 73728 0x447AC23: _dl_init (dl-init.c:121)
+     n0: 73728 0x4490A77: (below main) (dl-start.S:46)
+ n0: 8299 in 61 places, all below massif's threshold (1.00%)
+ n1: 2080 0x50DE9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x50DEA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x40239FB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x50C8613: call_init (libc-start.c:145)
+     n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x42FC457: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x42FC813: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x50C8613: call_init (libc-start.c:145)
+      n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1344 0x431F35B: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1344 0x4319F07: allocate (alloc_traits.h:482)
+   n1: 1344 0x4319F07: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1344 0x4316D0B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 1344 0x4313BC7: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 1344 0x430FB8B: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 1344 0x430CBF7: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 1344 0x402505B: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 1344 in 7 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=27
+#-----------
+time=6743982
+mem_heap_B=90829
+mem_heap_extra_B=2283
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=6990517
+mem_heap_B=92169
+mem_heap_extra_B=2359
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=29
+#-----------
+time=7206316
+mem_heap_B=96345
+mem_heap_extra_B=3415
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=7330663
+mem_heap_B=96345
+mem_heap_extra_B=3415
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=7494303
+mem_heap_B=92616
+mem_heap_extra_B=2488
+mem_stacks_B=0
+heap_tree=detailed
+n8: 92616 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4DC5863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x447AB13: call_init (dl-init.c:74)
+   n1: 73728 0x447AB13: call_init (dl-init.c:26)
+    n1: 73728 0x447AC23: _dl_init (dl-init.c:121)
+     n0: 73728 0x4490A77: (below main) (dl-start.S:46)
+ n0: 8356 in 57 places, all below massif's threshold (1.00%)
+ n1: 2192 0x40CAF3F: google::protobuf::MessageLite::New(google::protobuf::Arena*) const (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+  n3: 2192 0x40924E7: void absl::lts_20250512::functional_internal::InvokeObject<google::protobuf::internal::GenericTypeHandler<google::protobuf::MessageLite>::GetNewFromPrototypeFunc(google::protobuf::MessageLite const*)::{lambda(google::protobuf::Arena*, void*&)#1}, void, google::protobuf::Arena*, void*&>(absl::lts_20250512::functional_internal::VoidPtr, absl::lts_20250512::functional_internal::ForwardT<google::protobuf::Arena*>::type, absl::lts_20250512::functional_internal::ForwardT<void*&>::type) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1056 0x4084CEB: google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1056 0x40858C3: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n0: 1056 in 2 places, all below massif's threshold (1.00%)
+   n1: 960 0x4084D23: google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n2: 960 0x40858C3: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n2: 960 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n1: 960 0x402BE2B: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:64)
+       n1: 960 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+        n1: 960 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+         n1: 960 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+          n1: 960 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+           n1: 960 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+            n1: 960 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+             n1: 960 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+              n1: 960 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+               n1: 960 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                n1: 960 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                 n1: 960 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                  n1: 960 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                   n1: 960 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                    n1: 960 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                     n0: 960 0x4051143: main (benchmark_main.cc:18)
+      n0: 0 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+   n0: 176 in 1 place, below massif's threshold (1.00%)
+ n2: 2176 0x4054C23: google::protobuf::internal::ArenaStringPtr::MutableNoCopy[abi:cxx11](google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+  n2: 2176 0x40874BB: google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n2: 2112 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1408 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n2: 1408 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n1: 1280 0x402BE2B: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:64)
+       n1: 1280 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+        n1: 1280 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+         n1: 1280 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+          n1: 1280 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+           n1: 1280 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+            n1: 1280 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+             n1: 1280 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+              n1: 1280 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+               n1: 1280 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                n1: 1280 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                 n1: 1280 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                  n1: 1280 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                   n1: 1280 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                    n1: 1280 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                     n0: 1280 0x4051143: main (benchmark_main.cc:18)
+      n0: 128 in 1 place, below massif's threshold (1.00%)
+    n0: 704 in 1 place, below massif's threshold (1.00%)
+   n0: 64 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 2080 0x50DE9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x50DEA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x40239FB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x50C8613: call_init (libc-start.c:145)
+     n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x42FC457: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x42FC813: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x50C8613: call_init (libc-start.c:145)
+      n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1460 0x4029527: std::__new_allocator<char>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1460 0x4027CD7: allocate (allocator.h:198)
+   n1: 1460 0x4027CD7: allocate (alloc_traits.h:482)
+    n1: 1460 0x4027CD7: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) (basic_string.h:126)
+     n2: 1460 0x4026BDF: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) (basic_string.tcc:159)
+      n2: 1088 0x4034C6B: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) (basic_string.tcc:332)
+       n2: 1021 0x42A4A2F: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace_aux(unsigned long, unsigned long, unsigned long, char) (basic_string.tcc:468)
+        n1: 959 0x40CD59F: google::protobuf::MessageLite::SerializeToString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+         n1: 959 0x403A5CB: telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&) (protobuf_serializer.cpp:48)
+          n1: 959 0x402BE07: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:62)
+           n1: 959 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+            n1: 959 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+             n1: 959 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+              n1: 959 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+               n1: 959 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                n1: 959 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                 n1: 959 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                  n1: 959 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                   n1: 959 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                    n1: 959 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                     n1: 959 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                      n1: 959 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                       n1: 959 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                        n1: 959 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                         n0: 959 0x4051143: main (benchmark_main.cc:18)
+        n0: 62 in 1 place, below massif's threshold (1.00%)
+       n0: 67 in 3 places, all below massif's threshold (1.00%)
+      n0: 372 in 6 places, all below massif's threshold (1.00%)
+ n1: 1344 0x431F35B: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1344 0x4319F07: allocate (alloc_traits.h:482)
+   n1: 1344 0x4319F07: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1344 0x4316D0B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 1344 0x4313BC7: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 1344 0x430FB8B: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 1344 0x430CBF7: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 1344 0x402505B: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 1344 in 7 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 1280 0x4035E33: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x40350BB: allocate (allocator.h:198)
+   n1: 1280 0x40350BB: allocate (alloc_traits.h:482)
+    n2: 1280 0x40350BB: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x4035AFF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x403577B: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x40353AF: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=32
+#-----------
+time=7710607
+mem_heap_B=95481
+mem_heap_extra_B=3207
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=7973693
+mem_heap_B=93577
+mem_heap_extra_B=2743
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=34
+#-----------
+time=8170857
+mem_heap_B=84498
+mem_heap_extra_B=1134
+mem_stacks_B=0
+heap_tree=detailed
+n4: 84498 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4DC5863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x447AB13: call_init (dl-init.c:74)
+   n1: 73728 0x447AB13: call_init (dl-init.c:26)
+    n1: 73728 0x447AC23: _dl_init (dl-init.c:121)
+     n0: 73728 0x4490A77: (below main) (dl-start.S:46)
+ n0: 7346 in 61 places, all below massif's threshold (1.00%)
+ n1: 2080 0x50DE9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x50DEA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x40239FB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x50C8613: call_init (libc-start.c:145)
+     n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x42FC457: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x42FC813: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x50C8613: call_init (libc-start.c:145)
+      n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1344 0x431F35B: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1344 0x4319F07: allocate (alloc_traits.h:482)
+   n1: 1344 0x4319F07: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1344 0x4316D0B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 1344 0x4313BC7: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 1344 0x430FB8B: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 1344 0x430CBF7: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 1344 0x402505B: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 1344 in 7 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=35
+#-----------
+time=8302114
+mem_heap_B=86811
+mem_heap_extra_B=1269
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=8434921
+mem_heap_B=92124
+mem_heap_extra_B=2364
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=37
+#-----------
+time=8565673
+mem_heap_B=90209
+mem_heap_extra_B=1911
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=38
+#-----------
+time=8738686
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=39
+#-----------
+time=9001246
+mem_heap_B=94577
+mem_heap_extra_B=2999
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=40
+#-----------
+time=9133022
+mem_heap_B=93577
+mem_heap_extra_B=2759
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=41
+#-----------
+time=9395639
+mem_heap_B=92328
+mem_heap_extra_B=2424
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=9616018
+mem_heap_B=95481
+mem_heap_extra_B=3223
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=43
+#-----------
+time=9747328
+mem_heap_B=94577
+mem_heap_extra_B=2999
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=44
+#-----------
+time=9879104
+mem_heap_B=93577
+mem_heap_extra_B=2759
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=45
+#-----------
+time=10141721
+mem_heap_B=92328
+mem_heap_extra_B=2424
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=10362100
+mem_heap_B=95481
+mem_heap_extra_B=3223
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=10493410
+mem_heap_B=94577
+mem_heap_extra_B=2999
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=48
+#-----------
+time=10625186
+mem_heap_B=93577
+mem_heap_extra_B=2759
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=49
+#-----------
+time=10887803
+mem_heap_B=92328
+mem_heap_extra_B=2424
+mem_stacks_B=0
+heap_tree=detailed
+n8: 92328 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4DC5863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x447AB13: call_init (dl-init.c:74)
+   n1: 73728 0x447AB13: call_init (dl-init.c:26)
+    n1: 73728 0x447AC23: _dl_init (dl-init.c:121)
+     n0: 73728 0x4490A77: (below main) (dl-start.S:46)
+ n0: 8324 in 57 places, all below massif's threshold (1.00%)
+ n1: 2096 0x40CAF3F: google::protobuf::MessageLite::New(google::protobuf::Arena*) const (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+  n3: 2096 0x40924E7: void absl::lts_20250512::functional_internal::InvokeObject<google::protobuf::internal::GenericTypeHandler<google::protobuf::MessageLite>::GetNewFromPrototypeFunc(google::protobuf::MessageLite const*)::{lambda(google::protobuf::Arena*, void*&)#1}, void, google::protobuf::Arena*, void*&>(absl::lts_20250512::functional_internal::VoidPtr, absl::lts_20250512::functional_internal::ForwardT<google::protobuf::Arena*>::type, absl::lts_20250512::functional_internal::ForwardT<void*&>::type) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1016 0x4084CEB: google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1016 0x40858C3: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n0: 1016 in 2 places, all below massif's threshold (1.00%)
+   n1: 960 0x4084D23: google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n2: 960 0x40858C3: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n2: 960 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n1: 960 0x402BE2B: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:64)
+       n1: 960 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+        n1: 960 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+         n1: 960 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+          n1: 960 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+           n1: 960 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+            n1: 960 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+             n1: 960 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+              n1: 960 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+               n1: 960 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                n1: 960 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                 n1: 960 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                  n1: 960 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                   n1: 960 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                    n1: 960 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                     n0: 960 0x4051143: main (benchmark_main.cc:18)
+      n0: 0 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+   n0: 120 in 1 place, below massif's threshold (1.00%)
+ n1: 2080 0x50DE9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x50DEA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x40239FB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x50C8613: call_init (libc-start.c:145)
+     n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x42FC457: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x42FC813: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x50C8613: call_init (libc-start.c:145)
+      n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n2: 2016 0x4054C23: google::protobuf::internal::ArenaStringPtr::MutableNoCopy[abi:cxx11](google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+  n2: 2016 0x40874BB: google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n2: 1952 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1280 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n2: 1280 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n1: 1280 0x402BE2B: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:64)
+       n1: 1280 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+        n1: 1280 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+         n1: 1280 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+          n1: 1280 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+           n1: 1280 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+            n1: 1280 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+             n1: 1280 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+              n1: 1280 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+               n1: 1280 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                n1: 1280 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                 n1: 1280 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                  n1: 1280 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                   n1: 1280 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                    n1: 1280 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                     n0: 1280 0x4051143: main (benchmark_main.cc:18)
+      n0: 0 in 1 place, below massif's threshold (1.00%)
+    n0: 672 in 1 place, below massif's threshold (1.00%)
+   n0: 64 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 1460 0x4029527: std::__new_allocator<char>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1460 0x4027CD7: allocate (allocator.h:198)
+   n1: 1460 0x4027CD7: allocate (alloc_traits.h:482)
+    n1: 1460 0x4027CD7: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) (basic_string.h:126)
+     n2: 1460 0x4026BDF: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) (basic_string.tcc:159)
+      n2: 1088 0x4034C6B: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) (basic_string.tcc:332)
+       n2: 1021 0x42A4A2F: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace_aux(unsigned long, unsigned long, unsigned long, char) (basic_string.tcc:468)
+        n1: 959 0x40CD59F: google::protobuf::MessageLite::SerializeToString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+         n1: 959 0x403A5CB: telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&) (protobuf_serializer.cpp:48)
+          n1: 959 0x402BE07: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:62)
+           n1: 959 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+            n1: 959 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+             n1: 959 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+              n1: 959 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+               n1: 959 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                n1: 959 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                 n1: 959 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                  n1: 959 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                   n1: 959 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                    n1: 959 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                     n1: 959 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                      n1: 959 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                       n1: 959 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                        n1: 959 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                         n0: 959 0x4051143: main (benchmark_main.cc:18)
+        n0: 62 in 1 place, below massif's threshold (1.00%)
+       n0: 67 in 3 places, all below massif's threshold (1.00%)
+      n0: 372 in 6 places, all below massif's threshold (1.00%)
+ n1: 1344 0x431F35B: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1344 0x4319F07: allocate (alloc_traits.h:482)
+   n1: 1344 0x4319F07: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1344 0x4316D0B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 1344 0x4313BC7: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 1344 0x430FB8B: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 1344 0x430CBF7: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 1344 0x402505B: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 1344 in 7 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 1280 0x4035E33: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x40350BB: allocate (allocator.h:198)
+   n1: 1280 0x40350BB: allocate (alloc_traits.h:482)
+    n2: 1280 0x40350BB: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x4035AFF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x403577B: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x40353AF: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=50
+#-----------
+time=11001811
+mem_heap_B=93161
+mem_heap_extra_B=2639
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=51
+#-----------
+time=11116027
+mem_heap_B=94481
+mem_heap_extra_B=2983
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=52
+#-----------
+time=11229891
+mem_heap_B=95849
+mem_heap_extra_B=3311
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=53
+#-----------
+time=11349973
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=54
+#-----------
+time=11474320
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=55
+#-----------
+time=11598667
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=56
+#-----------
+time=11723014
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=57
+#-----------
+time=11847361
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=58
+#-----------
+time=11971708
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=59
+#-----------
+time=12096055
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=detailed
+n8: 96345 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4DC5863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x447AB13: call_init (dl-init.c:74)
+   n1: 73728 0x447AB13: call_init (dl-init.c:26)
+    n1: 73728 0x447AC23: _dl_init (dl-init.c:121)
+     n0: 73728 0x4490A77: (below main) (dl-start.S:46)
+ n0: 8580 in 57 places, all below massif's threshold (1.00%)
+ n1: 4000 0x40CAF3F: google::protobuf::MessageLite::New(google::protobuf::Arena*) const (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+  n3: 4000 0x40924E7: void absl::lts_20250512::functional_internal::InvokeObject<google::protobuf::internal::GenericTypeHandler<google::protobuf::MessageLite>::GetNewFromPrototypeFunc(google::protobuf::MessageLite const*)::{lambda(google::protobuf::Arena*, void*&)#1}, void, google::protobuf::Arena*, void*&>(absl::lts_20250512::functional_internal::VoidPtr, absl::lts_20250512::functional_internal::ForwardT<google::protobuf::Arena*>::type, absl::lts_20250512::functional_internal::ForwardT<void*&>::type) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1920 0x4084D23: google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n2: 1920 0x40858C3: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n1: 1920 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n0: 1920 in 3 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+   n1: 1840 0x4084CEB: google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n2: 1840 0x40858C3: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n1: 1600 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n1: 1600 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+       n0: 1600 in 3 places, all below massif's threshold (1.00%)
+     n0: 240 in 1 place, below massif's threshold (1.00%)
+   n0: 240 in 1 place, below massif's threshold (1.00%)
+ n2: 3904 0x4054C23: google::protobuf::internal::ArenaStringPtr::MutableNoCopy[abi:cxx11](google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+  n2: 3904 0x40874BB: google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n2: 3840 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 2560 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n2: 2560 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n1: 1280 0x402BE2B: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:64)
+       n1: 1280 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+        n1: 1280 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+         n1: 1280 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+          n1: 1280 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+           n1: 1280 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+            n1: 1280 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+             n1: 1280 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+              n1: 1280 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+               n1: 1280 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                n1: 1280 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                 n1: 1280 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                  n1: 1280 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                   n1: 1280 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                    n1: 1280 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                     n0: 1280 0x4051143: main (benchmark_main.cc:18)
+      n1: 1280 0x402BF97: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:74)
+       n1: 1280 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+        n1: 1280 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+         n1: 1280 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+          n1: 1280 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+           n1: 1280 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+            n1: 1280 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+             n1: 1280 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+              n1: 1280 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+               n1: 1280 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                n1: 1280 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                 n1: 1280 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                  n1: 1280 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                   n1: 1280 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                    n1: 1280 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                     n0: 1280 0x4051143: main (benchmark_main.cc:18)
+    n1: 1280 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n0: 1280 in 2 places, all below massif's threshold (1.00%)
+   n0: 64 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 2080 0x50DE9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x50DEA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x40239FB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x50C8613: call_init (libc-start.c:145)
+     n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x42FC457: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x42FC813: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x50C8613: call_init (libc-start.c:145)
+      n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1429 0x4029527: std::__new_allocator<char>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1429 0x4027CD7: allocate (allocator.h:198)
+   n1: 1429 0x4027CD7: allocate (alloc_traits.h:482)
+    n1: 1429 0x4027CD7: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) (basic_string.h:126)
+     n2: 1429 0x4026BDF: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) (basic_string.tcc:159)
+      n1: 1057 0x4034C6B: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) (basic_string.tcc:332)
+       n0: 1057 in 4 places, all below massif's threshold (1.00%)
+      n0: 372 in 6 places, all below massif's threshold (1.00%)
+ n1: 1344 0x431F35B: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1344 0x4319F07: allocate (alloc_traits.h:482)
+   n1: 1344 0x4319F07: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1344 0x4316D0B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 1344 0x4313BC7: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 1344 0x430FB8B: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 1344 0x430CBF7: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 1344 0x402505B: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 1344 in 7 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 1280 0x4035E33: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x40350BB: allocate (allocator.h:198)
+   n1: 1280 0x40350BB: allocate (alloc_traits.h:482)
+    n2: 1280 0x40350BB: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x4035AFF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x403577B: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x40353AF: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=60
+#-----------
+time=12220402
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=61
+#-----------
+time=12344749
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=62
+#-----------
+time=12469096
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=63
+#-----------
+time=12593443
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=64
+#-----------
+time=12717790
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=65
+#-----------
+time=12842137
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=66
+#-----------
+time=12966484
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=67
+#-----------
+time=13090831
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=68
+#-----------
+time=13215178
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=69
+#-----------
+time=13339525
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=detailed
+n8: 96345 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4DC5863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x447AB13: call_init (dl-init.c:74)
+   n1: 73728 0x447AB13: call_init (dl-init.c:26)
+    n1: 73728 0x447AC23: _dl_init (dl-init.c:121)
+     n0: 73728 0x4490A77: (below main) (dl-start.S:46)
+ n0: 8580 in 57 places, all below massif's threshold (1.00%)
+ n1: 4000 0x40CAF3F: google::protobuf::MessageLite::New(google::protobuf::Arena*) const (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+  n3: 4000 0x40924E7: void absl::lts_20250512::functional_internal::InvokeObject<google::protobuf::internal::GenericTypeHandler<google::protobuf::MessageLite>::GetNewFromPrototypeFunc(google::protobuf::MessageLite const*)::{lambda(google::protobuf::Arena*, void*&)#1}, void, google::protobuf::Arena*, void*&>(absl::lts_20250512::functional_internal::VoidPtr, absl::lts_20250512::functional_internal::ForwardT<google::protobuf::Arena*>::type, absl::lts_20250512::functional_internal::ForwardT<void*&>::type) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1920 0x4084D23: google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n2: 1920 0x40858C3: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n1: 1920 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n0: 1920 in 3 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+   n1: 1840 0x4084CEB: google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n2: 1840 0x40858C3: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n1: 1600 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n1: 1600 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+       n0: 1600 in 3 places, all below massif's threshold (1.00%)
+     n0: 240 in 1 place, below massif's threshold (1.00%)
+   n0: 240 in 1 place, below massif's threshold (1.00%)
+ n2: 3904 0x4054C23: google::protobuf::internal::ArenaStringPtr::MutableNoCopy[abi:cxx11](google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+  n2: 3904 0x40874BB: google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n2: 3840 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 2560 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n2: 2560 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n1: 1280 0x402BE2B: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:64)
+       n1: 1280 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+        n1: 1280 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+         n1: 1280 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+          n1: 1280 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+           n1: 1280 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+            n1: 1280 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+             n1: 1280 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+              n1: 1280 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+               n1: 1280 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                n1: 1280 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                 n1: 1280 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                  n1: 1280 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                   n1: 1280 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                    n1: 1280 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                     n0: 1280 0x4051143: main (benchmark_main.cc:18)
+      n1: 1280 0x402BF97: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:74)
+       n1: 1280 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+        n1: 1280 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+         n1: 1280 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+          n1: 1280 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+           n1: 1280 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+            n1: 1280 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+             n1: 1280 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+              n1: 1280 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+               n1: 1280 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                n1: 1280 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                 n1: 1280 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                  n1: 1280 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                   n1: 1280 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                    n1: 1280 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                     n0: 1280 0x4051143: main (benchmark_main.cc:18)
+    n1: 1280 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n0: 1280 in 2 places, all below massif's threshold (1.00%)
+   n0: 64 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 2080 0x50DE9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x50DEA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x40239FB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x50C8613: call_init (libc-start.c:145)
+     n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x42FC457: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x42FC813: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x50C8613: call_init (libc-start.c:145)
+      n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1429 0x4029527: std::__new_allocator<char>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1429 0x4027CD7: allocate (allocator.h:198)
+   n1: 1429 0x4027CD7: allocate (alloc_traits.h:482)
+    n1: 1429 0x4027CD7: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) (basic_string.h:126)
+     n2: 1429 0x4026BDF: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) (basic_string.tcc:159)
+      n1: 1057 0x4034C6B: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) (basic_string.tcc:332)
+       n0: 1057 in 4 places, all below massif's threshold (1.00%)
+      n0: 372 in 6 places, all below massif's threshold (1.00%)
+ n1: 1344 0x431F35B: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1344 0x4319F07: allocate (alloc_traits.h:482)
+   n1: 1344 0x4319F07: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1344 0x4316D0B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 1344 0x4313BC7: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 1344 0x430FB8B: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 1344 0x430CBF7: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 1344 0x402505B: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 1344 in 7 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 1280 0x4035E33: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x40350BB: allocate (allocator.h:198)
+   n1: 1280 0x40350BB: allocate (alloc_traits.h:482)
+    n2: 1280 0x40350BB: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x4035AFF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x403577B: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x40353AF: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=70
+#-----------
+time=13463872
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=71
+#-----------
+time=13588219
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=72
+#-----------
+time=13712566
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=73
+#-----------
+time=13836913
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=74
+#-----------
+time=13961260
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=75
+#-----------
+time=14085607
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=76
+#-----------
+time=14209954
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=77
+#-----------
+time=14334301
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=78
+#-----------
+time=14458648
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=79
+#-----------
+time=14582995
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=detailed
+n8: 96345 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4DC5863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x447AB13: call_init (dl-init.c:74)
+   n1: 73728 0x447AB13: call_init (dl-init.c:26)
+    n1: 73728 0x447AC23: _dl_init (dl-init.c:121)
+     n0: 73728 0x4490A77: (below main) (dl-start.S:46)
+ n0: 8580 in 57 places, all below massif's threshold (1.00%)
+ n1: 4000 0x40CAF3F: google::protobuf::MessageLite::New(google::protobuf::Arena*) const (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+  n3: 4000 0x40924E7: void absl::lts_20250512::functional_internal::InvokeObject<google::protobuf::internal::GenericTypeHandler<google::protobuf::MessageLite>::GetNewFromPrototypeFunc(google::protobuf::MessageLite const*)::{lambda(google::protobuf::Arena*, void*&)#1}, void, google::protobuf::Arena*, void*&>(absl::lts_20250512::functional_internal::VoidPtr, absl::lts_20250512::functional_internal::ForwardT<google::protobuf::Arena*>::type, absl::lts_20250512::functional_internal::ForwardT<void*&>::type) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1920 0x4084D23: google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n2: 1920 0x40858C3: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n1: 1920 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n0: 1920 in 3 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+   n1: 1840 0x4084CEB: google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n2: 1840 0x40858C3: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n1: 1600 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n1: 1600 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+       n0: 1600 in 3 places, all below massif's threshold (1.00%)
+     n0: 240 in 1 place, below massif's threshold (1.00%)
+   n0: 240 in 1 place, below massif's threshold (1.00%)
+ n2: 3904 0x4054C23: google::protobuf::internal::ArenaStringPtr::MutableNoCopy[abi:cxx11](google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+  n2: 3904 0x40874BB: google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n2: 3840 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 2560 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n2: 2560 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n1: 1280 0x402BE2B: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:64)
+       n1: 1280 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+        n1: 1280 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+         n1: 1280 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+          n1: 1280 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+           n1: 1280 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+            n1: 1280 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+             n1: 1280 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+              n1: 1280 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+               n1: 1280 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                n1: 1280 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                 n1: 1280 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                  n1: 1280 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                   n1: 1280 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                    n1: 1280 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                     n0: 1280 0x4051143: main (benchmark_main.cc:18)
+      n1: 1280 0x402BF97: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:74)
+       n1: 1280 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+        n1: 1280 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+         n1: 1280 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+          n1: 1280 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+           n1: 1280 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+            n1: 1280 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+             n1: 1280 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+              n1: 1280 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+               n1: 1280 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                n1: 1280 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                 n1: 1280 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                  n1: 1280 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                   n1: 1280 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                    n1: 1280 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                     n0: 1280 0x4051143: main (benchmark_main.cc:18)
+    n1: 1280 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n0: 1280 in 2 places, all below massif's threshold (1.00%)
+   n0: 64 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 2080 0x50DE9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x50DEA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x40239FB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x50C8613: call_init (libc-start.c:145)
+     n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x42FC457: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x42FC813: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x50C8613: call_init (libc-start.c:145)
+      n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1429 0x4029527: std::__new_allocator<char>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1429 0x4027CD7: allocate (allocator.h:198)
+   n1: 1429 0x4027CD7: allocate (alloc_traits.h:482)
+    n1: 1429 0x4027CD7: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) (basic_string.h:126)
+     n2: 1429 0x4026BDF: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) (basic_string.tcc:159)
+      n1: 1057 0x4034C6B: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) (basic_string.tcc:332)
+       n0: 1057 in 4 places, all below massif's threshold (1.00%)
+      n0: 372 in 6 places, all below massif's threshold (1.00%)
+ n1: 1344 0x431F35B: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1344 0x4319F07: allocate (alloc_traits.h:482)
+   n1: 1344 0x4319F07: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1344 0x4316D0B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 1344 0x4313BC7: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 1344 0x430FB8B: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 1344 0x430CBF7: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 1344 0x402505B: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 1344 in 7 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 1280 0x4035E33: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x40350BB: allocate (allocator.h:198)
+   n1: 1280 0x40350BB: allocate (alloc_traits.h:482)
+    n2: 1280 0x40350BB: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x4035AFF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x403577B: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x40353AF: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=80
+#-----------
+time=14707342
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=81
+#-----------
+time=14831689
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=82
+#-----------
+time=14956036
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=83
+#-----------
+time=15080383
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=84
+#-----------
+time=15204730
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=85
+#-----------
+time=15329077
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=86
+#-----------
+time=15453424
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=87
+#-----------
+time=15577771
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=88
+#-----------
+time=15702118
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=89
+#-----------
+time=15826465
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=detailed
+n8: 96345 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4DC5863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x447AB13: call_init (dl-init.c:74)
+   n1: 73728 0x447AB13: call_init (dl-init.c:26)
+    n1: 73728 0x447AC23: _dl_init (dl-init.c:121)
+     n0: 73728 0x4490A77: (below main) (dl-start.S:46)
+ n0: 8580 in 57 places, all below massif's threshold (1.00%)
+ n1: 4000 0x40CAF3F: google::protobuf::MessageLite::New(google::protobuf::Arena*) const (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+  n3: 4000 0x40924E7: void absl::lts_20250512::functional_internal::InvokeObject<google::protobuf::internal::GenericTypeHandler<google::protobuf::MessageLite>::GetNewFromPrototypeFunc(google::protobuf::MessageLite const*)::{lambda(google::protobuf::Arena*, void*&)#1}, void, google::protobuf::Arena*, void*&>(absl::lts_20250512::functional_internal::VoidPtr, absl::lts_20250512::functional_internal::ForwardT<google::protobuf::Arena*>::type, absl::lts_20250512::functional_internal::ForwardT<void*&>::type) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1920 0x4084D23: google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n2: 1920 0x40858C3: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n1: 1920 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n0: 1920 in 3 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+   n1: 1840 0x4084CEB: google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n2: 1840 0x40858C3: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n1: 1600 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n1: 1600 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+       n0: 1600 in 3 places, all below massif's threshold (1.00%)
+     n0: 240 in 1 place, below massif's threshold (1.00%)
+   n0: 240 in 1 place, below massif's threshold (1.00%)
+ n2: 3904 0x4054C23: google::protobuf::internal::ArenaStringPtr::MutableNoCopy[abi:cxx11](google::protobuf::Arena*) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+  n2: 3904 0x40874BB: google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n2: 3840 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 2560 0x408595B: google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n2: 2560 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+      n1: 1280 0x402BE2B: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:64)
+       n1: 1280 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+        n1: 1280 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+         n1: 1280 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+          n1: 1280 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+           n1: 1280 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+            n1: 1280 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+             n1: 1280 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+              n1: 1280 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+               n1: 1280 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                n1: 1280 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                 n1: 1280 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                  n1: 1280 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                   n1: 1280 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                    n1: 1280 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                     n0: 1280 0x4051143: main (benchmark_main.cc:18)
+      n1: 1280 0x402BF97: void (anonymous namespace)::BM_ReadProtobuf<true>(benchmark::State&) (access_benchmark.cpp:74)
+       n1: 1280 0x43107DB: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+        n1: 1280 0x436EA73: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+         n1: 1280 0x434B7E3: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+          n1: 1280 0x434C9D3: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+           n1: 1280 0x434E21F: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+            n1: 1280 0x434E007: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+             n1: 1280 0x434DDC7: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+              n1: 1280 0x434F6CF: std::function<void (int)>::operator()(int) const (std_function.h:591)
+               n1: 1280 0x434BE2B: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                n1: 1280 0x434CB6B: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                 n1: 1280 0x434D5FF: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                  n1: 1280 0x42F9EB3: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                   n1: 1280 0x42FAEB7: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                    n1: 1280 0x42FA6FF: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                     n0: 1280 0x4051143: main (benchmark_main.cc:18)
+    n1: 1280 0x40CF923: bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+     n0: 1280 in 2 places, all below massif's threshold (1.00%)
+   n0: 64 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 2080 0x50DE9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x50DEA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x40239FB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x50C8613: call_init (libc-start.c:145)
+     n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x42FC457: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x42FC813: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x50C8613: call_init (libc-start.c:145)
+      n1: 1040 0x50C8613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x4023F2F: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1429 0x4029527: std::__new_allocator<char>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1429 0x4027CD7: allocate (allocator.h:198)
+   n1: 1429 0x4027CD7: allocate (alloc_traits.h:482)
+    n1: 1429 0x4027CD7: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) (basic_string.h:126)
+     n2: 1429 0x4026BDF: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) (basic_string.tcc:159)
+      n1: 1057 0x4034C6B: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) (basic_string.tcc:332)
+       n0: 1057 in 4 places, all below massif's threshold (1.00%)
+      n0: 372 in 6 places, all below massif's threshold (1.00%)
+ n1: 1344 0x431F35B: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1344 0x4319F07: allocate (alloc_traits.h:482)
+   n1: 1344 0x4319F07: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1344 0x4316D0B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 1344 0x4313BC7: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 1344 0x430FB8B: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 1344 0x430CBF7: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 1344 0x402505B: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 1344 in 7 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 1280 0x4035E33: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x40350BB: allocate (allocator.h:198)
+   n1: 1280 0x40350BB: allocate (alloc_traits.h:482)
+    n2: 1280 0x40350BB: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x4035AFF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x403577B: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x40353AF: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=90
+#-----------
+time=15950812
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=91
+#-----------
+time=16075159
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=92
+#-----------
+time=16199506
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=93
+#-----------
+time=16323853
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=94
+#-----------
+time=16448200
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=95
+#-----------
+time=16572547
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=96
+#-----------
+time=16696894
+mem_heap_B=96345
+mem_heap_extra_B=3431
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=97
+#-----------
+time=16810929
+mem_heap_B=84621
+mem_heap_extra_B=1107
+mem_stacks_B=0
+heap_tree=empty
