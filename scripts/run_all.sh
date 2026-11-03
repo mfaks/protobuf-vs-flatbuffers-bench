@@ -73,13 +73,14 @@ run_valgrind() {
     tail -4 "results/valgrind-$STAMP.log"
 }
 
-# This step uses the build-valgrind directory from run_valgrind.
+# Use the build-valgrind directory from run_valgrind.
 run_massif() {
     echo "== Massif heap profiles (all workloads) =="
     for size in 1/0 10/10 100/500 1000/5000
     do
         for bench in BM_EncodeProtobuf BM_EncodeFlatBuffers \
-                     BM_ParseAndReadFullProtobuf BM_ReadFullFlatBuffers
+                     BM_ParseAndReadFullProtobuf BM_ParseAndReadFullProtobufArena \
+                     BM_ReadFullFlatBuffers
         do
             name="$bench-$(echo "$size" | tr / -)"
             echo "Profiling $name"
@@ -103,7 +104,6 @@ then
             checks) build; run_checks ;;
             benchmarks) build; run_benchmarks ;;
             valgrind) run_valgrind ;;
-            # The massif step needs the Debug build from the valgrind step.
             massif) run_valgrind; run_massif ;;
             *) echo "Unknown option: $arg"; exit 1 ;;
         esac

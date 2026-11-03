@@ -7,9 +7,9 @@ namespace telemetry
 {
     // Build a FlatBuffers buffer. Child tables must be created before parents.
     // Collect offsets for strings and children, then build vectors and root.
-    std::string serialize_flatbuffers(const TelemetryBatch& batch)
+    std::string serialize_flatbuffers(const TelemetryBatch& batch, std::size_t initial_size)
     {
-        ::flatbuffers::FlatBufferBuilder builder;
+        ::flatbuffers::FlatBufferBuilder builder(initial_size);
         const auto service_name = builder.CreateString(batch.service_name);
         std::vector<::flatbuffers::Offset<flatbuffers::Metric>> metrics;
         metrics.reserve(batch.metrics.size());

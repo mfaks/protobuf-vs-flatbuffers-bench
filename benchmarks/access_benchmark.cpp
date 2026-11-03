@@ -7,6 +7,7 @@
 #include "workloads.h"
 
 #include <benchmark/benchmark.h>
+#include <google/protobuf/arena.h>
 
 #include <cstdint>
 
@@ -56,12 +57,40 @@ namespace
     }
 
     // This benchmark measures a Protobuf read. The measurement includes message parse and cleanup.
-    template <bool Full> void BM_ReadProtobuf(benchmark::State& state)
+    // UseArena=true allocates the message and its strings in an arena that is freed in one step.
+    template <bool Full, bool UseArena = false> void BM_ReadProtobuf(benchmark::State& state)
     {
         const auto batch = telemetry::generate_batch(state.range(0), state.range(1));
         const auto encoded = telemetry::serialize_protobuf(batch);
-        telemetry::protobuf::TelemetryBatch prepared;
-        if (!prepared.ParseFromString(encoded) || read_batch<Full>(prepared) != read_batch<Full>(batch))
+
+        // Each call includes allocation, parsing, and cleanup of a new message.
+        const auto parse_and_read = [&encoded](ReadResult& result)
+        {
+            if constexpr (UseArena)
+            {
+                google::protobuf::Arena arena;
+                auto* decoded = google::protobuf::Arena::Create<telemetry::protobuf::TelemetryBatch>(&arena);
+                if (!decoded->ParseFromString(encoded))
+                {
+                    return false;
+                }
+                result = read_batch<Full>(*decoded);
+            }
+            else
+            {
+                telemetry::protobuf::TelemetryBatch decoded;
+                if (!decoded.ParseFromString(encoded))
+                {
+                    return false;
+                }
+                result = read_batch<Full>(decoded);
+            }
+            return true;
+        };
+
+        // Validate with the same code path. The validation message is freed before the timed loop.
+        ReadResult expected;
+        if (!parse_and_read(expected) || expected != read_batch<Full>(batch))
         {
             state.SkipWithError("Protobuf read does not match the original batch");
             return;
@@ -69,14 +98,12 @@ namespace
 
         for (auto _ : state)
         {
-            // Each iteration includes allocation, parsing, and cleanup of a new message.
-            telemetry::protobuf::TelemetryBatch decoded;
-            if (!decoded.ParseFromString(encoded))
+            ReadResult result;
+            if (!parse_and_read(result))
             {
                 state.SkipWithError("Failed to parse Protobuf batch");
                 break;
             }
-            auto result = read_batch<Full>(decoded);
             benchmark::DoNotOptimize(result);
         }
 
@@ -143,6 +170,8 @@ namespace
     BENCHMARK_TEMPLATE(BM_ReadFlatBuffers, false)->Name("BM_ReadPartialFlatBuffers")->Apply(workloads);
 
     BENCHMARK_TEMPLATE(BM_ReadProtobuf, true)->Name("BM_ParseAndReadFullProtobuf")->Apply(workloads);
+
+    BENCHMARK_TEMPLATE(BM_ReadProtobuf, true, true)->Name("BM_ParseAndReadFullProtobufArena")->Apply(workloads);
 
     BENCHMARK_TEMPLATE(BM_ReadFlatBuffers, true)->Name("BM_ReadFullFlatBuffers")->Apply(workloads);
 

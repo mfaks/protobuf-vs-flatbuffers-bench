@@ -42,7 +42,27 @@ namespace
     // Each registration below binds one serializer to BM_Encode and gives the case a name.
     BENCHMARK_CAPTURE(BM_Encode, Protobuf, telemetry::serialize_protobuf)->Name("BM_EncodeProtobuf")->Apply(workloads);
 
-    BENCHMARK_CAPTURE(BM_Encode, FlatBuffers, telemetry::serialize_flatbuffers)
+    // serialize_flatbuffers has a default argument, so a lambda passes it as a one-argument function.
+    BENCHMARK_CAPTURE(
+        BM_Encode,
+        FlatBuffers,
+        [](const telemetry::TelemetryBatch& batch) { return telemetry::serialize_flatbuffers(batch); }
+    )
         ->Name("BM_EncodeFlatBuffers")
         ->Apply(workloads);
+
+    // The builder starts at the final payload size, so the buffer never grows during the encode.
+    void BM_EncodeFlatBuffersPresized(benchmark::State& state)
+    {
+        const auto final_size = telemetry::serialize_flatbuffers(telemetry::generate_batch(
+                                                                     static_cast<std::size_t>(state.range(0)),
+                                                                     static_cast<std::size_t>(state.range(1))
+                                                                 ))
+                                    .size();
+        BM_Encode(
+            state, [final_size](const telemetry::TelemetryBatch& batch)
+            { return telemetry::serialize_flatbuffers(batch, final_size); }
+        );
+    }
+    BENCHMARK(BM_EncodeFlatBuffersPresized)->Apply(workloads);
 } // namespace
