@@ -47,7 +47,7 @@ namespace
             const auto& integers = body.at("integer_sum");
             const auto& metrics = body.at("metric_sum");
             const auto& bytes = body.at("string_byte_sum");
-            
+
             // The type checks reject fractional or negative values before conversion to unsigned sums.
             if (!integers.is_number_unsigned() || !metrics.is_number() || !bytes.is_number_unsigned() ||
                 integers.get<std::uint64_t>() != expected.integer_sum || metrics.get<double>() != expected.metric_sum ||
