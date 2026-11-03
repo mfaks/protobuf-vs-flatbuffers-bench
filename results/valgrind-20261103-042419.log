@@ -1,0 +1,42 @@
+==11456== Memcheck, a memory error detector
+==11456== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==11456== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==11456== Command: ./build-valgrind/telemetry_benchmark
+==11456== 
+Protobuf encoded size: 63 bytes
+FlatBuffers encoded size: 192 bytes
+Protobuf decoded: metrics=1, logs=0
+FlatBuffers read: metrics=1, logs=0
+Protobuf encoded size: 958 bytes
+FlatBuffers encoded size: 2072 bytes
+Protobuf decoded: metrics=10, logs=10
+FlatBuffers read: metrics=10, logs=10
+Protobuf encoded size: 29998 bytes
+FlatBuffers encoded size: 59352 bytes
+Protobuf decoded: metrics=100, logs=500
+FlatBuffers read: metrics=100, logs=500
+Protobuf encoded size: 305798 bytes
+FlatBuffers encoded size: 624152 bytes
+Protobuf decoded: metrics=1000, logs=5000
+FlatBuffers read: metrics=1000, logs=5000
+Protobuf encoded size: 27 bytes
+FlatBuffers encoded size: 88 bytes
+Protobuf decoded: metrics=0, logs=0
+FlatBuffers read: metrics=0, logs=0
+Protobuf encoded size: 468 bytes
+FlatBuffers encoded size: 1040 bytes
+Protobuf decoded: metrics=10, logs=0
+FlatBuffers read: metrics=10, logs=0
+Protobuf encoded size: 517 bytes
+FlatBuffers encoded size: 1128 bytes
+Protobuf decoded: metrics=0, logs=10
+FlatBuffers read: metrics=0, logs=10
+==11456== 
+==11456== HEAP SUMMARY:
+==11456==     in use at exit: 0 bytes in 0 blocks
+==11456==   total heap usage: 110,747 allocs, 110,747 frees, 10,164,080 bytes allocated
+==11456== 
+==11456== All heap blocks were freed -- no leaks are possible
+==11456== 
+==11456== For lists of detected and suppressed errors, rerun with: -s
+==11456== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

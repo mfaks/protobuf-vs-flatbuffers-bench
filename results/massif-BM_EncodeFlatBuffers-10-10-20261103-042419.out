@@ -1,0 +1,1729 @@
+desc: --massif-out-file=results/massif-BM_EncodeFlatBuffers-10-10-20261103-042419.out
+cmd: ./build-valgrind/telemetry_benchmarks --benchmark_filter=^BM_EncodeFlatBuffers/10/10$ --benchmark_min_time=0.01s
+time_unit: i
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=1949594
+mem_heap_B=73728
+mem_heap_extra_B=8
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=2218177
+mem_heap_B=82724
+mem_heap_extra_B=980
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=3
+#-----------
+time=2614824
+mem_heap_B=87476
+mem_heap_extra_B=1340
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=4
+#-----------
+time=2922406
+mem_heap_B=87480
+mem_heap_extra_B=1352
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=5
+#-----------
+time=3380929
+mem_heap_B=87477
+mem_heap_extra_B=1339
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=3794592
+mem_heap_B=87988
+mem_heap_extra_B=1388
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=4040854
+mem_heap_B=87992
+mem_heap_extra_B=1384
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=8
+#-----------
+time=4393417
+mem_heap_B=87992
+mem_heap_extra_B=1384
+mem_stacks_B=0
+heap_tree=detailed
+n6: 87992 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 7480 in 41 places, all below massif's threshold (1.00%)
+ n1: 2112 0x4253CB: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2112 0x41FF77: allocate (alloc_traits.h:482)
+   n1: 2112 0x41FF77: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 2112 0x41CD7B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 2112 0x419C37: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 2112 0x415BFB: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 2112 0x412C67: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 2112 0x12E90F: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 2112 in 10 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 2080 0x4C6E9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x4C6EA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x12B9BB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x4C58613: call_init (libc-start.c:145)
+     n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x4024C7: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x402883: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x4C58613: call_init (libc-start.c:145)
+      n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1536 0x43A003: std::__new_allocator<std::__detail::_State<char> >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1536 0x42DF1B: allocate (alloc_traits.h:482)
+   n1: 1536 0x42DF1B: std::_Vector_base<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1536 0x429FDB: void std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::_M_realloc_insert<std::__detail::_State<char> >(__gnu_cxx::__normal_iterator<std::__detail::_State<char>*, std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > > >, std::__detail::_State<char>&&) (vector.tcc:459)
+     n1: 1536 0x427D7B: std::__detail::_State<char>& std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::emplace_back<std::__detail::_State<char> >(std::__detail::_State<char>&&) (vector.tcc:123)
+      n1: 1536 0x4266C3: std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::push_back(std::__detail::_State<char>&&) (stl_vector.h:1299)
+       n2: 1536 0x4235B3: std::__detail::_NFA<std::__cxx11::regex_traits<char> >::_M_insert_state(std::__detail::_State<char>) (regex_automaton.h:328)
+        n1: 1536 0x42E193: std::__detail::_NFA<std::__cxx11::regex_traits<char> >::_M_insert_matcher(std::function<bool (char)>) (regex_automaton.h:271)
+         n1: 1536 0x42B00B: void std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_insert_char_matcher<false, false>() (regex_compiler.tcc:385)
+          n1: 1536 0x4282EB: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_atom() (regex_compiler.tcc:311)
+           n1: 1536 0x4267D3: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_term() (regex_compiler.tcc:133)
+            n1: 1536 0x423717: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:115)
+             n2: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+              n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+               n2: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                 n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                  n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                   n2: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                    n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                     n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                      n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                       n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                        n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                         n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                          n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                           n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                            n1: 1536 0x420B5B: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_disjunction() (regex_compiler.tcc:91)
+                             n1: 1536 0x41E09F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_Compiler(char const*, char const*, std::locale const&, std::regex_constants::syntax_option_type) (regex_compiler.tcc:76)
+                              n1: 1536 0x41A8B3: std::__cxx11::basic_regex<char, std::__cxx11::regex_traits<char> >::_M_compile(char const*, char const*, std::regex_constants::syntax_option_type) (regex.h:809)
+                               n0: 1536 0x41819F: std::__cxx11::basic_regex<char, std::__cxx11::regex_traits<char> >::basic_regex<std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::regex_constants::syntax_option_type) (regex.h:522)
+                    n0: 0 in 1 place, below massif's threshold (1.00%)
+                n0: 0 in 1 place, below massif's threshold (1.00%)
+              n0: 0 in 1 place, below massif's threshold (1.00%)
+        n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 1056 0x4251AF: std::__new_allocator<std::vector<long, std::allocator<long> > >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1056 0x41F937: allocate (alloc_traits.h:482)
+   n1: 1056 0x41F937: std::_Vector_base<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1056 0x41C45B: void std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_realloc_insert<std::vector<long, std::allocator<long> > const&>(__gnu_cxx::__normal_iterator<std::vector<long, std::allocator<long> >*, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > > >, std::vector<long, std::allocator<long> > const&) (vector.tcc:459)
+     n1: 1056 0x4197F7: std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::push_back(std::vector<long, std::allocator<long> > const&) (stl_vector.h:1292)
+      n2: 1056 0x414447: benchmark::Benchmark::Args(std::vector<long, std::allocator<long> > const&) (benchmark_register.cc:333)
+       n1: 1056 0x12EA73: workloads(benchmark::Benchmark*) (workloads.h:10)
+        n1: 1056 0x1324C7: void std::__invoke_impl<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(std::__invoke_other, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:61)
+         n1: 1056 0x131503: std::enable_if<is_invocable_r_v<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>, void>::type std::__invoke_r<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:111)
+          n1: 1056 0x13042F: std::_Function_handler<void (benchmark::Benchmark*), void (*)(benchmark::Benchmark*)>::_M_invoke(std::_Any_data const&, benchmark::Benchmark*&&) (std_function.h:290)
+           n1: 1056 0x419917: std::function<void (benchmark::Benchmark*)>::operator()(benchmark::Benchmark*) const (std_function.h:591)
+            n1: 1056 0x414503: benchmark::Benchmark::Apply(std::function<void (benchmark::Benchmark*)> const&) (benchmark_register.cc:339)
+             n0: 1056 in 11 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=9
+#-----------
+time=4880639
+mem_heap_B=88002
+mem_heap_extra_B=1390
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=10
+#-----------
+time=5145700
+mem_heap_B=88006
+mem_heap_extra_B=1386
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=11
+#-----------
+time=5510744
+mem_heap_B=87991
+mem_heap_extra_B=1385
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=12
+#-----------
+time=5768071
+mem_heap_B=87989
+mem_heap_extra_B=1387
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=6226289
+mem_heap_B=87996
+mem_heap_extra_B=1380
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=14
+#-----------
+time=6476818
+mem_heap_B=88000
+mem_heap_extra_B=1392
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=15
+#-----------
+time=6862436
+mem_heap_B=87988
+mem_heap_extra_B=1388
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=16
+#-----------
+time=7089441
+mem_heap_B=87994
+mem_heap_extra_B=1382
+mem_stacks_B=0
+heap_tree=detailed
+n6: 87994 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 7482 in 41 places, all below massif's threshold (1.00%)
+ n1: 2112 0x4253CB: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2112 0x41FF77: allocate (alloc_traits.h:482)
+   n1: 2112 0x41FF77: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 2112 0x41CD7B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 2112 0x419C37: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 2112 0x415BFB: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 2112 0x412C67: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 2112 0x12E90F: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 2112 in 10 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 2080 0x4C6E9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x4C6EA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x12B9BB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x4C58613: call_init (libc-start.c:145)
+     n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x4024C7: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x402883: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x4C58613: call_init (libc-start.c:145)
+      n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1536 0x43A003: std::__new_allocator<std::__detail::_State<char> >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1536 0x42DF1B: allocate (alloc_traits.h:482)
+   n1: 1536 0x42DF1B: std::_Vector_base<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1536 0x429FDB: void std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::_M_realloc_insert<std::__detail::_State<char> >(__gnu_cxx::__normal_iterator<std::__detail::_State<char>*, std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > > >, std::__detail::_State<char>&&) (vector.tcc:459)
+     n1: 1536 0x427D7B: std::__detail::_State<char>& std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::emplace_back<std::__detail::_State<char> >(std::__detail::_State<char>&&) (vector.tcc:123)
+      n1: 1536 0x4266C3: std::vector<std::__detail::_State<char>, std::allocator<std::__detail::_State<char> > >::push_back(std::__detail::_State<char>&&) (stl_vector.h:1299)
+       n2: 1536 0x4235B3: std::__detail::_NFA<std::__cxx11::regex_traits<char> >::_M_insert_state(std::__detail::_State<char>) (regex_automaton.h:328)
+        n1: 1536 0x42E193: std::__detail::_NFA<std::__cxx11::regex_traits<char> >::_M_insert_matcher(std::function<bool (char)>) (regex_automaton.h:271)
+         n1: 1536 0x42B00B: void std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_insert_char_matcher<false, false>() (regex_compiler.tcc:385)
+          n1: 1536 0x4282EB: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_atom() (regex_compiler.tcc:311)
+           n1: 1536 0x4267D3: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_term() (regex_compiler.tcc:133)
+            n1: 1536 0x423717: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:115)
+             n2: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+              n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+               n2: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                 n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                  n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                   n2: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                    n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                     n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                      n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                       n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                        n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                         n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                          n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                           n1: 1536 0x42373F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_alternative() (regex_compiler.tcc:118)
+                            n1: 1536 0x420B5B: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_disjunction() (regex_compiler.tcc:91)
+                             n1: 1536 0x41E09F: std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_Compiler(char const*, char const*, std::locale const&, std::regex_constants::syntax_option_type) (regex_compiler.tcc:76)
+                              n1: 1536 0x41A8B3: std::__cxx11::basic_regex<char, std::__cxx11::regex_traits<char> >::_M_compile(char const*, char const*, std::regex_constants::syntax_option_type) (regex.h:809)
+                               n0: 1536 0x41819F: std::__cxx11::basic_regex<char, std::__cxx11::regex_traits<char> >::basic_regex<std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::regex_constants::syntax_option_type) (regex.h:522)
+                    n0: 0 in 1 place, below massif's threshold (1.00%)
+                n0: 0 in 1 place, below massif's threshold (1.00%)
+              n0: 0 in 1 place, below massif's threshold (1.00%)
+        n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 1056 0x4251AF: std::__new_allocator<std::vector<long, std::allocator<long> > >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1056 0x41F937: allocate (alloc_traits.h:482)
+   n1: 1056 0x41F937: std::_Vector_base<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1056 0x41C45B: void std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_realloc_insert<std::vector<long, std::allocator<long> > const&>(__gnu_cxx::__normal_iterator<std::vector<long, std::allocator<long> >*, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > > >, std::vector<long, std::allocator<long> > const&) (vector.tcc:459)
+     n1: 1056 0x4197F7: std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::push_back(std::vector<long, std::allocator<long> > const&) (stl_vector.h:1292)
+      n2: 1056 0x414447: benchmark::Benchmark::Args(std::vector<long, std::allocator<long> > const&) (benchmark_register.cc:333)
+       n1: 1056 0x12EA73: workloads(benchmark::Benchmark*) (workloads.h:10)
+        n1: 1056 0x1324C7: void std::__invoke_impl<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(std::__invoke_other, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:61)
+         n1: 1056 0x131503: std::enable_if<is_invocable_r_v<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>, void>::type std::__invoke_r<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:111)
+          n1: 1056 0x13042F: std::_Function_handler<void (benchmark::Benchmark*), void (*)(benchmark::Benchmark*)>::_M_invoke(std::_Any_data const&, benchmark::Benchmark*&&) (std_function.h:290)
+           n1: 1056 0x419917: std::function<void (benchmark::Benchmark*)>::operator()(benchmark::Benchmark*) const (std_function.h:591)
+            n1: 1056 0x414503: benchmark::Benchmark::Apply(std::function<void (benchmark::Benchmark*)> const&) (benchmark_register.cc:339)
+             n0: 1056 in 11 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=17
+#-----------
+time=7556625
+mem_heap_B=103562
+mem_heap_extra_B=1342
+mem_stacks_B=0
+heap_tree=peak
+n6: 103562 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n1: 16384 0x49D625B: std::basic_filebuf<char, std::char_traits<char> >::_M_allocate_internal_buffer() (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 16384 0x49DA277: std::basic_filebuf<char, std::char_traits<char> >::open(char const*, std::_Ios_Openmode) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+   n3: 16384 0x49DB123: std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream(char const*, std::_Ios_Openmode) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+    n1: 8192 0x46EF4F: benchmark::(anonymous namespace)::GetCacheSizesFromKVFS() (sysinfo.cc:278)
+     n1: 8192 0x46F48F: benchmark::(anonymous namespace)::GetCacheSizes() (sysinfo.cc:445)
+      n1: 8192 0x470593: benchmark::CPUInfo::CPUInfo() (sysinfo.cc:891)
+       n1: 8192 0x47049F: benchmark::CPUInfo::Get() (sysinfo.cc:883)
+        n1: 8192 0x46814F: benchmark::BenchmarkReporter::Context::Context() (reporter.cc:107)
+         n1: 8192 0x3FFAC7: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:410)
+          n1: 8192 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+           n1: 8192 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+            n0: 8192 0x15A1AF: main (benchmark_main.cc:18)
+    n1: 8192 0x4707E3: bool benchmark::(anonymous namespace)::ReadFromFile<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) (sysinfo.cc:218)
+     n1: 8192 0x46F13F: benchmark::(anonymous namespace)::GetCacheSizesFromKVFS() (sysinfo.cc:298)
+      n1: 8192 0x46F48F: benchmark::(anonymous namespace)::GetCacheSizes() (sysinfo.cc:445)
+       n1: 8192 0x470593: benchmark::CPUInfo::CPUInfo() (sysinfo.cc:891)
+        n1: 8192 0x47049F: benchmark::CPUInfo::Get() (sysinfo.cc:883)
+         n1: 8192 0x46814F: benchmark::BenchmarkReporter::Context::Context() (reporter.cc:107)
+          n1: 8192 0x3FFAC7: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:410)
+           n1: 8192 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+            n1: 8192 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+             n0: 8192 0x15A1AF: main (benchmark_main.cc:18)
+    n0: 0 in 1 place, below massif's threshold (1.00%)
+ n0: 8202 in 44 places, all below massif's threshold (1.00%)
+ n1: 2112 0x4253CB: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2112 0x41FF77: allocate (alloc_traits.h:482)
+   n1: 2112 0x41FF77: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 2112 0x41CD7B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 2112 0x419C37: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 2112 0x415BFB: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 2112 0x412C67: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 2112 0x12E90F: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 2112 in 10 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 2080 0x4C6E9CB: __new_exitfn (cxa_atexit.c:112)
+  n1: 2080 0x4C6EA67: __internal_atexit (cxa_atexit.c:44)
+   n0: 2080 in 2 places, all below massif's threshold (1.00%)
+ n1: 1056 0x4251AF: std::__new_allocator<std::vector<long, std::allocator<long> > >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1056 0x41F937: allocate (alloc_traits.h:482)
+   n1: 1056 0x41F937: std::_Vector_base<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1056 0x41C45B: void std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_realloc_insert<std::vector<long, std::allocator<long> > const&>(__gnu_cxx::__normal_iterator<std::vector<long, std::allocator<long> >*, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > > >, std::vector<long, std::allocator<long> > const&) (vector.tcc:459)
+     n1: 1056 0x4197F7: std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::push_back(std::vector<long, std::allocator<long> > const&) (stl_vector.h:1292)
+      n2: 1056 0x414447: benchmark::Benchmark::Args(std::vector<long, std::allocator<long> > const&) (benchmark_register.cc:333)
+       n1: 1056 0x12EA73: workloads(benchmark::Benchmark*) (workloads.h:10)
+        n1: 1056 0x1324C7: void std::__invoke_impl<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(std::__invoke_other, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:61)
+         n1: 1056 0x131503: std::enable_if<is_invocable_r_v<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>, void>::type std::__invoke_r<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:111)
+          n1: 1056 0x13042F: std::_Function_handler<void (benchmark::Benchmark*), void (*)(benchmark::Benchmark*)>::_M_invoke(std::_Any_data const&, benchmark::Benchmark*&&) (std_function.h:290)
+           n1: 1056 0x419917: std::function<void (benchmark::Benchmark*)>::operator()(benchmark::Benchmark*) const (std_function.h:591)
+            n1: 1056 0x414503: benchmark::Benchmark::Apply(std::function<void (benchmark::Benchmark*)> const&) (benchmark_register.cc:339)
+             n0: 1056 in 11 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=18
+#-----------
+time=7769045
+mem_heap_B=86560
+mem_heap_extra_B=1384
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=8257841
+mem_heap_B=92769
+mem_heap_extra_B=1687
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=20
+#-----------
+time=8685335
+mem_heap_B=90966
+mem_heap_extra_B=1738
+mem_stacks_B=0
+heap_tree=detailed
+n7: 90966 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 9686 in 61 places, all below massif's threshold (1.00%)
+ n1: 2112 0x4253CB: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2112 0x41FF77: allocate (alloc_traits.h:482)
+   n1: 2112 0x41FF77: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 2112 0x41CD7B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 2112 0x419C37: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 2112 0x415BFB: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 2112 0x412C67: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 2112 0x12E90F: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 2112 in 10 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 2080 0x4C6E9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x4C6EA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x12B9BB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x4C58613: call_init (libc-start.c:145)
+     n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x4024C7: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x402883: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x4C58613: call_init (libc-start.c:145)
+      n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1280 0x141377: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x1405FF: allocate (allocator.h:198)
+   n1: 1280 0x1405FF: allocate (alloc_traits.h:482)
+    n2: 1280 0x1405FF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x141043: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x140CBF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x1408F3: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 1056 0x4251AF: std::__new_allocator<std::vector<long, std::allocator<long> > >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1056 0x41F937: allocate (alloc_traits.h:482)
+   n1: 1056 0x41F937: std::_Vector_base<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1056 0x41C45B: void std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_realloc_insert<std::vector<long, std::allocator<long> > const&>(__gnu_cxx::__normal_iterator<std::vector<long, std::allocator<long> >*, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > > >, std::vector<long, std::allocator<long> > const&) (vector.tcc:459)
+     n1: 1056 0x4197F7: std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::push_back(std::vector<long, std::allocator<long> > const&) (stl_vector.h:1292)
+      n2: 1056 0x414447: benchmark::Benchmark::Args(std::vector<long, std::allocator<long> > const&) (benchmark_register.cc:333)
+       n1: 1056 0x12EA73: workloads(benchmark::Benchmark*) (workloads.h:10)
+        n1: 1056 0x1324C7: void std::__invoke_impl<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(std::__invoke_other, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:61)
+         n1: 1056 0x131503: std::enable_if<is_invocable_r_v<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>, void>::type std::__invoke_r<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:111)
+          n1: 1056 0x13042F: std::_Function_handler<void (benchmark::Benchmark*), void (*)(benchmark::Benchmark*)>::_M_invoke(std::_Any_data const&, benchmark::Benchmark*&&) (std_function.h:290)
+           n1: 1056 0x419917: std::function<void (benchmark::Benchmark*)>::operator()(benchmark::Benchmark*) const (std_function.h:591)
+            n1: 1056 0x414503: benchmark::Benchmark::Apply(std::function<void (benchmark::Benchmark*)> const&) (benchmark_register.cc:339)
+             n0: 1056 in 11 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n2: 1024 0x14848B: flatbuffers::DefaultAllocator::allocate(unsigned long) (default_allocator.h:29)
+  n1: 1024 0x1485EF: flatbuffers::Allocate(flatbuffers::Allocator*, unsigned long) (default_allocator.h:43)
+   n1: 1024 0x14DC03: flatbuffers::vector_downward<unsigned int>::reallocate(unsigned long) (vector_downward.h:289)
+    n1: 1024 0x14BFDF: flatbuffers::vector_downward<unsigned int>::ensure_space(unsigned long) (vector_downward.h:149)
+     n1: 1024 0x14BED3: flatbuffers::vector_downward<unsigned int>::make_space(unsigned long) (vector_downward.h:157)
+      n1: 1024 0x14DA0F: flatbuffers::vector_downward<unsigned int>::fill(unsigned long) (vector_downward.h:223)
+       n1: 1024 0x14C6E7: flatbuffers::FlatBufferBuilderImpl<false>::PreAlign(unsigned long, unsigned long) (flatbuffer_builder.h:532)
+        n1: 1024 0x14DCA7: void flatbuffers::FlatBufferBuilderImpl<false>::PreAlign<unsigned int>(unsigned long) (flatbuffer_builder.h:540)
+         n1: 1024 0x14C057: flatbuffers::FlatBufferBuilderImpl<false>::CreateStringImpl(char const*, unsigned long) (flatbuffer_builder.h:1414)
+          n1: 1024 0x14A9BB: flatbuffers::Offset<flatbuffers::String> flatbuffers::FlatBufferBuilderImpl<false>::CreateString<flatbuffers::Offset>(char const*, unsigned long) (flatbuffer_builder.h:550)
+           n1: 1024 0x149D7F: flatbuffers::Offset<flatbuffers::String> flatbuffers::FlatBufferBuilderImpl<false>::CreateString<flatbuffers::Offset>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (flatbuffer_builder.h:576)
+            n1: 1024 0x147E07: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:13)
+             n2: 1024 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+              n1: 1024 0x12D3E7: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:22)
+               n1: 1024 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+                n1: 1024 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+                 n1: 1024 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+                  n1: 1024 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+                   n1: 1024 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                    n1: 1024 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                     n1: 1024 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                      n1: 1024 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                       n1: 1024 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                        n1: 1024 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                         n1: 1024 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                          n1: 1024 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                           n1: 1024 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                            n1: 1024 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                             n1: 1024 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                              n0: 1024 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+              n0: 0 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=21
+#-----------
+time=9126668
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=22
+#-----------
+time=9466131
+mem_heap_B=95899
+mem_heap_extra_B=1797
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=9732203
+mem_heap_B=94359
+mem_heap_extra_B=1769
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=24
+#-----------
+time=10170057
+mem_heap_B=93591
+mem_heap_extra_B=1769
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=10429207
+mem_heap_B=94359
+mem_heap_extra_B=1769
+mem_stacks_B=0
+heap_tree=detailed
+n8: 94359 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 9124 in 60 places, all below massif's threshold (1.00%)
+ n1: 2675 0x13306B: std::__new_allocator<char>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2675 0x1318C3: allocate (allocator.h:198)
+   n1: 2675 0x1318C3: allocate (alloc_traits.h:482)
+    n1: 2675 0x1318C3: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) (basic_string.h:126)
+     n2: 2675 0x130737: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) (basic_string.tcc:159)
+      n2: 2073 0x12FB7F: void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) (basic_string.tcc:229)
+       n1: 2073 0x149247: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, unsigned long, std::allocator<char> const&) (basic_string.h:627)
+        n1: 2073 0x1481EB: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:68)
+         n2: 2073 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+          n1: 2073 0x12D3E7: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:22)
+           n1: 2073 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+            n1: 2073 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+             n1: 2073 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+              n1: 2073 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+               n1: 2073 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                n1: 2073 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                 n1: 2073 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                  n1: 2073 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                   n1: 2073 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                    n1: 2073 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                     n1: 2073 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                      n1: 2073 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                       n1: 2073 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                        n1: 2073 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                         n1: 2073 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                          n1: 2073 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                           n0: 2073 0x15A1AF: main (benchmark_main.cc:18)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+      n0: 602 in 5 places, all below massif's threshold (1.00%)
+ n2: 2304 0x14848B: flatbuffers::DefaultAllocator::allocate(unsigned long) (default_allocator.h:29)
+  n1: 2304 0x1483AB: flatbuffers::Allocator::reallocate_downward(unsigned char*, unsigned long, unsigned long, unsigned long, unsigned long) (allocator.h:45)
+   n1: 2304 0x1487E7: flatbuffers::ReallocateDownward(flatbuffers::Allocator*, unsigned char*, unsigned long, unsigned long, unsigned long, unsigned long) (default_allocator.h:58)
+    n1: 2304 0x14DBD7: flatbuffers::vector_downward<unsigned int>::reallocate(unsigned long) (vector_downward.h:286)
+     n1: 2304 0x14BFDF: flatbuffers::vector_downward<unsigned int>::ensure_space(unsigned long) (vector_downward.h:149)
+      n2: 2304 0x14BED3: flatbuffers::vector_downward<unsigned int>::make_space(unsigned long) (vector_downward.h:157)
+       n1: 2304 0x14DA87: void flatbuffers::vector_downward<unsigned int>::push_small<unsigned int>(unsigned int const&) (vector_downward.h:209)
+        n1: 2304 0x14BDFF: unsigned int flatbuffers::FlatBufferBuilderImpl<false>::PushElement<unsigned int, unsigned int>(unsigned int) (flatbuffer_builder.h:315)
+         n1: 2304 0x14A55F: void flatbuffers::FlatBufferBuilderImpl<false>::AddElement<unsigned int>(unsigned short, unsigned int, unsigned int) (flatbuffer_builder.h:341)
+          n1: 2304 0x1492BB: void flatbuffers::FlatBufferBuilderImpl<false>::AddOffset<flatbuffers::String>(unsigned short, flatbuffers::Offset<flatbuffers::String>) (flatbuffer_builder.h:352)
+           n1: 2304 0x14890F: telemetry::flatbuffers::AttributeBuilder::add_key(flatbuffers::Offset<flatbuffers::String>) (telemetry_generated.h:98)
+            n1: 2304 0x148A63: telemetry::flatbuffers::CreateAttribute(flatbuffers::FlatBufferBuilderImpl<false>&, flatbuffers::Offset<flatbuffers::String>, flatbuffers::Offset<flatbuffers::String>) (telemetry_generated.h:120)
+             n1: 2304 0x1480A7: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:53)
+              n2: 2304 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+               n1: 2304 0x12D47F: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:26)
+                n1: 2304 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+                 n1: 2304 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+                  n1: 2304 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+                   n1: 2304 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+                    n1: 2304 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                     n1: 2304 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                      n1: 2304 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                       n1: 2304 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                        n1: 2304 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                         n1: 2304 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                          n1: 2304 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                           n1: 2304 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                            n1: 2304 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                             n1: 2304 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                              n0: 2304 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+               n0: 0 in 1 place, below massif's threshold (1.00%)
+       n0: 0 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 2112 0x4253CB: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2112 0x41FF77: allocate (alloc_traits.h:482)
+   n1: 2112 0x41FF77: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 2112 0x41CD7B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 2112 0x419C37: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 2112 0x415BFB: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 2112 0x412C67: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 2112 0x12E90F: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 2112 in 10 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 2080 0x4C6E9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x4C6EA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x12B9BB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x4C58613: call_init (libc-start.c:145)
+     n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x4024C7: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x402883: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x4C58613: call_init (libc-start.c:145)
+      n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1280 0x141377: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x1405FF: allocate (allocator.h:198)
+   n1: 1280 0x1405FF: allocate (alloc_traits.h:482)
+    n2: 1280 0x1405FF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x141043: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x140CBF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x1408F3: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 1056 0x4251AF: std::__new_allocator<std::vector<long, std::allocator<long> > >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1056 0x41F937: allocate (alloc_traits.h:482)
+   n1: 1056 0x41F937: std::_Vector_base<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1056 0x41C45B: void std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_realloc_insert<std::vector<long, std::allocator<long> > const&>(__gnu_cxx::__normal_iterator<std::vector<long, std::allocator<long> >*, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > > >, std::vector<long, std::allocator<long> > const&) (vector.tcc:459)
+     n1: 1056 0x4197F7: std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::push_back(std::vector<long, std::allocator<long> > const&) (stl_vector.h:1292)
+      n2: 1056 0x414447: benchmark::Benchmark::Args(std::vector<long, std::allocator<long> > const&) (benchmark_register.cc:333)
+       n1: 1056 0x12EA73: workloads(benchmark::Benchmark*) (workloads.h:10)
+        n1: 1056 0x1324C7: void std::__invoke_impl<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(std::__invoke_other, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:61)
+         n1: 1056 0x131503: std::enable_if<is_invocable_r_v<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>, void>::type std::__invoke_r<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:111)
+          n1: 1056 0x13042F: std::_Function_handler<void (benchmark::Benchmark*), void (*)(benchmark::Benchmark*)>::_M_invoke(std::_Any_data const&, benchmark::Benchmark*&&) (std_function.h:290)
+           n1: 1056 0x419917: std::function<void (benchmark::Benchmark*)>::operator()(benchmark::Benchmark*) const (std_function.h:591)
+            n1: 1056 0x414503: benchmark::Benchmark::Apply(std::function<void (benchmark::Benchmark*)> const&) (benchmark_register.cc:339)
+             n0: 1056 in 11 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=26
+#-----------
+time=10867061
+mem_heap_B=93591
+mem_heap_extra_B=1769
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=27
+#-----------
+time=11208183
+mem_heap_B=90966
+mem_heap_extra_B=1722
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=11548318
+mem_heap_B=95899
+mem_heap_extra_B=1781
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=29
+#-----------
+time=11814390
+mem_heap_B=94359
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=12252244
+mem_heap_B=93591
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=12593844
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=32
+#-----------
+time=12861387
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=13268489
+mem_heap_B=96432
+mem_heap_extra_B=1768
+mem_stacks_B=0
+heap_tree=detailed
+n8: 96432 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 9124 in 60 places, all below massif's threshold (1.00%)
+ n1: 4748 0x13306B: std::__new_allocator<char>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 4748 0x1318C3: allocate (allocator.h:198)
+   n1: 4748 0x1318C3: allocate (alloc_traits.h:482)
+    n1: 4748 0x1318C3: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) (basic_string.h:126)
+     n2: 4748 0x130737: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) (basic_string.tcc:159)
+      n2: 4146 0x12FB7F: void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) (basic_string.tcc:229)
+       n1: 4146 0x149247: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, unsigned long, std::allocator<char> const&) (basic_string.h:627)
+        n1: 4146 0x1481EB: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:68)
+         n2: 4146 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+          n1: 2073 0x12D3E7: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:22)
+           n1: 2073 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+            n1: 2073 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+             n1: 2073 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+              n1: 2073 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+               n1: 2073 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                n1: 2073 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                 n1: 2073 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                  n1: 2073 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                   n1: 2073 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                    n1: 2073 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                     n1: 2073 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                      n1: 2073 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                       n1: 2073 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                        n1: 2073 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                         n1: 2073 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                          n1: 2073 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                           n0: 2073 0x15A1AF: main (benchmark_main.cc:18)
+          n1: 2073 0x12D47F: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:26)
+           n1: 2073 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+            n1: 2073 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+             n1: 2073 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+              n1: 2073 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+               n1: 2073 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                n1: 2073 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                 n1: 2073 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                  n1: 2073 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                   n1: 2073 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                    n1: 2073 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                     n1: 2073 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                      n1: 2073 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                       n1: 2073 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                        n1: 2073 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                         n1: 2073 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                          n1: 2073 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                           n0: 2073 0x15A1AF: main (benchmark_main.cc:18)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+      n0: 602 in 5 places, all below massif's threshold (1.00%)
+ n2: 2304 0x14848B: flatbuffers::DefaultAllocator::allocate(unsigned long) (default_allocator.h:29)
+  n1: 2304 0x1483AB: flatbuffers::Allocator::reallocate_downward(unsigned char*, unsigned long, unsigned long, unsigned long, unsigned long) (allocator.h:45)
+   n1: 2304 0x1487E7: flatbuffers::ReallocateDownward(flatbuffers::Allocator*, unsigned char*, unsigned long, unsigned long, unsigned long, unsigned long) (default_allocator.h:58)
+    n1: 2304 0x14DBD7: flatbuffers::vector_downward<unsigned int>::reallocate(unsigned long) (vector_downward.h:286)
+     n1: 2304 0x14BFDF: flatbuffers::vector_downward<unsigned int>::ensure_space(unsigned long) (vector_downward.h:149)
+      n2: 2304 0x14BED3: flatbuffers::vector_downward<unsigned int>::make_space(unsigned long) (vector_downward.h:157)
+       n1: 2304 0x14DA87: void flatbuffers::vector_downward<unsigned int>::push_small<unsigned int>(unsigned int const&) (vector_downward.h:209)
+        n1: 2304 0x14BDFF: unsigned int flatbuffers::FlatBufferBuilderImpl<false>::PushElement<unsigned int, unsigned int>(unsigned int) (flatbuffer_builder.h:315)
+         n1: 2304 0x14A55F: void flatbuffers::FlatBufferBuilderImpl<false>::AddElement<unsigned int>(unsigned short, unsigned int, unsigned int) (flatbuffer_builder.h:341)
+          n1: 2304 0x1492BB: void flatbuffers::FlatBufferBuilderImpl<false>::AddOffset<flatbuffers::String>(unsigned short, flatbuffers::Offset<flatbuffers::String>) (flatbuffer_builder.h:352)
+           n1: 2304 0x14890F: telemetry::flatbuffers::AttributeBuilder::add_key(flatbuffers::Offset<flatbuffers::String>) (telemetry_generated.h:98)
+            n1: 2304 0x148A63: telemetry::flatbuffers::CreateAttribute(flatbuffers::FlatBufferBuilderImpl<false>&, flatbuffers::Offset<flatbuffers::String>, flatbuffers::Offset<flatbuffers::String>) (telemetry_generated.h:120)
+             n1: 2304 0x1480A7: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:53)
+              n2: 2304 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+               n1: 2304 0x12D47F: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:26)
+                n1: 2304 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+                 n1: 2304 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+                  n1: 2304 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+                   n1: 2304 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+                    n1: 2304 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                     n1: 2304 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                      n1: 2304 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                       n1: 2304 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                        n1: 2304 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                         n1: 2304 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                          n1: 2304 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                           n1: 2304 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                            n1: 2304 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                             n1: 2304 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                              n0: 2304 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+               n0: 0 in 1 place, below massif's threshold (1.00%)
+       n0: 0 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 2112 0x4253CB: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2112 0x41FF77: allocate (alloc_traits.h:482)
+   n1: 2112 0x41FF77: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 2112 0x41CD7B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 2112 0x419C37: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 2112 0x415BFB: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 2112 0x412C67: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 2112 0x12E90F: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 2112 in 10 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 2080 0x4C6E9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x4C6EA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x12B9BB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x4C58613: call_init (libc-start.c:145)
+     n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x4024C7: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x402883: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x4C58613: call_init (libc-start.c:145)
+      n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1280 0x141377: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x1405FF: allocate (allocator.h:198)
+   n1: 1280 0x1405FF: allocate (alloc_traits.h:482)
+    n2: 1280 0x1405FF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x141043: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x140CBF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x1408F3: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 1056 0x4251AF: std::__new_allocator<std::vector<long, std::allocator<long> > >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1056 0x41F937: allocate (alloc_traits.h:482)
+   n1: 1056 0x41F937: std::_Vector_base<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1056 0x41C45B: void std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_realloc_insert<std::vector<long, std::allocator<long> > const&>(__gnu_cxx::__normal_iterator<std::vector<long, std::allocator<long> >*, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > > >, std::vector<long, std::allocator<long> > const&) (vector.tcc:459)
+     n1: 1056 0x4197F7: std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::push_back(std::vector<long, std::allocator<long> > const&) (stl_vector.h:1292)
+      n2: 1056 0x414447: benchmark::Benchmark::Args(std::vector<long, std::allocator<long> > const&) (benchmark_register.cc:333)
+       n1: 1056 0x12EA73: workloads(benchmark::Benchmark*) (workloads.h:10)
+        n1: 1056 0x1324C7: void std::__invoke_impl<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(std::__invoke_other, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:61)
+         n1: 1056 0x131503: std::enable_if<is_invocable_r_v<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>, void>::type std::__invoke_r<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:111)
+          n1: 1056 0x13042F: std::_Function_handler<void (benchmark::Benchmark*), void (*)(benchmark::Benchmark*)>::_M_invoke(std::_Any_data const&, benchmark::Benchmark*&&) (std_function.h:290)
+           n1: 1056 0x419917: std::function<void (benchmark::Benchmark*)>::operator()(benchmark::Benchmark*) const (std_function.h:591)
+            n1: 1056 0x414503: benchmark::Benchmark::Apply(std::function<void (benchmark::Benchmark*)> const&) (benchmark_register.cc:339)
+             n0: 1056 in 11 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=34
+#-----------
+time=13805691
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=35
+#-----------
+time=14212793
+mem_heap_B=96432
+mem_heap_extra_B=1768
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=14749995
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=37
+#-----------
+time=15157097
+mem_heap_B=96432
+mem_heap_extra_B=1768
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=38
+#-----------
+time=15694299
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=39
+#-----------
+time=16101401
+mem_heap_B=96432
+mem_heap_extra_B=1768
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=40
+#-----------
+time=16371060
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=41
+#-----------
+time=16638603
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=17045705
+mem_heap_B=96432
+mem_heap_extra_B=1768
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=43
+#-----------
+time=17315364
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=detailed
+n8: 93039 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 9084 in 60 places, all below massif's threshold (1.00%)
+ n1: 2675 0x13306B: std::__new_allocator<char>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2675 0x1318C3: allocate (allocator.h:198)
+   n1: 2675 0x1318C3: allocate (alloc_traits.h:482)
+    n1: 2675 0x1318C3: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) (basic_string.h:126)
+     n2: 2675 0x130737: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) (basic_string.tcc:159)
+      n2: 2073 0x12FB7F: void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) (basic_string.tcc:229)
+       n1: 2073 0x149247: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, unsigned long, std::allocator<char> const&) (basic_string.h:627)
+        n1: 2073 0x1481EB: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:68)
+         n2: 2073 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+          n1: 2073 0x12D3E7: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:22)
+           n1: 2073 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+            n1: 2073 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+             n1: 2073 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+              n1: 2073 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+               n1: 2073 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                n1: 2073 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                 n1: 2073 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                  n1: 2073 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                   n1: 2073 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                    n1: 2073 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                     n1: 2073 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                      n1: 2073 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                       n1: 2073 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                        n1: 2073 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                         n1: 2073 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                          n1: 2073 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                           n0: 2073 0x15A1AF: main (benchmark_main.cc:18)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+      n0: 602 in 5 places, all below massif's threshold (1.00%)
+ n1: 2112 0x4253CB: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2112 0x41FF77: allocate (alloc_traits.h:482)
+   n1: 2112 0x41FF77: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 2112 0x41CD7B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 2112 0x419C37: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 2112 0x415BFB: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 2112 0x412C67: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 2112 0x12E90F: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 2112 in 10 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 2080 0x4C6E9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x4C6EA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x12B9BB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x4C58613: call_init (libc-start.c:145)
+     n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x4024C7: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x402883: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x4C58613: call_init (libc-start.c:145)
+      n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1280 0x141377: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x1405FF: allocate (allocator.h:198)
+   n1: 1280 0x1405FF: allocate (alloc_traits.h:482)
+    n2: 1280 0x1405FF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x141043: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x140CBF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x1408F3: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 1056 0x4251AF: std::__new_allocator<std::vector<long, std::allocator<long> > >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1056 0x41F937: allocate (alloc_traits.h:482)
+   n1: 1056 0x41F937: std::_Vector_base<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1056 0x41C45B: void std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_realloc_insert<std::vector<long, std::allocator<long> > const&>(__gnu_cxx::__normal_iterator<std::vector<long, std::allocator<long> >*, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > > >, std::vector<long, std::allocator<long> > const&) (vector.tcc:459)
+     n1: 1056 0x4197F7: std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::push_back(std::vector<long, std::allocator<long> > const&) (stl_vector.h:1292)
+      n2: 1056 0x414447: benchmark::Benchmark::Args(std::vector<long, std::allocator<long> > const&) (benchmark_register.cc:333)
+       n1: 1056 0x12EA73: workloads(benchmark::Benchmark*) (workloads.h:10)
+        n1: 1056 0x1324C7: void std::__invoke_impl<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(std::__invoke_other, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:61)
+         n1: 1056 0x131503: std::enable_if<is_invocable_r_v<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>, void>::type std::__invoke_r<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:111)
+          n1: 1056 0x13042F: std::_Function_handler<void (benchmark::Benchmark*), void (*)(benchmark::Benchmark*)>::_M_invoke(std::_Any_data const&, benchmark::Benchmark*&&) (std_function.h:290)
+           n1: 1056 0x419917: std::function<void (benchmark::Benchmark*)>::operator()(benchmark::Benchmark*) const (std_function.h:591)
+            n1: 1056 0x414503: benchmark::Benchmark::Apply(std::function<void (benchmark::Benchmark*)> const&) (benchmark_register.cc:339)
+             n0: 1056 in 11 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n2: 1024 0x14848B: flatbuffers::DefaultAllocator::allocate(unsigned long) (default_allocator.h:29)
+  n1: 1024 0x1485EF: flatbuffers::Allocate(flatbuffers::Allocator*, unsigned long) (default_allocator.h:43)
+   n1: 1024 0x14DC03: flatbuffers::vector_downward<unsigned int>::reallocate(unsigned long) (vector_downward.h:289)
+    n1: 1024 0x14BFDF: flatbuffers::vector_downward<unsigned int>::ensure_space(unsigned long) (vector_downward.h:149)
+     n1: 1024 0x14BED3: flatbuffers::vector_downward<unsigned int>::make_space(unsigned long) (vector_downward.h:157)
+      n1: 1024 0x14DA0F: flatbuffers::vector_downward<unsigned int>::fill(unsigned long) (vector_downward.h:223)
+       n1: 1024 0x14C6E7: flatbuffers::FlatBufferBuilderImpl<false>::PreAlign(unsigned long, unsigned long) (flatbuffer_builder.h:532)
+        n1: 1024 0x14DCA7: void flatbuffers::FlatBufferBuilderImpl<false>::PreAlign<unsigned int>(unsigned long) (flatbuffer_builder.h:540)
+         n1: 1024 0x14C057: flatbuffers::FlatBufferBuilderImpl<false>::CreateStringImpl(char const*, unsigned long) (flatbuffer_builder.h:1414)
+          n1: 1024 0x14A9BB: flatbuffers::Offset<flatbuffers::String> flatbuffers::FlatBufferBuilderImpl<false>::CreateString<flatbuffers::Offset>(char const*, unsigned long) (flatbuffer_builder.h:550)
+           n1: 1024 0x149D7F: flatbuffers::Offset<flatbuffers::String> flatbuffers::FlatBufferBuilderImpl<false>::CreateString<flatbuffers::Offset>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (flatbuffer_builder.h:576)
+            n1: 1024 0x147E07: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:13)
+             n2: 1024 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+              n1: 1024 0x12D47F: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:26)
+               n1: 1024 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+                n1: 1024 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+                 n1: 1024 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+                  n1: 1024 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+                   n1: 1024 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                    n1: 1024 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                     n1: 1024 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                      n1: 1024 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                       n1: 1024 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                        n1: 1024 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                         n1: 1024 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                          n1: 1024 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                           n1: 1024 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                            n1: 1024 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                             n1: 1024 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                              n0: 1024 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+              n0: 0 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=44
+#-----------
+time=17582907
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=45
+#-----------
+time=17990009
+mem_heap_B=96432
+mem_heap_extra_B=1768
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=18259668
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=18527211
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=48
+#-----------
+time=18934313
+mem_heap_B=96432
+mem_heap_extra_B=1768
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=49
+#-----------
+time=19334524
+mem_heap_B=93591
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=50
+#-----------
+time=19548140
+mem_heap_B=93591
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=51
+#-----------
+time=19761812
+mem_heap_B=93591
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=52
+#-----------
+time=19975158
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=53
+#-----------
+time=20190240
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=54
+#-----------
+time=20405322
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=detailed
+n8: 93039 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 9084 in 60 places, all below massif's threshold (1.00%)
+ n1: 2675 0x13306B: std::__new_allocator<char>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2675 0x1318C3: allocate (allocator.h:198)
+   n1: 2675 0x1318C3: allocate (alloc_traits.h:482)
+    n1: 2675 0x1318C3: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) (basic_string.h:126)
+     n2: 2675 0x130737: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) (basic_string.tcc:159)
+      n2: 2073 0x12FB7F: void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) (basic_string.tcc:229)
+       n1: 2073 0x149247: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, unsigned long, std::allocator<char> const&) (basic_string.h:627)
+        n1: 2073 0x1481EB: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:68)
+         n2: 2073 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+          n1: 2073 0x12D3E7: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:22)
+           n1: 2073 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+            n1: 2073 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+             n1: 2073 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+              n1: 2073 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+               n1: 2073 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                n1: 2073 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                 n1: 2073 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                  n1: 2073 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                   n1: 2073 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                    n1: 2073 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                     n1: 2073 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                      n1: 2073 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                       n1: 2073 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                        n1: 2073 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                         n1: 2073 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                          n1: 2073 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                           n0: 2073 0x15A1AF: main (benchmark_main.cc:18)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+      n0: 602 in 5 places, all below massif's threshold (1.00%)
+ n1: 2112 0x4253CB: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2112 0x41FF77: allocate (alloc_traits.h:482)
+   n1: 2112 0x41FF77: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 2112 0x41CD7B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 2112 0x419C37: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 2112 0x415BFB: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 2112 0x412C67: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 2112 0x12E90F: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 2112 in 10 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 2080 0x4C6E9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x4C6EA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x12B9BB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x4C58613: call_init (libc-start.c:145)
+     n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x4024C7: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x402883: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x4C58613: call_init (libc-start.c:145)
+      n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1280 0x141377: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x1405FF: allocate (allocator.h:198)
+   n1: 1280 0x1405FF: allocate (alloc_traits.h:482)
+    n2: 1280 0x1405FF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x141043: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x140CBF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x1408F3: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 1056 0x4251AF: std::__new_allocator<std::vector<long, std::allocator<long> > >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1056 0x41F937: allocate (alloc_traits.h:482)
+   n1: 1056 0x41F937: std::_Vector_base<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1056 0x41C45B: void std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_realloc_insert<std::vector<long, std::allocator<long> > const&>(__gnu_cxx::__normal_iterator<std::vector<long, std::allocator<long> >*, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > > >, std::vector<long, std::allocator<long> > const&) (vector.tcc:459)
+     n1: 1056 0x4197F7: std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::push_back(std::vector<long, std::allocator<long> > const&) (stl_vector.h:1292)
+      n2: 1056 0x414447: benchmark::Benchmark::Args(std::vector<long, std::allocator<long> > const&) (benchmark_register.cc:333)
+       n1: 1056 0x12EA73: workloads(benchmark::Benchmark*) (workloads.h:10)
+        n1: 1056 0x1324C7: void std::__invoke_impl<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(std::__invoke_other, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:61)
+         n1: 1056 0x131503: std::enable_if<is_invocable_r_v<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>, void>::type std::__invoke_r<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:111)
+          n1: 1056 0x13042F: std::_Function_handler<void (benchmark::Benchmark*), void (*)(benchmark::Benchmark*)>::_M_invoke(std::_Any_data const&, benchmark::Benchmark*&&) (std_function.h:290)
+           n1: 1056 0x419917: std::function<void (benchmark::Benchmark*)>::operator()(benchmark::Benchmark*) const (std_function.h:591)
+            n1: 1056 0x414503: benchmark::Benchmark::Apply(std::function<void (benchmark::Benchmark*)> const&) (benchmark_register.cc:339)
+             n0: 1056 in 11 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n2: 1024 0x14848B: flatbuffers::DefaultAllocator::allocate(unsigned long) (default_allocator.h:29)
+  n1: 1024 0x1485EF: flatbuffers::Allocate(flatbuffers::Allocator*, unsigned long) (default_allocator.h:43)
+   n1: 1024 0x14DC03: flatbuffers::vector_downward<unsigned int>::reallocate(unsigned long) (vector_downward.h:289)
+    n1: 1024 0x14BFDF: flatbuffers::vector_downward<unsigned int>::ensure_space(unsigned long) (vector_downward.h:149)
+     n1: 1024 0x14BED3: flatbuffers::vector_downward<unsigned int>::make_space(unsigned long) (vector_downward.h:157)
+      n1: 1024 0x14DA0F: flatbuffers::vector_downward<unsigned int>::fill(unsigned long) (vector_downward.h:223)
+       n1: 1024 0x14C6E7: flatbuffers::FlatBufferBuilderImpl<false>::PreAlign(unsigned long, unsigned long) (flatbuffer_builder.h:532)
+        n1: 1024 0x14DCA7: void flatbuffers::FlatBufferBuilderImpl<false>::PreAlign<unsigned int>(unsigned long) (flatbuffer_builder.h:540)
+         n1: 1024 0x14C057: flatbuffers::FlatBufferBuilderImpl<false>::CreateStringImpl(char const*, unsigned long) (flatbuffer_builder.h:1414)
+          n1: 1024 0x14A9BB: flatbuffers::Offset<flatbuffers::String> flatbuffers::FlatBufferBuilderImpl<false>::CreateString<flatbuffers::Offset>(char const*, unsigned long) (flatbuffer_builder.h:550)
+           n1: 1024 0x149D7F: flatbuffers::Offset<flatbuffers::String> flatbuffers::FlatBufferBuilderImpl<false>::CreateString<flatbuffers::Offset>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (flatbuffer_builder.h:576)
+            n1: 1024 0x147E07: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:13)
+             n2: 1024 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+              n1: 1024 0x12D47F: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:26)
+               n1: 1024 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+                n1: 1024 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+                 n1: 1024 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+                  n1: 1024 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+                   n1: 1024 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                    n1: 1024 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                     n1: 1024 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                      n1: 1024 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                       n1: 1024 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                        n1: 1024 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                         n1: 1024 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                          n1: 1024 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                           n1: 1024 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                            n1: 1024 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                             n1: 1024 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                              n0: 1024 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+              n0: 0 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=55
+#-----------
+time=20620428
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=56
+#-----------
+time=20835655
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=57
+#-----------
+time=21058997
+mem_heap_B=96432
+mem_heap_extra_B=1768
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=58
+#-----------
+time=21279878
+mem_heap_B=94359
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=59
+#-----------
+time=21493506
+mem_heap_B=94359
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=60
+#-----------
+time=21707134
+mem_heap_B=94359
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=61
+#-----------
+time=21920136
+mem_heap_B=93591
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=62
+#-----------
+time=22133808
+mem_heap_B=93591
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=63
+#-----------
+time=22346415
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=64
+#-----------
+time=22561497
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=detailed
+n8: 93039 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 9084 in 60 places, all below massif's threshold (1.00%)
+ n1: 2675 0x13306B: std::__new_allocator<char>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2675 0x1318C3: allocate (allocator.h:198)
+   n1: 2675 0x1318C3: allocate (alloc_traits.h:482)
+    n1: 2675 0x1318C3: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) (basic_string.h:126)
+     n2: 2675 0x130737: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) (basic_string.tcc:159)
+      n2: 2073 0x12FB7F: void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) (basic_string.tcc:229)
+       n1: 2073 0x149247: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, unsigned long, std::allocator<char> const&) (basic_string.h:627)
+        n1: 2073 0x1481EB: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:68)
+         n2: 2073 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+          n1: 2073 0x12D3E7: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:22)
+           n1: 2073 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+            n1: 2073 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+             n1: 2073 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+              n1: 2073 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+               n1: 2073 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                n1: 2073 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                 n1: 2073 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                  n1: 2073 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                   n1: 2073 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                    n1: 2073 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                     n1: 2073 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                      n1: 2073 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                       n1: 2073 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                        n1: 2073 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                         n1: 2073 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                          n1: 2073 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                           n0: 2073 0x15A1AF: main (benchmark_main.cc:18)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+      n0: 602 in 5 places, all below massif's threshold (1.00%)
+ n1: 2112 0x4253CB: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2112 0x41FF77: allocate (alloc_traits.h:482)
+   n1: 2112 0x41FF77: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 2112 0x41CD7B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 2112 0x419C37: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 2112 0x415BFB: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 2112 0x412C67: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 2112 0x12E90F: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 2112 in 10 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 2080 0x4C6E9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x4C6EA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x12B9BB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x4C58613: call_init (libc-start.c:145)
+     n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x4024C7: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x402883: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x4C58613: call_init (libc-start.c:145)
+      n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1280 0x141377: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x1405FF: allocate (allocator.h:198)
+   n1: 1280 0x1405FF: allocate (alloc_traits.h:482)
+    n2: 1280 0x1405FF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x141043: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x140CBF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x1408F3: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 1056 0x4251AF: std::__new_allocator<std::vector<long, std::allocator<long> > >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1056 0x41F937: allocate (alloc_traits.h:482)
+   n1: 1056 0x41F937: std::_Vector_base<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1056 0x41C45B: void std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_realloc_insert<std::vector<long, std::allocator<long> > const&>(__gnu_cxx::__normal_iterator<std::vector<long, std::allocator<long> >*, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > > >, std::vector<long, std::allocator<long> > const&) (vector.tcc:459)
+     n1: 1056 0x4197F7: std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::push_back(std::vector<long, std::allocator<long> > const&) (stl_vector.h:1292)
+      n2: 1056 0x414447: benchmark::Benchmark::Args(std::vector<long, std::allocator<long> > const&) (benchmark_register.cc:333)
+       n1: 1056 0x12EA73: workloads(benchmark::Benchmark*) (workloads.h:10)
+        n1: 1056 0x1324C7: void std::__invoke_impl<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(std::__invoke_other, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:61)
+         n1: 1056 0x131503: std::enable_if<is_invocable_r_v<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>, void>::type std::__invoke_r<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:111)
+          n1: 1056 0x13042F: std::_Function_handler<void (benchmark::Benchmark*), void (*)(benchmark::Benchmark*)>::_M_invoke(std::_Any_data const&, benchmark::Benchmark*&&) (std_function.h:290)
+           n1: 1056 0x419917: std::function<void (benchmark::Benchmark*)>::operator()(benchmark::Benchmark*) const (std_function.h:591)
+            n1: 1056 0x414503: benchmark::Benchmark::Apply(std::function<void (benchmark::Benchmark*)> const&) (benchmark_register.cc:339)
+             n0: 1056 in 11 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n2: 1024 0x14848B: flatbuffers::DefaultAllocator::allocate(unsigned long) (default_allocator.h:29)
+  n1: 1024 0x1485EF: flatbuffers::Allocate(flatbuffers::Allocator*, unsigned long) (default_allocator.h:43)
+   n1: 1024 0x14DC03: flatbuffers::vector_downward<unsigned int>::reallocate(unsigned long) (vector_downward.h:289)
+    n1: 1024 0x14BFDF: flatbuffers::vector_downward<unsigned int>::ensure_space(unsigned long) (vector_downward.h:149)
+     n1: 1024 0x14BED3: flatbuffers::vector_downward<unsigned int>::make_space(unsigned long) (vector_downward.h:157)
+      n1: 1024 0x14DA0F: flatbuffers::vector_downward<unsigned int>::fill(unsigned long) (vector_downward.h:223)
+       n1: 1024 0x14C6E7: flatbuffers::FlatBufferBuilderImpl<false>::PreAlign(unsigned long, unsigned long) (flatbuffer_builder.h:532)
+        n1: 1024 0x14DCA7: void flatbuffers::FlatBufferBuilderImpl<false>::PreAlign<unsigned int>(unsigned long) (flatbuffer_builder.h:540)
+         n1: 1024 0x14C057: flatbuffers::FlatBufferBuilderImpl<false>::CreateStringImpl(char const*, unsigned long) (flatbuffer_builder.h:1414)
+          n1: 1024 0x14A9BB: flatbuffers::Offset<flatbuffers::String> flatbuffers::FlatBufferBuilderImpl<false>::CreateString<flatbuffers::Offset>(char const*, unsigned long) (flatbuffer_builder.h:550)
+           n1: 1024 0x149D7F: flatbuffers::Offset<flatbuffers::String> flatbuffers::FlatBufferBuilderImpl<false>::CreateString<flatbuffers::Offset>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (flatbuffer_builder.h:576)
+            n1: 1024 0x147E07: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:13)
+             n2: 1024 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+              n1: 1024 0x12D47F: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:26)
+               n1: 1024 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+                n1: 1024 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+                 n1: 1024 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+                  n1: 1024 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+                   n1: 1024 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                    n1: 1024 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                     n1: 1024 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                      n1: 1024 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                       n1: 1024 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                        n1: 1024 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                         n1: 1024 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                          n1: 1024 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                           n1: 1024 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                            n1: 1024 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                             n1: 1024 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                              n0: 1024 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+              n0: 0 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=65
+#-----------
+time=22776579
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=66
+#-----------
+time=22991661
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=67
+#-----------
+time=23206847
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=68
+#-----------
+time=23419757
+mem_heap_B=96432
+mem_heap_extra_B=1768
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=69
+#-----------
+time=23640638
+mem_heap_B=94359
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=70
+#-----------
+time=23854266
+mem_heap_B=94359
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=71
+#-----------
+time=24067894
+mem_heap_B=94359
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=72
+#-----------
+time=24280896
+mem_heap_B=93591
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=73
+#-----------
+time=24494568
+mem_heap_B=93591
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=74
+#-----------
+time=24707175
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=detailed
+n8: 93039 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 9084 in 60 places, all below massif's threshold (1.00%)
+ n1: 2675 0x13306B: std::__new_allocator<char>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2675 0x1318C3: allocate (allocator.h:198)
+   n1: 2675 0x1318C3: allocate (alloc_traits.h:482)
+    n1: 2675 0x1318C3: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_S_allocate(std::allocator<char>&, unsigned long) (basic_string.h:126)
+     n2: 2675 0x130737: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long) (basic_string.tcc:159)
+      n2: 2073 0x12FB7F: void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>(char const*, char const*, std::forward_iterator_tag) (basic_string.tcc:229)
+       n1: 2073 0x149247: std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(char const*, unsigned long, std::allocator<char> const&) (basic_string.h:627)
+        n1: 2073 0x1481EB: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:68)
+         n2: 2073 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+          n1: 2073 0x12D3E7: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:22)
+           n1: 2073 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+            n1: 2073 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+             n1: 2073 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+              n1: 2073 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+               n1: 2073 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                n1: 2073 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                 n1: 2073 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                  n1: 2073 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                   n1: 2073 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                    n1: 2073 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                     n1: 2073 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                      n1: 2073 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                       n1: 2073 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                        n1: 2073 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                         n1: 2073 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                          n1: 2073 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                           n0: 2073 0x15A1AF: main (benchmark_main.cc:18)
+          n0: 0 in 1 place, below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+      n0: 602 in 5 places, all below massif's threshold (1.00%)
+ n1: 2112 0x4253CB: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2112 0x41FF77: allocate (alloc_traits.h:482)
+   n1: 2112 0x41FF77: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 2112 0x41CD7B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 2112 0x419C37: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 2112 0x415BFB: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 2112 0x412C67: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 2112 0x12E90F: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 2112 in 10 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 2080 0x4C6E9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 2080 0x4C6EA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x12B9BB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x4C58613: call_init (libc-start.c:145)
+     n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n1: 1040 0x4024C7: __static_initialization_and_destruction_0() (benchmark.cc:134)
+    n1: 1040 0x402883: _GLOBAL__sub_I__ZN9benchmark26FLAGS_benchmark_list_testsE (benchmark.cc:916)
+     n1: 1040 0x4C58613: call_init (libc-start.c:145)
+      n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+       n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+ n1: 1280 0x141377: std::__new_allocator<telemetry::Attribute>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1280 0x1405FF: allocate (allocator.h:198)
+   n1: 1280 0x1405FF: allocate (alloc_traits.h:482)
+    n2: 1280 0x1405FF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_allocate(unsigned long) (stl_vector.h:381)
+     n1: 1280 0x141043: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+      n1: 1280 0x140CBF: std::_Vector_base<telemetry::Attribute, std::allocator<telemetry::Attribute> >::_Vector_base(unsigned long, std::allocator<telemetry::Attribute> const&) (stl_vector.h:335)
+       n1: 1280 0x1408F3: std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> >::vector(std::vector<telemetry::Attribute, std::allocator<telemetry::Attribute> > const&) (stl_vector.h:603)
+        n0: 1280 in 2 places, all below massif's threshold (1.00%)
+     n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 1056 0x4251AF: std::__new_allocator<std::vector<long, std::allocator<long> > >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1056 0x41F937: allocate (alloc_traits.h:482)
+   n1: 1056 0x41F937: std::_Vector_base<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1056 0x41C45B: void std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_realloc_insert<std::vector<long, std::allocator<long> > const&>(__gnu_cxx::__normal_iterator<std::vector<long, std::allocator<long> >*, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > > >, std::vector<long, std::allocator<long> > const&) (vector.tcc:459)
+     n1: 1056 0x4197F7: std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::push_back(std::vector<long, std::allocator<long> > const&) (stl_vector.h:1292)
+      n2: 1056 0x414447: benchmark::Benchmark::Args(std::vector<long, std::allocator<long> > const&) (benchmark_register.cc:333)
+       n1: 1056 0x12EA73: workloads(benchmark::Benchmark*) (workloads.h:10)
+        n1: 1056 0x1324C7: void std::__invoke_impl<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(std::__invoke_other, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:61)
+         n1: 1056 0x131503: std::enable_if<is_invocable_r_v<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>, void>::type std::__invoke_r<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:111)
+          n1: 1056 0x13042F: std::_Function_handler<void (benchmark::Benchmark*), void (*)(benchmark::Benchmark*)>::_M_invoke(std::_Any_data const&, benchmark::Benchmark*&&) (std_function.h:290)
+           n1: 1056 0x419917: std::function<void (benchmark::Benchmark*)>::operator()(benchmark::Benchmark*) const (std_function.h:591)
+            n1: 1056 0x414503: benchmark::Benchmark::Apply(std::function<void (benchmark::Benchmark*)> const&) (benchmark_register.cc:339)
+             n0: 1056 in 11 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n2: 1024 0x14848B: flatbuffers::DefaultAllocator::allocate(unsigned long) (default_allocator.h:29)
+  n1: 1024 0x1485EF: flatbuffers::Allocate(flatbuffers::Allocator*, unsigned long) (default_allocator.h:43)
+   n1: 1024 0x14DC03: flatbuffers::vector_downward<unsigned int>::reallocate(unsigned long) (vector_downward.h:289)
+    n1: 1024 0x14BFDF: flatbuffers::vector_downward<unsigned int>::ensure_space(unsigned long) (vector_downward.h:149)
+     n1: 1024 0x14BED3: flatbuffers::vector_downward<unsigned int>::make_space(unsigned long) (vector_downward.h:157)
+      n1: 1024 0x14DA0F: flatbuffers::vector_downward<unsigned int>::fill(unsigned long) (vector_downward.h:223)
+       n1: 1024 0x14C6E7: flatbuffers::FlatBufferBuilderImpl<false>::PreAlign(unsigned long, unsigned long) (flatbuffer_builder.h:532)
+        n1: 1024 0x14DCA7: void flatbuffers::FlatBufferBuilderImpl<false>::PreAlign<unsigned int>(unsigned long) (flatbuffer_builder.h:540)
+         n1: 1024 0x14C057: flatbuffers::FlatBufferBuilderImpl<false>::CreateStringImpl(char const*, unsigned long) (flatbuffer_builder.h:1414)
+          n1: 1024 0x14A9BB: flatbuffers::Offset<flatbuffers::String> flatbuffers::FlatBufferBuilderImpl<false>::CreateString<flatbuffers::Offset>(char const*, unsigned long) (flatbuffer_builder.h:550)
+           n1: 1024 0x149D7F: flatbuffers::Offset<flatbuffers::String> flatbuffers::FlatBufferBuilderImpl<false>::CreateString<flatbuffers::Offset>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (flatbuffer_builder.h:576)
+            n1: 1024 0x147E07: telemetry::serialize_flatbuffers[abi:cxx11](telemetry::TelemetryBatch const&, unsigned long) (flatbuffers_serializer.cpp:13)
+             n2: 1024 0x12C1BF: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}::operator()(telemetry::TelemetryBatch const&) const (serialization_benchmark.cpp:60)
+              n1: 1024 0x12D47F: void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) (serialization_benchmark.cpp:26)
+               n1: 1024 0x12C20F: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const (serialization_benchmark.cpp:60)
+                n1: 1024 0x12C233: (anonymous namespace)::benchmark_uniq_4_benchmark_::{lambda(benchmark::State&)#1}::_FUN(benchmark::State&) (serialization_benchmark.cpp:60)
+                 n1: 1024 0x41684B: benchmark::internal::FunctionBenchmark::Run(benchmark::State&) (benchmark_register.cc:530)
+                  n1: 1024 0x474AC7: benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const (benchmark_api_internal.cc:99)
+                   n1: 1024 0x44F84B: benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) (benchmark_runner.cc:149)
+                    n1: 1024 0x450A3B: benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}::operator()(int) const (benchmark_runner.cc:336)
+                     n1: 1024 0x452287: void std::__invoke_impl<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(std::__invoke_other, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:61)
+                      n1: 1024 0x45206F: std::enable_if<is_invocable_r_v<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>, void>::type std::__invoke_r<void, benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int>(benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}&, int&&) (invoke.h:111)
+                       n1: 1024 0x451E2F: std::_Function_handler<void (int), benchmark::internal::BenchmarkRunner::DoNIterations()::{lambda(int)#1}>::_M_invoke(std::_Any_data const&, int&&) (std_function.h:290)
+                        n1: 1024 0x454737: std::function<void (int)>::operator()(int) const (std_function.h:591)
+                         n1: 1024 0x44FE93: benchmark::internal::(anonymous namespace)::ThreadRunnerDefault::RunThreads(std::function<void (int)> const&) (benchmark_runner.cc:207)
+                          n1: 1024 0x450BD3: benchmark::internal::BenchmarkRunner::DoNIterations() (benchmark_runner.cc:335)
+                           n1: 1024 0x451667: benchmark::internal::BenchmarkRunner::DoOneRepetition() (benchmark_runner.cc:509)
+                            n1: 1024 0x3FFF23: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:484)
+                             n1: 1024 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+                              n0: 1024 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+              n0: 0 in 1 place, below massif's threshold (1.00%)
+  n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=75
+#-----------
+time=24922257
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=76
+#-----------
+time=25137339
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=77
+#-----------
+time=25352421
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=78
+#-----------
+time=25567607
+mem_heap_B=93039
+mem_heap_extra_B=1737
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=79
+#-----------
+time=25780517
+mem_heap_B=96432
+mem_heap_extra_B=1768
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=80
+#-----------
+time=26001398
+mem_heap_B=94359
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=81
+#-----------
+time=26215026
+mem_heap_B=94359
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=82
+#-----------
+time=26428654
+mem_heap_B=94359
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=83
+#-----------
+time=26641656
+mem_heap_B=93591
+mem_heap_extra_B=1753
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=84
+#-----------
+time=26854259
+mem_heap_B=88733
+mem_heap_extra_B=1299
+mem_stacks_B=0
+heap_tree=detailed
+n6: 88733 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 73728 0x4955863: ??? (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+  n1: 73728 0x4004B13: call_init (dl-init.c:74)
+   n1: 73728 0x4004B13: call_init (dl-init.c:26)
+    n1: 73728 0x4004C23: _dl_init (dl-init.c:121)
+     n0: 73728 0x401AA77: (below main) (dl-start.S:46)
+ n0: 6701 in 63 places, all below massif's threshold (1.00%)
+ n1: 4096 0x4C9EF3F: _IO_file_doallocate (filedoalloc.c:101)
+  n1: 4096 0x4CAEB73: _IO_doallocbuf (genops.c:347)
+   n2: 4096 0x4CAEB73: _IO_doallocbuf (genops.c:342)
+    n1: 4096 0x4CACE4B: _IO_file_overflow@@GLIBC_2.17 (fileops.c:745)
+     n1: 4096 0x4CAD8AB: _IO_new_file_xsputn (fileops.c:1244)
+      n1: 4096 0x4CAD8AB: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1197)
+       n1: 4096 0x4CA0837: fwrite (iofwrite.c:39)
+        n1: 4096 0x4A02763: std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long) (in /usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33)
+         n1: 4096 0x45F43F: benchmark::ConsoleReporter::PrintHeader(benchmark::BenchmarkReporter::Run const&) (console_reporter.cc:75)
+          n1: 4096 0x45F673: benchmark::ConsoleReporter::ReportRuns(std::vector<benchmark::BenchmarkReporter::Run, std::allocator<benchmark::BenchmarkReporter::Run> > const&) (console_reporter.cc:91)
+           n1: 4096 0x3FF73B: benchmark::internal::(anonymous namespace)::Report(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, benchmark::internal::RunResults const&)::{lambda(benchmark::BenchmarkReporter*, bool, benchmark::internal::RunResults const&)#1}::operator()(benchmark::BenchmarkReporter*, bool, benchmark::internal::RunResults const&) const (benchmark.cc:368)
+            n1: 4096 0x3FF7D7: benchmark::internal::(anonymous namespace)::Report(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, benchmark::internal::RunResults const&) (benchmark.cc:375)
+             n1: 4096 0x4000B7: benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) (benchmark.cc:512)
+              n1: 4096 0x400F27: benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) (benchmark.cc:674)
+               n1: 4096 0x40076F: benchmark::RunSpecifiedBenchmarks() (benchmark.cc:587)
+                n0: 4096 0x15A1AF: main (benchmark_main.cc:18)
+    n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 2112 0x4253CB: std::__new_allocator<benchmark::internal::Statistics>::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 2112 0x41FF77: allocate (alloc_traits.h:482)
+   n1: 2112 0x41FF77: std::_Vector_base<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 2112 0x41CD7B: void std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(__gnu_cxx::__normal_iterator<benchmark::internal::Statistics*, std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> > >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:459)
+     n1: 2112 0x419C37: benchmark::internal::Statistics& std::vector<benchmark::internal::Statistics, std::allocator<benchmark::internal::Statistics> >::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*&)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit&) (vector.tcc:123)
+      n2: 2112 0x415BFB: benchmark::Benchmark::ComputeStatistics(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, double (*)(std::vector<double, std::allocator<double> > const&), benchmark::StatisticUnit) (benchmark_register.cc:458)
+       n1: 2112 0x412C67: benchmark::Benchmark::Benchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (benchmark_register.cc:234)
+        n1: 2112 0x12E90F: benchmark::internal::FunctionBenchmark::FunctionBenchmark(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, void (*)(benchmark::State&)) (benchmark.h:1415)
+         n0: 2112 in 10 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 1056 0x4251AF: std::__new_allocator<std::vector<long, std::allocator<long> > >::allocate(unsigned long, void const*) (new_allocator.h:151)
+  n1: 1056 0x41F937: allocate (alloc_traits.h:482)
+   n1: 1056 0x41F937: std::_Vector_base<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_allocate(unsigned long) (stl_vector.h:381)
+    n1: 1056 0x41C45B: void std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::_M_realloc_insert<std::vector<long, std::allocator<long> > const&>(__gnu_cxx::__normal_iterator<std::vector<long, std::allocator<long> >*, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > > >, std::vector<long, std::allocator<long> > const&) (vector.tcc:459)
+     n1: 1056 0x4197F7: std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >::push_back(std::vector<long, std::allocator<long> > const&) (stl_vector.h:1292)
+      n2: 1056 0x414447: benchmark::Benchmark::Args(std::vector<long, std::allocator<long> > const&) (benchmark_register.cc:333)
+       n1: 1056 0x12EA73: workloads(benchmark::Benchmark*) (workloads.h:10)
+        n1: 1056 0x1324C7: void std::__invoke_impl<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(std::__invoke_other, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:61)
+         n1: 1056 0x131503: std::enable_if<is_invocable_r_v<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>, void>::type std::__invoke_r<void, void (*&)(benchmark::Benchmark*), benchmark::Benchmark*>(void (*&)(benchmark::Benchmark*), benchmark::Benchmark*&&) (invoke.h:111)
+          n1: 1056 0x13042F: std::_Function_handler<void (benchmark::Benchmark*), void (*)(benchmark::Benchmark*)>::_M_invoke(std::_Any_data const&, benchmark::Benchmark*&&) (std_function.h:290)
+           n1: 1056 0x419917: std::function<void (benchmark::Benchmark*)>::operator()(benchmark::Benchmark*) const (std_function.h:591)
+            n1: 1056 0x414503: benchmark::Benchmark::Apply(std::function<void (benchmark::Benchmark*)> const&) (benchmark_register.cc:339)
+             n0: 1056 in 11 places, all below massif's threshold (1.00%)
+       n0: 0 in 2 places, all below massif's threshold (1.00%)
+ n1: 1040 0x4C6E9CB: __new_exitfn (cxa_atexit.c:112)
+  n2: 1040 0x4C6EA67: __internal_atexit (cxa_atexit.c:44)
+   n1: 1040 0x12B9BB: _GLOBAL__sub_I.00101__ZN6google8protobuf37UninterpretedOption_NamePart_globals_E (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+    n1: 1040 0x4C58613: call_init (libc-start.c:145)
+     n1: 1040 0x4C58613: __libc_start_main@@GLIBC_2.34 (libc-start.c:347)
+      n0: 1040 0x12BEEF: (below main) (in /home/ubuntu/bench/build-valgrind/telemetry_benchmarks)
+   n0: 0 in 1 place, below massif's threshold (1.00%)

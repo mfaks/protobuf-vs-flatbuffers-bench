@@ -1,0 +1,13 @@
+PASS: 1 metrics, 0 logs (both formats), round trip: protobuf 0.59 ms, flatbuffers 0.26 ms
+PASS: 10 metrics, 10 logs (both formats), round trip: protobuf 0.19 ms, flatbuffers 0.25 ms
+PASS: 100 metrics, 500 logs (both formats), round trip: protobuf 0.59 ms, flatbuffers 0.36 ms
+PASS: 1000 metrics, 5000 logs (both formats), round trip: protobuf 4.66 ms, flatbuffers 1.78 ms
+PASS: 0 metrics, 0 logs (both formats), round trip: protobuf 0.24 ms, flatbuffers 0.13 ms
+PASS: 10 metrics, 0 logs (both formats), round trip: protobuf 0.13 ms, flatbuffers 0.19 ms
+PASS: 0 metrics, 10 logs (both formats), round trip: protobuf 0.17 ms, flatbuffers 0.17 ms
+PASS: /ingest/protobuf rejects an invalid field tag
+PASS: /ingest/protobuf rejects a truncated string
+PASS: /ingest/flatbuffers rejects an invalid root offset
+PASS: /ingest/flatbuffers rejects a truncated buffer
+PASS: 1 metrics, 0 logs (both formats), round trip: protobuf 0.13 ms, flatbuffers 0.18 ms
+All ingestion checks passed

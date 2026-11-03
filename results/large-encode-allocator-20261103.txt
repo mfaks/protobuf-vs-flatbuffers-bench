@@ -1,0 +1,21 @@
+Large FlatBuffers encode: dependence on glibc allocator state
+Same c7g.xlarge instance and binary as benchmarks-20261103-042103.json, pinned with taskset -c 3.
+Each row is the median of 5 repetitions (--benchmark_repetitions=5 --benchmark_report_aggregates_only=true).
+
+Process contents                          BM_EncodeFlatBuffers/1000/5000   BM_EncodeFlatBuffersPresized/1000/5000
+All 44 cases (benchmarks-20261103-042103)        791,093 ns                       764,636 ns
+All 11 Large cases (filter '/1000/5000$')      1,265,763 ns                       764,839 ns
+Only these 2 cases, 5 separate processes       1,422,523 ns                       763,955 ns
+                                                1,418,507 ns                       764,823 ns
+                                                1,417,643 ns                       763,780 ns
+                                                1,419,229 ns                       764,390 ns
+                                                1,418,120 ns                       764,362 ns
+Only these 2 cases, with
+  GLIBC_TUNABLES=glibc.malloc.mmap_threshold=33554432:glibc.malloc.trim_threshold=67108864
+                                                  790,937 ns                       764,490 ns
+
+Reading: glibc serves large allocations with mmap until a large block is freed, then raises
+the mmap threshold. The default builder grows its buffer through ~600 KB, so its time depends
+on whether earlier benchmarks in the same process already raised the threshold. Fixing the
+threshold high gives the fast time in a fresh process. A presized builder does not grow and
+is stable in every case.

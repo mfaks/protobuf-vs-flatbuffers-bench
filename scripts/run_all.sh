@@ -75,12 +75,11 @@ run_valgrind() {
 
 # Use the build-valgrind directory from run_valgrind.
 run_massif() {
-    echo "== Massif heap profiles (all workloads) =="
+    echo "== Massif heap profiles (encode, all workloads) =="
+    # Only encode cases. A read case's heap peak occurs while setup encodes its input, not in the read.
     for size in 1/0 10/10 100/500 1000/5000
     do
-        for bench in BM_EncodeProtobuf BM_EncodeFlatBuffers \
-                     BM_ParseAndReadFullProtobuf BM_ParseAndReadFullProtobufArena \
-                     BM_ReadFullFlatBuffers
+        for bench in BM_EncodeProtobuf BM_EncodeFlatBuffers
         do
             name="$bench-$(echo "$size" | tr / -)"
             echo "Profiling $name"
