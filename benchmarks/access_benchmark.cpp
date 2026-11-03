@@ -16,7 +16,6 @@ namespace
     using telemetry::ReadResult;
 
     // These overloads read the batch id and the first metric value only.
-    // A partial read measures a small part of a batch.
     ReadResult read_partial(const telemetry::TelemetryBatch& batch)
     {
         ReadResult result;
@@ -57,7 +56,7 @@ namespace
     }
 
     // This benchmark measures a Protobuf read. The measurement includes message parse and cleanup.
-    // UseArena=true allocates the message and its strings in an arena that is freed in one step.
+    // If UseArena is true, the arena owns the temporary message and releases its resources at scope exit.
     template <bool Full, bool UseArena = false> void BM_ReadProtobuf(benchmark::State& state)
     {
         const auto batch = telemetry::generate_batch(state.range(0), state.range(1));
@@ -114,7 +113,7 @@ namespace
 
     // This benchmark measures a FlatBuffers read.
     // The read has no parse step and no copy.
-    // Verify=true verifies the buffer in each iteration like a server does for untrusted input.
+    // If Verify is true, each timed iteration also verifies the buffer.
     template <bool Full, bool Verify = false> void BM_ReadFlatBuffers(benchmark::State& state)
     {
         const auto batch = telemetry::generate_batch(state.range(0), state.range(1));
@@ -122,7 +121,7 @@ namespace
         auto* data = reinterpret_cast<const std::uint8_t*>(encoded.data());
         auto size = encoded.size();
 
-        // Validate the FlatBuffers structure before the timed loop to exclude validation cost.
+        // Check the buffer before measurement. The Verify variant repeats this check inside the timed loop.
         flatbuffers::Verifier verifier(data, size);
         if (!telemetry::flatbuffers::VerifyTelemetryBatchBuffer(verifier))
         {

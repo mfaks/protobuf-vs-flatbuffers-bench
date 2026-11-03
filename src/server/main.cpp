@@ -119,8 +119,6 @@ int main(int argc, char** argv)
     if (argc >= 2)
     {
         const std::string_view argument(argv[1]);
-        // The check requires from_chars to consume the full argument.
-        // A trailing character or an out of range value fails.
         const auto [end, error] = std::from_chars(argument.data(), argument.data() + argument.size(), port);
         if (error != std::errc{} || end != argument.data() + argument.size() || port < 1 || port > 65535)
         {
@@ -157,7 +155,7 @@ int main(int argc, char** argv)
         "/ingest/protobuf",
         [&protobuf_metrics](const httplib::Request& req, httplib::Response& res)
         {
-            // Count the request and the body size before the decode, so a failure still counts.
+            // Count the request and the body size before the decode to include failures.
             protobuf_metrics.requests.Increment();
             protobuf_metrics.payload_bytes.Observe(static_cast<double>(req.body.size()));
 
@@ -187,7 +185,7 @@ int main(int argc, char** argv)
         "/ingest/flatbuffers",
         [&flatbuffers_metrics](const httplib::Request& req, httplib::Response& res)
         {
-            // Count the request and the body size before the decode, so a failure still counts.
+            // Count the request and the body size before the decode to include failures.
             flatbuffers_metrics.requests.Increment();
             flatbuffers_metrics.payload_bytes.Observe(static_cast<double>(req.body.size()));
 
@@ -205,7 +203,6 @@ int main(int argc, char** argv)
             }
 
             // FlatBuffers Get returns a view into the request body buffer.
-            // The body bytes stay valid until the handler returns.
             const auto process_start = std::chrono::steady_clock::now();
             const auto* batch = telemetry::flatbuffers::GetTelemetryBatch(data);
             const auto result = telemetry::process_batch(*batch);

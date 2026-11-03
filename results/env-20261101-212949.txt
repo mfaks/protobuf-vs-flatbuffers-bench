@@ -1,4 +1,0 @@
-Sun Nov  1 21:29:50 UTC 2026
-Linux ip-172-31-6-252 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:50:22 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
-cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
-libprotoc 36.2

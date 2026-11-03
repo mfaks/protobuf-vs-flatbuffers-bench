@@ -9,8 +9,6 @@ namespace telemetry
 {
     namespace
     {
-        // Copy one batch into a Protobuf message and encode it.
-        // Proto3 omits a field that equals its default value, so the output can be smaller than the input.
         std::string fill_and_serialize(protobuf::TelemetryBatch& message, const TelemetryBatch& batch)
         {
             message.set_batch_id(batch.batch_id);
@@ -36,7 +34,6 @@ namespace telemetry
                 auto* proto_log = message.add_logs();
                 proto_log->set_timestamp(log.timestamp);
                 proto_log->set_message(log.message);
-                // The domain enum and the Protobuf enum share the same numeric values, so the cast is safe.
                 proto_log->set_severity(static_cast<protobuf::Severity>(log.severity));
 
                 for (const auto& attribute : log.attributes)
@@ -60,7 +57,7 @@ namespace telemetry
     {
         if (use_arena)
         {
-            // The arena frees the message and all its strings in one step when it goes out of scope.
+            // The arena owns the temporary message and releases its resources at scope exit.
             google::protobuf::Arena arena;
             return fill_and_serialize(*google::protobuf::Arena::Create<protobuf::TelemetryBatch>(&arena), batch);
         }

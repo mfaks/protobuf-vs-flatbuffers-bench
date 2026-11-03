@@ -6,7 +6,7 @@
 
 namespace telemetry
 {
-    // use_arena=true allocates the temporary message in a Protobuf arena. The output bytes are the same.
+    // Benchmarks compare serialization with and without an arena.
     std::string serialize_protobuf(const TelemetryBatch& batch, bool use_arena = false);
 } // namespace telemetry
 

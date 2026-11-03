@@ -39,8 +39,7 @@ namespace
         state.SetBytesProcessed(state.iterations() * static_cast<std::int64_t>(encoded_sample.size()));
     }
 
-    // Each registration below binds one serializer to BM_Encode and gives the case a name.
-    // The serializers have default arguments, so lambdas pass them as one-argument functions.
+    // Default arguments do not apply through function pointers. The lambdas supply the optional arguments.
     BENCHMARK_CAPTURE(
         BM_Encode,
         Protobuf,
@@ -65,7 +64,7 @@ namespace
         ->Name("BM_EncodeFlatBuffers")
         ->Apply(workloads);
 
-    // The builder starts at the final payload size, so the buffer never grows during the encode.
+    // The initial capacity equals the final payload size. Temporary builder data can still require buffer growth.
     void BM_EncodeFlatBuffersPresized(benchmark::State& state)
     {
         const auto final_size = telemetry::serialize_flatbuffers(telemetry::generate_batch(

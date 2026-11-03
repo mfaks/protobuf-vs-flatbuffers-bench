@@ -18,7 +18,6 @@
 namespace
 {
     // Post a batch and compare the returned summary with the expected result.
-    // The payload string preserves embedded zeros in the binary body.
     bool check_response(
         httplib::Client& client,
         const char* path,
@@ -48,6 +47,7 @@ namespace
             const auto& integers = body.at("integer_sum");
             const auto& metrics = body.at("metric_sum");
             const auto& bytes = body.at("string_byte_sum");
+            
             // The type checks reject fractional or negative values before conversion to unsigned sums.
             if (!integers.is_number_unsigned() || !metrics.is_number() || !bytes.is_number_unsigned() ||
                 integers.get<std::uint64_t>() != expected.integer_sum || metrics.get<double>() != expected.metric_sum ||
@@ -66,8 +66,7 @@ namespace
         return true;
     }
 
-    // Post a malformed payload and confirm that the server rejects it.
-    // The server must answer with status 400 and a JSON error message.
+    // Post a malformed payload and get confirmation it is rejeced by the server
     bool check_rejected(httplib::Client& client, const char* path, const std::string& payload, const char* description)
     {
         const auto response = client.Post(path, payload, "application/octet-stream");
@@ -145,7 +144,7 @@ int main(int argc, char** argv)
             passed = check_batch(client, metrics, logs) && passed;
         }
 
-        // A field tag of zero is invalid, so this byte must fail to parse.
+        // This byte must fail to parse because a field tag of zero is invalid.
         passed = check_rejected(client, "/ingest/protobuf", std::string(1, '\0'), "an invalid field tag") && passed;
 
         // The length prefix declares five bytes, but the payload holds only one byte.
@@ -156,7 +155,7 @@ int main(int argc, char** argv)
         passed =
             check_rejected(client, "/ingest/flatbuffers", std::string(8, '\xff'), "an invalid root offset") && passed;
 
-        // Cut the valid buffer after three bytes. Verification must reject the short buffer.
+        // Cut the valid buffer after three bytes. Verification need to reject the short buffer.
         const auto encoded = telemetry::serialize_flatbuffers(telemetry::generate_batch(1, 0));
         passed = check_rejected(client, "/ingest/flatbuffers", encoded.substr(0, 3), "a truncated buffer") && passed;
 

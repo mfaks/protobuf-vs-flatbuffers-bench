@@ -5,8 +5,7 @@
 
 namespace telemetry
 {
-    // Build a FlatBuffers buffer. Child tables must be created before parents.
-    // Collect offsets for strings and children, then build vectors and root.
+    // Create child objects before their parent tables because the parents need their offsets.
     std::string serialize_flatbuffers(const TelemetryBatch& batch, std::size_t initial_size)
     {
         ::flatbuffers::FlatBufferBuilder builder(initial_size);
@@ -38,7 +37,7 @@ namespace telemetry
         for (const auto& log : batch.logs)
         {
             const auto timestamp = log.timestamp;
-            // The domain enum and the FlatBuffers enum share the same numeric values, so the cast is safe.
+            // The cast requires the same numeric values in the domain and FlatBuffers enums.
             const auto severity = static_cast<flatbuffers::Severity>(log.severity);
             const auto message = builder.CreateString(log.message);
 
