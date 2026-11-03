@@ -56,6 +56,11 @@ bool check_batch(std::size_t metric_count, std::size_t log_count)
     const auto batch = telemetry::generate_batch(metric_count, log_count);
 
     const auto encoded_protobuf = telemetry::serialize_protobuf(batch);
+    if (telemetry::serialize_protobuf(batch, true) != encoded_protobuf)
+    {
+        std::cerr << "Protobuf arena encode differs from the default encode\n";
+        return false;
+    }
     const auto encoded_flatbuffers = telemetry::serialize_flatbuffers(batch);
 
     // Parse and verify the encoded data from both formats.

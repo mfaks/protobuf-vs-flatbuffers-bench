@@ -167,6 +167,8 @@ namespace
     // Full=false selects a partial read. Full=true selects a full read.
     BENCHMARK_TEMPLATE(BM_ReadProtobuf, false)->Name("BM_ParseAndReadPartialProtobuf")->Apply(workloads);
 
+    BENCHMARK_TEMPLATE(BM_ReadProtobuf, false, true)->Name("BM_ParseAndReadPartialProtobufArena")->Apply(workloads);
+
     BENCHMARK_TEMPLATE(BM_ReadFlatBuffers, false)->Name("BM_ReadPartialFlatBuffers")->Apply(workloads);
 
     BENCHMARK_TEMPLATE(BM_ReadProtobuf, true)->Name("BM_ParseAndReadFullProtobuf")->Apply(workloads);

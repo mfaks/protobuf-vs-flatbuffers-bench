@@ -40,9 +40,23 @@ namespace
     }
 
     // Each registration below binds one serializer to BM_Encode and gives the case a name.
-    BENCHMARK_CAPTURE(BM_Encode, Protobuf, telemetry::serialize_protobuf)->Name("BM_EncodeProtobuf")->Apply(workloads);
+    // The serializers have default arguments, so lambdas pass them as one-argument functions.
+    BENCHMARK_CAPTURE(
+        BM_Encode,
+        Protobuf,
+        [](const telemetry::TelemetryBatch& batch) { return telemetry::serialize_protobuf(batch); }
+    )
+        ->Name("BM_EncodeProtobuf")
+        ->Apply(workloads);
 
-    // serialize_flatbuffers has a default argument, so a lambda passes it as a one-argument function.
+    BENCHMARK_CAPTURE(
+        BM_Encode,
+        ProtobufArena,
+        [](const telemetry::TelemetryBatch& batch) { return telemetry::serialize_protobuf(batch, true); }
+    )
+        ->Name("BM_EncodeProtobufArena")
+        ->Apply(workloads);
+
     BENCHMARK_CAPTURE(
         BM_Encode,
         FlatBuffers,
