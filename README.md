@@ -4,7 +4,7 @@
 
 This project compares the speed and size of two data serialization formats created by Google, [Protocol Buffers](https://protobuf.dev/) and [FlatBuffers](https://flatbuffers.dev/), for one telemetry data model.
 
-It measures the time it takes to encode and read a batch of telemetry. In addition, a small HTTP service built with [cpp-httplib](https://github.com/yhirose/cpp-httplib) exports Prometheus metrics for request rate, decode failures, payload size, and decode and processing latency. A Grafana dashboard visualizes these metrics.
+It measures the time it takes to encode and read a batch of telemetry. In addition, a small HTTP service built with cpp-httplib exports Prometheus metrics for request rate, decode failures, payload size, and decode and processing latency. A Grafana dashboard visualizes these metrics.
 
 ## Summary
 
