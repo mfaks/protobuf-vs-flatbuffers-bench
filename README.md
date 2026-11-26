@@ -128,7 +128,6 @@ The correctness checks also cover empty batches and batches with metrics only or
 | `scripts/run_all.sh` | Build and measurement entry point |
 | `prometheus/`, `grafana/` | Monitoring configuration |
 | `Dockerfile` | Development image with Valgrind |
-| `Dockerfile.release` | Release image |
 | `results/` | Saved output files |
 | `docs/img/` | Dashboard screenshots |
 
