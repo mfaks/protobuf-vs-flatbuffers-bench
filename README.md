@@ -10,13 +10,13 @@ It measures the time it takes to encode and read a batch of telemetry. In additi
 
 Each workload is one telemetry batch, from Tiny (1 metric, 0 logs) to Large (1,000 metrics and 5,000 logs). The [workload table](#workloads) lists all four.
 
-- **Encode speed:** FlatBuffers encodes ~1.1–1.9× faster than default Protobuf. With arena allocation, Protobuf encodes ~1.2–1.5× faster than FlatBuffers at Small, Medium, and Large, and FlatBuffers stays faster only at Tiny. Default Protobuf allocates every message and string separately, while an arena allocates them in large blocks and frees them in one step.
-- **Payload size:** The Protobuf payload is approximately half the size of the FlatBuffers payload, and about a third at Tiny, where FlatBuffers' fixed per-buffer overhead dominates. Protobuf stores integers as variable-length numbers without padding, while FlatBuffers stores fixed-size, aligned fields plus offset tables that make in-place reads possible.
-- **Full read:** For trusted input, a full FlatBuffers read is ~6–11× faster than an arena Protobuf parse and full read, and ~11–14× faster than default Protobuf, because Protobuf creates an object for every message and string before any field can be read. For untrusted input, verify + full read is ~3.5–5× faster than arena Protobuf and ~5–8× faster than default Protobuf. Use the untrusted-input arena ratio for a server that receives data from a network.
-- **Partial read:** A partial FlatBuffers read stays near 3.6 ns for all workloads because it reads the buffer in place. Protobuf's partial read costs 85–95% of its full read, with or without an arena, because it must parse the full message first.
-- **Encode memory:** Encode heap peaks are similar at Medium. At Large, FlatBuffers encode peaks ~11% lower. Both encoders request almost the same heap, and the difference is allocator overhead, which grows with the number of allocations.
-- **Allocator sensitivity:** At Large, the default FlatBuffers encode takes 0.79–1.42 ms, depending on how earlier benchmarks in the same process left the glibc allocator. A builder presized to the payload size never grows its buffer and stays at 0.76 ms.
-- **Correctness:** The field-by-field checks pass for all workloads, including empty, metrics-only, and logs-only batches. The arena encode produces the same bytes as the default encode. Valgrind memcheck reports 0 errors and no leaks on these checks.
+- FlatBuffers encodes ~1.1 to 1.9× faster than default Protobuf. With arena allocation, Protobuf encodes ~1.2 to 1.5× faster than FlatBuffers at Small, Medium, and Large, and FlatBuffers stays faster only at Tiny. Default Protobuf allocates every message and string separately, while an arena allocates them in large blocks and frees them in one step.
+- The Protobuf payload is approximately half the size of the FlatBuffers payload, and about a third at Tiny, where FlatBuffers' fixed per-buffer overhead dominates. Protobuf stores integers as variable-length numbers without padding, while FlatBuffers stores fixed-size, aligned fields plus offset tables that make in-place reads possible.
+- For trusted input, a full FlatBuffers read is ~6 to 11× faster than an arena Protobuf parse and full read, and ~11 to 14× faster than default Protobuf, because Protobuf creates an object for every message and string before any field can be read. For untrusted input, verify + full read is ~3.5 to 5× faster than arena Protobuf and ~5 to 8× faster than default Protobuf. Use the untrusted-input arena ratio for a server that receives data from a network.
+- A partial FlatBuffers read stays near 3.6 ns for all workloads because it reads the buffer in place. Protobuf's partial read costs 85 to 95% of its full read, with or without an arena, because it must parse the full message first.
+- Encode heap peaks are similar at Medium. At Large, FlatBuffers encode peaks ~11% lower. Both encoders request almost the same heap, and the difference is allocator overhead, which grows with the number of allocations.
+- At Large, the default FlatBuffers encode takes 0.79 to 1.42 ms, depending on how earlier benchmarks in the same process left the glibc allocator. A builder presized to the payload size never grows its buffer and stays at 0.76 ms.
+- The field-by-field checks pass for all workloads, including empty, metrics-only, and logs-only batches. The arena encode produces the same bytes as the default encode. Valgrind memcheck reports 0 errors and no leaks on these checks.
 
 ## Results
 
@@ -68,7 +68,7 @@ The verify + full read column adds FlatBuffers verification in each iteration, w
 | Medium | 195.4 µs | 95.2 µs | 15.5 µs | 26.9 µs |
 | Large | 2,218 µs | 1,137 µs | 155.8 µs | 270.1 µs |
 
-Verification multiplies the FlatBuffers full-read time by 1.7–2.2×, because the verifier checks every offset and length in the buffer, which touches about as much data as the full read.
+Verification multiplies the FlatBuffers full-read time by 1.7 to 2.2×, because the verifier checks every offset and length in the buffer, which touches about as much data as the full read.
 
 ### Peak encode heap
 
@@ -154,19 +154,19 @@ sh scripts/run_all.sh
 With no arguments, the script builds the project and runs `checks`, `benchmarks`, and `valgrind`.
 Pass one or more subcommands to run only those steps:
 
-- `sh scripts/run_all.sh checks` — build, correctness checks, and server/client round trip
-- `sh scripts/run_all.sh benchmarks` — 44 benchmark cases and an environment record
-- `sh scripts/run_all.sh valgrind` — Debug build and Valgrind memcheck (Linux)
-- `sh scripts/run_all.sh massif` — Valgrind memcheck and 8 Massif heap profiles, both encoders for every workload (Linux)
+- `sh scripts/run_all.sh checks` builds the project, runs the correctness checks, and runs the server/client round trip.
+- `sh scripts/run_all.sh benchmarks` builds the project, runs the 44 benchmark cases, and saves an environment record.
+- `sh scripts/run_all.sh valgrind` makes a Debug build and runs Valgrind memcheck (Linux only).
+- `sh scripts/run_all.sh massif` runs Valgrind memcheck and 8 Massif heap profiles, one for each encoder and workload (Linux only).
 
 On Linux, pin the benchmarks to one core: `taskset -c 3 sh scripts/run_all.sh benchmarks`.
 
 To run the executables directly, use:
 
-- `./build/telemetry_benchmark` — correctness checks
-- `./build/telemetry_benchmarks` — Google Benchmark cases
-- `./build/telemetry_server 8080 0.0.0.0` — HTTP server
-- `./build/telemetry_client http://127.0.0.1:8080` — client checks
+- `./build/telemetry_benchmark` runs the correctness checks.
+- `./build/telemetry_benchmarks` runs the Google Benchmark cases.
+- `./build/telemetry_server 8080 0.0.0.0` starts the HTTP server.
+- `./build/telemetry_client http://127.0.0.1:8080` runs the client checks.
 
 ## Dependencies
 
