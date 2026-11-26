@@ -3,7 +3,6 @@
 
 #include <benchmark/benchmark.h>
 
-// Applies the standard workload sizes to a benchmark as (metric, log) count pairs.
 inline void workloads(benchmark::Benchmark* benchmark)
 {
     benchmark->Args({1, 0})->Args({10, 10})->Args({100, 500})->Args({1000, 5000});

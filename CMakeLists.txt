@@ -18,8 +18,6 @@ endif()
 
 include(FetchContent)
 
-# Disable tests and installation for all fetched dependencies.
-# This keeps build time short and prevents installation of third-party files.
 set(FLATBUFFERS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(FLATBUFFERS_INSTALL OFF CACHE BOOL "" FORCE)
 
@@ -29,15 +27,11 @@ set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
 
 set(HTTPLIB_INSTALL OFF CACHE BOOL "" FORCE)
 
-# Disable optional TLS and compression features in httplib.
-# This produces consistent builds on all machines.
 set(HTTPLIB_USE_OPENSSL_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
 set(HTTPLIB_USE_ZLIB_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
 set(HTTPLIB_USE_BROTLI_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
 set(HTTPLIB_USE_ZSTD_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
 
-# The telemetry server uses only core counters and histograms from prometheus-cpp.
-# Disable the pull server, push server, compression, and third-party libraries.
 set(ENABLE_TESTING OFF CACHE BOOL "" FORCE)
 set(ENABLE_PULL OFF CACHE BOOL "" FORCE)
 set(ENABLE_PUSH OFF CACHE BOOL "" FORCE)
@@ -45,7 +39,6 @@ set(ENABLE_COMPRESSION OFF CACHE BOOL "" FORCE)
 set(USE_THIRDPARTY_LIBRARIES OFF CACHE BOOL "" FORCE)
 set(GENERATE_PKGCONFIG OFF CACHE BOOL "" FORCE)
 
-# Disable tests and installation for nlohmann/json.
 set(JSON_BuildTests OFF CACHE BOOL "" FORCE)
 set(JSON_Install OFF CACHE BOOL "" FORCE)
 
@@ -86,8 +79,6 @@ FetchContent_Declare(prometheus_cpp
 
 FetchContent_MakeAvailable(flatbuffers googlebenchmark httplib nlohmann_json prometheus_cpp)
 
-# Generate the C++ header from the FlatBuffers schema.
-# The core library requires this file at build time.
 add_custom_command(
     OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/telemetry_generated.h"
     COMMAND flatc --cpp -o "${CMAKE_CURRENT_BINARY_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/schemas/telemetry.fbs"
@@ -96,8 +87,6 @@ add_custom_command(
     VERBATIM
 )
 
-# Build the core library.
-# It implements the telemetry model and both Protobuf and FlatBuffers serializers.
 add_library(telemetry_core STATIC
     schemas/telemetry.proto
     "${CMAKE_CURRENT_BINARY_DIR}/telemetry_generated.h"
@@ -114,14 +103,11 @@ target_include_directories(telemetry_core PUBLIC
     "${CMAKE_CURRENT_BINARY_DIR}"
 )
 
-# Export the public dependencies so that users of the library
-# receive the headers they need from Protobuf and FlatBuffers.
 target_link_libraries(telemetry_core PUBLIC
     protobuf::libprotobuf
     flatbuffers
 )
 
-# Build the correctness checker and the performance benchmarks.
 add_executable(telemetry_benchmark main.cpp)
 target_link_libraries(telemetry_benchmark PRIVATE telemetry_core)
 
@@ -134,7 +120,6 @@ target_link_libraries(telemetry_benchmarks PRIVATE
     benchmark::benchmark_main
 )
 
-# Build the server and client applications.
 add_executable(telemetry_server src/server/main.cpp)
 target_link_libraries(telemetry_server PRIVATE
     telemetry_core

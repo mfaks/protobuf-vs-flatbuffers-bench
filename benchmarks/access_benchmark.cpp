@@ -15,7 +15,6 @@ namespace
 {
     using telemetry::ReadResult;
 
-    // These overloads read the batch id and the first metric value only.
     ReadResult read_partial(const telemetry::TelemetryBatch& batch)
     {
         ReadResult result;
@@ -41,8 +40,6 @@ namespace
         return result;
     }
 
-    // This template selects the read function at compile time.
-    // The full read processes all fields of the batch.
     template <bool Full, typename Batch> ReadResult read_batch(const Batch& batch)
     {
         if constexpr (Full)
@@ -55,14 +52,11 @@ namespace
         }
     }
 
-    // This benchmark measures a Protobuf read. The measurement includes message parse and cleanup.
-    // If UseArena is true, the arena owns the temporary message and releases its resources at scope exit.
     template <bool Full, bool UseArena = false> void BM_ReadProtobuf(benchmark::State& state)
     {
         const auto batch = telemetry::generate_batch(state.range(0), state.range(1));
         const auto encoded = telemetry::serialize_protobuf(batch);
 
-        // Each call includes allocation, parsing, and cleanup of a new message.
         const auto parse_and_read = [&encoded](ReadResult& result)
         {
             if constexpr (UseArena)
@@ -87,7 +81,6 @@ namespace
             return true;
         };
 
-        // Validate with the same code path. The validation message is freed before the timed loop.
         ReadResult expected;
         if (!parse_and_read(expected) || expected != read_batch<Full>(batch))
         {
@@ -106,14 +99,10 @@ namespace
             benchmark::DoNotOptimize(result);
         }
 
-        // Report counters after the timed loop to exclude their cost from the measurement.
         state.counters["payload_bytes"] = static_cast<double>(encoded.size());
         state.SetItemsProcessed(state.iterations());
     }
 
-    // This benchmark measures a FlatBuffers read.
-    // The read has no parse step and no copy.
-    // If Verify is true, each timed iteration also verifies the buffer.
     template <bool Full, bool Verify = false> void BM_ReadFlatBuffers(benchmark::State& state)
     {
         const auto batch = telemetry::generate_batch(state.range(0), state.range(1));
@@ -121,7 +110,6 @@ namespace
         auto* data = reinterpret_cast<const std::uint8_t*>(encoded.data());
         auto size = encoded.size();
 
-        // Check the buffer before measurement. The Verify variant repeats this check inside the timed loop.
         flatbuffers::Verifier verifier(data, size);
         if (!telemetry::flatbuffers::VerifyTelemetryBatchBuffer(verifier))
         {
@@ -138,8 +126,6 @@ namespace
             return;
         }
 
-        // This loop measures each read in place from the root.
-        // The DoNotOptimize calls make sure that the compiler keeps the reads.
         for (auto _ : state)
         {
             benchmark::DoNotOptimize(data);
@@ -157,13 +143,10 @@ namespace
             benchmark::DoNotOptimize(result);
         }
 
-        // Report counters after the timed loop to exclude their cost from the measurement.
         state.counters["payload_bytes"] = static_cast<double>(encoded.size());
         state.SetItemsProcessed(state.iterations());
     }
 
-    // The template argument Full selects the read mode for the benchmarks below.
-    // Full=false selects a partial read. Full=true selects a full read.
     BENCHMARK_TEMPLATE(BM_ReadProtobuf, false)->Name("BM_ParseAndReadPartialProtobuf")->Apply(workloads);
 
     BENCHMARK_TEMPLATE(BM_ReadProtobuf, false, true)->Name("BM_ParseAndReadPartialProtobufArena")->Apply(workloads);

@@ -45,7 +45,6 @@ namespace
         send_json(res, 400, {{"error", message}});
     }
 
-    // This struct holds the metrics for one format. Each endpoint uses its own set.
     struct IngestMetrics
     {
         prometheus::Counter& requests;
@@ -56,17 +55,14 @@ namespace
         prometheus::Histogram& payload_bytes;
     };
 
-    // Create the metric set for one format and attach a format label to each metric.
     IngestMetrics register_format(prometheus::Registry& registry, const char* format)
     {
         const prometheus::Labels label{{"format", format}};
 
-        // The time buckets span one microsecond to 100 milliseconds.
         static const prometheus::Histogram::BucketBoundaries time_buckets = {0.000001, 0.000002, 0.000005, 0.00001,
                                                                              0.00002,  0.00005,  0.0001,   0.0002,
                                                                              0.0005,   0.001,    0.002,    0.005,
                                                                              0.01,     0.02,     0.05,     0.1};
-        // The payload buckets span 16 bytes to 1 MiB.
         static const prometheus::Histogram::BucketBoundaries payload_buckets = {
             16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576
         };
@@ -159,7 +155,6 @@ int main(int argc, char** argv)
             protobuf_metrics.requests.Increment();
             protobuf_metrics.payload_bytes.Observe(static_cast<double>(req.body.size()));
 
-            // Measure decode time. Protobuf parses the full message.
             const auto decode_start = std::chrono::steady_clock::now();
             telemetry::protobuf::TelemetryBatch batch;
             const bool parsed = batch.ParseFromString(req.body);

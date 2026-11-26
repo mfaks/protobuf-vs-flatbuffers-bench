@@ -5,6 +5,15 @@
 
 namespace telemetry
 {
+    static_assert(
+        static_cast<int>(Severity::SEVERITY_UNSPECIFIED) == flatbuffers::Severity_SEVERITY_UNSPECIFIED &&
+        static_cast<int>(Severity::SEVERITY_DEBUG) == flatbuffers::Severity_SEVERITY_DEBUG &&
+        static_cast<int>(Severity::SEVERITY_INFO) == flatbuffers::Severity_SEVERITY_INFO &&
+        static_cast<int>(Severity::SEVERITY_WARN) == flatbuffers::Severity_SEVERITY_WARN &&
+        static_cast<int>(Severity::SEVERITY_ERROR) == flatbuffers::Severity_SEVERITY_ERROR &&
+        flatbuffers::Severity_MAX == flatbuffers::Severity_SEVERITY_ERROR
+    );
+
     // Create child objects before their parent tables because the parents need their offsets.
     std::string serialize_flatbuffers(const TelemetryBatch& batch, std::size_t initial_size)
     {
@@ -37,7 +46,6 @@ namespace telemetry
         for (const auto& log : batch.logs)
         {
             const auto timestamp = log.timestamp;
-            // The cast requires the same numeric values in the domain and FlatBuffers enums.
             const auto severity = static_cast<flatbuffers::Severity>(log.severity);
             const auto message = builder.CreateString(log.message);
 
@@ -63,7 +71,6 @@ namespace telemetry
         );
         builder.Finish(root);
 
-        // The returned string owns a copy because the builder releases its buffer at function exit.
         return std::string(reinterpret_cast<const char*>(builder.GetBufferPointer()), builder.GetSize());
     }
 } // namespace telemetry

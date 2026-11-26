@@ -17,7 +17,6 @@
 
 namespace
 {
-    // Post a batch and compare the returned summary with the expected result.
     bool check_response(
         httplib::Client& client,
         const char* path,
@@ -66,7 +65,6 @@ namespace
         return true;
     }
 
-    // Post a malformed payload and get confirmation it is rejeced by the server
     bool check_rejected(httplib::Client& client, const char* path, const std::string& payload, const char* description)
     {
         const auto response = client.Post(path, payload, "application/octet-stream");
@@ -99,8 +97,6 @@ namespace
         return true;
     }
 
-    // Check one batch size against the server for both formats from the same input.
-    // The function returns true only if both formats match the expected result.
     bool check_batch(httplib::Client& client, std::size_t metrics, std::size_t logs)
     {
         const auto batch = telemetry::generate_batch(metrics, logs);
@@ -135,7 +131,6 @@ int main(int argc, char** argv)
         client.set_connection_timeout(3, 0);
         client.set_read_timeout(10, 0);
         client.set_write_timeout(10, 0);
-        // Each pair sets the metric count and the log count for one request.
         const std::pair<std::size_t, std::size_t> workloads[] = {{1, 0}, {10, 10}, {100, 500}, {1000, 5000},
                                                                  {0, 0}, {10, 0},  {0, 10}};
         bool passed = true;
@@ -155,7 +150,6 @@ int main(int argc, char** argv)
         passed =
             check_rejected(client, "/ingest/flatbuffers", std::string(8, '\xff'), "an invalid root offset") && passed;
 
-        // Cut the valid buffer after three bytes. Verification need to reject the short buffer.
         const auto encoded = telemetry::serialize_flatbuffers(telemetry::generate_batch(1, 0));
         passed = check_rejected(client, "/ingest/flatbuffers", encoded.substr(0, 3), "a truncated buffer") && passed;
 

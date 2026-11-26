@@ -21,8 +21,6 @@ namespace telemetry
         double metric_sum = 0.0;
         std::uint64_t string_byte_sum = 0;
 
-        // Default equality over the three sums.
-        // The tests compare results from the Protobuf and FlatBuffers forms against the original batch.
         bool operator==(const ReadResult&) const = default;
     };
 

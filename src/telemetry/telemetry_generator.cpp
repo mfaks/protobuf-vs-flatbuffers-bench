@@ -2,13 +2,12 @@
 
 namespace telemetry
 {
-    // Build a deterministic batch for the tests. The same inputs always give the same batch.
     TelemetryBatch generate_batch(std::size_t metric_count, std::size_t log_count)
     {
         TelemetryBatch batch{};
         batch.batch_id = 1;
         batch.service_name = "benchmark-service";
-        batch.timestamp = 1767225600; // January 1, 2026, 00:00:00 UTC.
+        batch.timestamp = 1767225600;
 
         batch.metrics.reserve(metric_count);
         for (std::size_t i = 0; i < metric_count; i++)

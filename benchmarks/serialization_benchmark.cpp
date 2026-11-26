@@ -10,22 +10,18 @@
 
 namespace
 {
-    // The timed loop includes serialization, allocation, and cleanup.
     template <typename Encode> void BM_Encode(benchmark::State& state, Encode encode)
     {
-        // Generate input before the benchmark loop to exclude generation time.
         const auto batch = telemetry::generate_batch(
             static_cast<std::size_t>(state.range(0)), static_cast<std::size_t>(state.range(1))
         );
 
-        // The sample gives the payload size without an extra encode in the timed loop.
         const auto encoded_sample = encode(batch);
 
         for (auto _ : state)
         {
             auto encoded = encode(batch);
 
-            // DoNotOptimize and ClobberMemory prevent dead-code removal of serialization.
             auto* data = encoded.data();
             auto size = encoded.size();
             benchmark::DoNotOptimize(data);
@@ -33,7 +29,6 @@ namespace
             benchmark::ClobberMemory();
         }
 
-        // Report counters after the timed loop to exclude their cost from the measurement.
         state.counters["payload_bytes"] = static_cast<double>(encoded_sample.size());
         state.SetItemsProcessed(state.iterations());
         state.SetBytesProcessed(state.iterations() * static_cast<std::int64_t>(encoded_sample.size()));
@@ -64,7 +59,7 @@ namespace
         ->Name("BM_EncodeFlatBuffers")
         ->Apply(workloads);
 
-    // The initial capacity equals the final payload size. Temporary builder data can still require buffer growth.
+    // The builder's scratch data shares its buffer, so a final-size capacity can still grow.
     void BM_EncodeFlatBuffersPresized(benchmark::State& state)
     {
         const auto final_size = telemetry::serialize_flatbuffers(telemetry::generate_batch(

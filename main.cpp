@@ -12,7 +12,6 @@
 
 namespace
 {
-    // Compare one list of attributes. Both formats use zero-based indexing.
     template <typename ProtobufRecord, typename FlatbuffersAttributes>
     bool check_attributes(
         const std::vector<telemetry::Attribute>& original,
@@ -50,7 +49,6 @@ namespace
 } // namespace
 
 // Equal summary totals do not prove that the batches match.
-// This function compares every field in both formats.
 bool check_batch(std::size_t metric_count, std::size_t log_count)
 {
     const auto batch = telemetry::generate_batch(metric_count, log_count);
@@ -63,7 +61,6 @@ bool check_batch(std::size_t metric_count, std::size_t log_count)
     }
     const auto encoded_flatbuffers = telemetry::serialize_flatbuffers(batch);
 
-    // Parse and verify the encoded data from both formats.
     telemetry::protobuf::TelemetryBatch decoded_protobuf;
     if (!decoded_protobuf.ParseFromString(encoded_protobuf))
     {
@@ -92,8 +89,6 @@ bool check_batch(std::size_t metric_count, std::size_t log_count)
         return false;
     }
 
-    // Check top-level fields.
-    // FlatBuffers fields can be null.
     if (decoded_protobuf.batch_id() != batch.batch_id || decoded_protobuf.service_name() != batch.service_name ||
         decoded_protobuf.timestamp() != batch.timestamp ||
         static_cast<std::size_t>(decoded_protobuf.metrics_size()) != batch.metrics.size() ||
@@ -114,7 +109,6 @@ bool check_batch(std::size_t metric_count, std::size_t log_count)
         return false;
     }
 
-    // Compare metrics and their attributes in detail.
     for (std::size_t i = 0; i < batch.metrics.size(); i++)
     {
         const auto& original = batch.metrics[i];
@@ -144,7 +138,6 @@ bool check_batch(std::size_t metric_count, std::size_t log_count)
         }
     }
 
-    // Compare logs and their attributes in detail.
     for (std::size_t i = 0; i < batch.logs.size(); i++)
     {
         const auto& original = batch.logs[i];
@@ -174,7 +167,6 @@ bool check_batch(std::size_t metric_count, std::size_t log_count)
         }
     }
 
-    // Print sizes for manual inspection during runs.
     std::cout << "Protobuf encoded size: " << encoded_protobuf.size() << " bytes\n";
     std::cout << "FlatBuffers encoded size: " << encoded_flatbuffers.size() << " bytes\n";
     std::cout << "Protobuf decoded: metrics=" << decoded_protobuf.metrics_size()
