@@ -25,23 +25,6 @@ set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
 set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
 set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
 
-set(HTTPLIB_INSTALL OFF CACHE BOOL "" FORCE)
-
-set(HTTPLIB_USE_OPENSSL_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
-set(HTTPLIB_USE_ZLIB_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
-set(HTTPLIB_USE_BROTLI_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
-set(HTTPLIB_USE_ZSTD_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
-
-set(ENABLE_TESTING OFF CACHE BOOL "" FORCE)
-set(ENABLE_PULL OFF CACHE BOOL "" FORCE)
-set(ENABLE_PUSH OFF CACHE BOOL "" FORCE)
-set(ENABLE_COMPRESSION OFF CACHE BOOL "" FORCE)
-set(USE_THIRDPARTY_LIBRARIES OFF CACHE BOOL "" FORCE)
-set(GENERATE_PKGCONFIG OFF CACHE BOOL "" FORCE)
-
-set(JSON_BuildTests OFF CACHE BOOL "" FORCE)
-set(JSON_Install OFF CACHE BOOL "" FORCE)
-
 FetchContent_Declare(flatbuffers
     GIT_REPOSITORY https://github.com/google/flatbuffers.git
     GIT_TAG v25.12.19
@@ -56,28 +39,7 @@ FetchContent_Declare(googlebenchmark
     EXCLUDE_FROM_ALL
 )
 
-FetchContent_Declare(httplib
-    GIT_REPOSITORY https://github.com/yhirose/cpp-httplib.git
-    GIT_TAG v0.59.0
-    GIT_SHALLOW TRUE
-    EXCLUDE_FROM_ALL
-)
-
-FetchContent_Declare(nlohmann_json
-    GIT_REPOSITORY https://github.com/nlohmann/json.git
-    GIT_TAG v3.12.0
-    GIT_SHALLOW TRUE
-    EXCLUDE_FROM_ALL
-)
-
-FetchContent_Declare(prometheus_cpp
-    GIT_REPOSITORY https://github.com/jupp0r/prometheus-cpp.git
-    GIT_TAG v1.3.0
-    GIT_SHALLOW TRUE
-    EXCLUDE_FROM_ALL
-)
-
-FetchContent_MakeAvailable(flatbuffers googlebenchmark httplib nlohmann_json prometheus_cpp)
+FetchContent_MakeAvailable(flatbuffers googlebenchmark)
 
 add_custom_command(
     OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/telemetry_generated.h"
@@ -118,19 +80,4 @@ add_executable(telemetry_benchmarks
 target_link_libraries(telemetry_benchmarks PRIVATE
     telemetry_core
     benchmark::benchmark_main
-)
-
-add_executable(telemetry_server src/server/main.cpp)
-target_link_libraries(telemetry_server PRIVATE
-    telemetry_core
-    httplib::httplib
-    nlohmann_json::nlohmann_json
-    prometheus-cpp::core
-)
-
-add_executable(telemetry_client src/client/main.cpp)
-target_link_libraries(telemetry_client PRIVATE
-    telemetry_core
-    httplib::httplib
-    nlohmann_json::nlohmann_json
 )

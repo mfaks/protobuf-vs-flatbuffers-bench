@@ -6,7 +6,6 @@ cd "$(dirname "$0")/.."
 
 JOBS=${JOBS:-1}
 REPS=${REPS:-5}
-PORT=${PORT:-8091}
 
 STAMP=$(date +%Y%m%d-%H%M%S)
 mkdir -p results
@@ -19,22 +18,8 @@ build() {
 
 run_checks() {
     echo "== Correctness checks =="
-    ./build/telemetry_benchmark > /dev/null
+    ./build/telemetry_benchmark
     echo "Correctness checks passed"
-
-    ./build/telemetry_server "$PORT" 127.0.0.1 > /dev/null 2>&1 &
-    SERVER=$!
-    trap 'kill $SERVER 2>/dev/null' EXIT
-    sleep 1
-    if ./build/telemetry_client "http://127.0.0.1:$PORT" > "results/client-$STAMP.log"
-    then
-        tail -1 "results/client-$STAMP.log"
-    else
-        cat "results/client-$STAMP.log"
-        exit 1
-    fi
-    kill $SERVER
-    trap - EXIT
 }
 
 run_benchmarks() {
