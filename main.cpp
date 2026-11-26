@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <iostream>
+#include <string>
 #include <vector>
 
 namespace
@@ -167,20 +168,52 @@ bool check_batch(std::size_t metric_count, std::size_t log_count)
         }
     }
 
-    std::cout << "Protobuf encoded size: " << encoded_protobuf.size() << " bytes\n";
-    std::cout << "FlatBuffers encoded size: " << encoded_flatbuffers.size() << " bytes\n";
-    std::cout << "Protobuf decoded: metrics=" << decoded_protobuf.metrics_size()
-              << ", logs=" << decoded_protobuf.logs_size() << '\n';
-    std::cout << "FlatBuffers read: metrics=" << flatbuffers_view->metrics()->size()
-              << ", logs=" << flatbuffers_view->logs()->size() << '\n';
+    return true;
+}
 
+bool protobuf_accepts(const std::string& bytes)
+{
+    telemetry::protobuf::TelemetryBatch batch;
+    return batch.ParseFromString(bytes);
+}
+
+bool flatbuffers_accepts(const std::string& bytes)
+{
+    flatbuffers::Verifier verifier(reinterpret_cast<const std::uint8_t*>(bytes.data()), bytes.size());
+    return telemetry::flatbuffers::VerifyTelemetryBatchBuffer(verifier);
+}
+
+struct MalformedPayload
+{
+    bool (*accepts)(const std::string&);
+    std::string bytes;
+    const char* description;
+};
+
+bool check_rejects_malformed()
+{
+    const MalformedPayload payloads[] = {
+        {protobuf_accepts, std::string(1, '\0'), "Protobuf field tag zero"},
+        {protobuf_accepts, std::string("\x12\x05x", 3), "Protobuf string length prefix of 5 with 1 byte left"},
+        {flatbuffers_accepts, std::string(8, '\xff'), "FlatBuffers root offset past the end of the buffer"},
+        {flatbuffers_accepts, telemetry::serialize_flatbuffers(telemetry::generate_batch(1, 0)).substr(0, 3),
+         "FlatBuffers buffer truncated to 3 bytes"},
+    };
+    for (const auto& payload : payloads)
+    {
+        if (payload.accepts(payload.bytes))
+        {
+            std::cerr << "Accepted malformed input: " << payload.description << '\n';
+            return false;
+        }
+    }
     return true;
 }
 
 int main()
 {
     if (!check_batch(1, 0) || !check_batch(10, 10) || !check_batch(100, 500) || !check_batch(1000, 5000) ||
-        !check_batch(0, 0) || !check_batch(10, 0) || !check_batch(0, 10))
+        !check_batch(0, 0) || !check_batch(10, 0) || !check_batch(0, 10) || !check_rejects_malformed())
     {
         return 1;
     }
