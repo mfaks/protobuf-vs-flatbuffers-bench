@@ -1,0 +1,20 @@
+Large FlatBuffers encode: glibc allocator state, after the attribute-vector fix
+c7g.xlarge, ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39, 7.0.0-1018-aws, pinned with taskset -c 3.
+Each process runs only BM_EncodeFlatBuffers(Presized)?/1000/5000, 5 repetitions, median CPU time.
+
+GLIBC_TUNABLES=[]
+  BM_EncodeFlatBuffers/1000/5000_median         1305539 ns
+  BM_EncodeFlatBuffersPresized/1000/5000_median 661595 ns
+GLIBC_TUNABLES=[glibc.malloc.trim_threshold=67108864]
+  BM_EncodeFlatBuffers/1000/5000_median         1562456 ns
+  BM_EncodeFlatBuffersPresized/1000/5000_median 1419481 ns
+GLIBC_TUNABLES=[glibc.malloc.mmap_threshold=33554432]
+  BM_EncodeFlatBuffers/1000/5000_median         1302213 ns
+  BM_EncodeFlatBuffersPresized/1000/5000_median 851708 ns
+GLIBC_TUNABLES=[glibc.malloc.mmap_threshold=33554432:glibc.malloc.trim_threshold=67108864]
+  BM_EncodeFlatBuffers/1000/5000_median         680884 ns
+  BM_EncodeFlatBuffersPresized/1000/5000_median 657959 ns
+
+Per operation, no tunables: (counts at 1001 iterations - counts at 1 iteration) / 1000
+  BM_EncodeFlatBuffers           page faults 412, user cycles 1856553, kernel cycles 1669158
+  BM_EncodeFlatBuffersPresized   page faults 0, user cycles 1695525, kernel cycles 6903
