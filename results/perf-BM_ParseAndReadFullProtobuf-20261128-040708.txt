@@ -1,0 +1,76 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 9K of event 'armv8_pmuv3_0/cycles/P'
+# Event count (approx.): 23727877971
+#
+# Overhead  Command          Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+# ........  ...............  .....................  ........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    14.28%  telemetry_bench  libc.so.6              [.] _int_malloc
+            |          
+             --13.17%--_int_malloc
+                       malloc
+                       operator new(unsigned long)
+                       |          
+                       |--4.67%--0x76aaaaaaade2f3
+                       |          0x76aaaaaaade2f3
+                       |          
+                       |--3.16%--0x55aaaaaab557ef
+                       |          0x55aaaaaab557ef
+                       |          
+                        --2.29%--0x6faaaaaab557ef
+                                  0x6faaaaaab557ef
+
+    10.85%  telemetry_bench  libc.so.6              [.] malloc
+            |          
+             --7.90%--malloc
+                       operator new(unsigned long)
+                       |          
+                        --2.85%--0x76aaaaaaade2f3
+                                  0x76aaaaaaade2f3
+
+     9.52%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+     8.76%  telemetry_bench  libc.so.6              [.] _int_free
+            |          
+             --6.69%--_int_free
+                       cfree@GLIBC_2.17
+
+     7.85%  telemetry_bench  libc.so.6              [.] malloc_consolidate
+            |
+            ---malloc_consolidate
+               |          
+                --6.83%--_int_free_maybe_consolidate.part.0
+                          cfree@GLIBC_2.17
+
+     6.08%  telemetry_bench  telemetry_benchmarks   [.] utf8_range_IsValid
+     4.91%  telemetry_bench  telemetry_benchmarks   [.] telemetry::process_batch(telemetry::protobuf::TelemetryBatch const&)
+     4.05%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+     3.96%  telemetry_bench  libc.so.6              [.] unlink_chunk.isra.0
+            |
+            ---unlink_chunk.isra.0
+               |          
+                --3.93%--malloc_consolidate
+                          |          
+                           --3.33%--_int_free_maybe_consolidate.part.0
+                                     cfree@GLIBC_2.17
+
+     3.40%  telemetry_bench  libc.so.6              [.] cfree@GLIBC_2.17
+            |          
+             --3.22%--cfree@GLIBC_2.17
+
+     2.92%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*)
+     2.86%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::internal::ArenaStringPtr::MutableNoCopy[abi:cxx11](google::protobuf::Arena*)
+     2.70%  telemetry_bench  libc.so.6              [.] __memcpy_sve
+            |
+            ---__memcpy_sve
+
+     2.65%  telemetry_bench  telemetry_benchmarks   [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace_aux(unsigned long, unsigned long, unsigned long, char) [clone .constprop.0] [clone .isra.0]
+     2.41%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::MessageLite::New(google::protobuf::Arena*) const
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
