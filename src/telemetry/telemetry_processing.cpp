@@ -7,8 +7,6 @@
 
 namespace
 {
-    // Fold one string into the checksum.
-    // The length goes to integer_sum and each byte goes to string_byte_sum.
     void add_text(telemetry::ReadResult& result, std::string_view text)
     {
         result.integer_sum += text.size();
@@ -22,8 +20,6 @@ namespace
 
 namespace telemetry
 {
-    // Walk every field of one batch and fold the values into a checksum.
-    // The three overloads give the same totals for the same input.
     ReadResult process_batch(const TelemetryBatch& batch)
     {
         ReadResult result;

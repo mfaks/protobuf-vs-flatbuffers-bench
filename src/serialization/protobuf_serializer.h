@@ -6,7 +6,6 @@
 
 namespace telemetry
 {
-    // Benchmarks compare serialization with and without an arena.
     std::string serialize_protobuf(const TelemetryBatch& batch, bool use_arena = false);
 } // namespace telemetry
 

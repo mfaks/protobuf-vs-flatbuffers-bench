@@ -7,6 +7,15 @@
 
 namespace telemetry
 {
+    static_assert(
+        static_cast<int>(Severity::SEVERITY_UNSPECIFIED) == protobuf::SEVERITY_UNSPECIFIED &&
+        static_cast<int>(Severity::SEVERITY_DEBUG) == protobuf::SEVERITY_DEBUG &&
+        static_cast<int>(Severity::SEVERITY_INFO) == protobuf::SEVERITY_INFO &&
+        static_cast<int>(Severity::SEVERITY_WARN) == protobuf::SEVERITY_WARN &&
+        static_cast<int>(Severity::SEVERITY_ERROR) == protobuf::SEVERITY_ERROR &&
+        protobuf::Severity_MAX == protobuf::SEVERITY_ERROR
+    );
+
     namespace
     {
         std::string fill_and_serialize(protobuf::TelemetryBatch& message, const TelemetryBatch& batch)
@@ -57,7 +66,6 @@ namespace telemetry
     {
         if (use_arena)
         {
-            // The arena owns the temporary message and releases its resources at scope exit.
             google::protobuf::Arena arena;
             return fill_and_serialize(*google::protobuf::Arena::Create<protobuf::TelemetryBatch>(&arena), batch);
         }

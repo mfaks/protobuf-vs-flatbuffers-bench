@@ -1,22 +1,22 @@
 # Protobuf vs FlatBuffers Telemetry Benchmark
 
-[Summary](#summary) • [Results](#results) • [Method](#method) • [Limitations](#limitations) • [Build](#build) • [Run](#run) • [Service](#service)
+[Summary](#summary) • [Results](#results) • [Method](#method) • [Limitations](#limitations) • [Build](#build) • [Run](#run)
 
 This project compares the speed and size of two data serialization formats created by Google, [Protocol Buffers](https://protobuf.dev/) and [FlatBuffers](https://flatbuffers.dev/), for one telemetry data model.
 
-It measures the time it takes to encode and read a batch of telemetry. In addition, a small HTTP service built with [cpp-httplib](https://github.com/yhirose/cpp-httplib) exports Prometheus metrics for request rate, decode failures, payload size, and decode and processing latency. A Grafana dashboard visualizes these metrics.
+It measures the time it takes to encode and read a batch of telemetry.
 
 ## Summary
 
 Each workload is one telemetry batch, from Tiny (1 metric, 0 logs) to Large (1,000 metrics and 5,000 logs). The [workload table](#workloads) lists all four.
 
-- **Encode speed:** FlatBuffers encodes ~1.1–1.9× faster than default Protobuf. With arena allocation, Protobuf encodes ~1.2–1.5× faster than FlatBuffers at Small, Medium, and Large, and FlatBuffers stays faster only at Tiny. Default Protobuf allocates every message and string separately, while an arena allocates them in large blocks and frees them in one step.
-- **Payload size:** The Protobuf payload is approximately half the size of the FlatBuffers payload, and about a third at Tiny, where FlatBuffers' fixed per-buffer overhead dominates. Protobuf stores integers as variable-length numbers without padding, while FlatBuffers stores fixed-size, aligned fields plus offset tables that make in-place reads possible.
-- **Full read:** For trusted input, a full FlatBuffers read is ~6–11× faster than an arena Protobuf parse and full read, and ~11–14× faster than default Protobuf, because Protobuf creates an object for every message and string before any field can be read. For untrusted input, verify + full read is ~3.5–5× faster than arena Protobuf and ~5–8× faster than default Protobuf. Use the untrusted-input arena ratio for a server that receives data from a network.
-- **Partial read:** A partial FlatBuffers read stays near 3.6 ns for all workloads because it reads the buffer in place. Protobuf's partial read costs 85–95% of its full read, with or without an arena, because it must parse the full message first.
-- **Encode memory:** Encode heap peaks are similar at Medium. At Large, FlatBuffers encode peaks ~11% lower. Both encoders request almost the same heap, and the difference is allocator overhead, which grows with the number of allocations.
-- **Allocator sensitivity:** At Large, the default FlatBuffers encode takes 0.79–1.42 ms, depending on how earlier benchmarks in the same process left the glibc allocator. A builder presized to the payload size never grows its buffer and stays at 0.76 ms.
-- **Correctness:** The field-by-field checks pass for all workloads, including empty, metrics-only, and logs-only batches. The arena encode produces the same bytes as the default encode. Valgrind memcheck reports 0 errors and no leaks on these checks.
+- FlatBuffers encodes ~1.1 to 1.9× faster than default Protobuf. With arena allocation, Protobuf encodes ~1.2 to 1.5× faster than FlatBuffers at Small, Medium, and Large, and FlatBuffers stays faster only at Tiny. Default Protobuf allocates every message and string separately, while an arena allocates them in large blocks and frees them in one step.
+- The Protobuf payload is approximately half the size of the FlatBuffers payload, and about a third at Tiny, where FlatBuffers' fixed per-buffer overhead dominates. Protobuf stores integers as variable-length numbers without padding, while FlatBuffers stores fixed-size, aligned fields plus offset tables that make in-place reads possible.
+- For trusted input, a full FlatBuffers read is ~6 to 11× faster than an arena Protobuf parse and full read, and ~11 to 14× faster than default Protobuf, because Protobuf creates an object for every message and string before any field can be read. For untrusted input, verify + full read is ~3.5 to 5× faster than arena Protobuf and ~5 to 8× faster than default Protobuf. Use the untrusted-input arena ratio for a server that receives data from a network.
+- A partial FlatBuffers read stays near 3.6 ns for all workloads because it reads the buffer in place. Protobuf's partial read costs 85 to 95% of its full read, with or without an arena, because it must parse the full message first.
+- Encode heap peaks are similar at Medium. At Large, FlatBuffers encode peaks ~11% lower. Both encoders request almost the same heap, and the difference is allocator overhead, which grows with the number of allocations.
+- At Large, the default FlatBuffers encode takes 0.79 to 1.42 ms, depending on how earlier benchmarks in the same process left the glibc allocator. A builder presized to the payload size never grows its buffer and stays at 0.76 ms.
+- The field-by-field checks pass for all workloads, including empty, metrics-only, and logs-only batches. The arena encode produces the same bytes as the default encode. Valgrind memcheck reports 0 errors and no leaks on these checks.
 
 ## Results
 
@@ -68,7 +68,7 @@ The verify + full read column adds FlatBuffers verification in each iteration, w
 | Medium | 195.4 µs | 95.2 µs | 15.5 µs | 26.9 µs |
 | Large | 2,218 µs | 1,137 µs | 155.8 µs | 270.1 µs |
 
-Verification multiplies the FlatBuffers full-read time by 1.7–2.2×, because the verifier checks every offset and length in the buffer, which touches about as much data as the full read.
+Verification multiplies the FlatBuffers full-read time by 1.7 to 2.2×, because the verifier checks every offset and length in the buffer, which touches about as much data as the full read.
 
 ### Peak encode heap
 
@@ -84,7 +84,7 @@ The full profiles are in `results/massif-*.txt`.
 
 ## Method
 
-The correctness checks also cover empty batches and batches with metrics only or logs only.
+The correctness checks also cover empty batches, batches with metrics only or logs only, and four malformed payloads that the Protobuf parser or the FlatBuffers verifier must reject.
 
 ### Measurement
 
@@ -101,14 +101,12 @@ The correctness checks also cover empty batches and batches with metrics only or
 - The data is synthetic, with short strings and small integers. Real data would change the sizes and ratios.
 - No CPU profile was taken. The explanations of the timings are reasoning, not measurement. The exception is the Large encode allocator effect: its time changed between runs, so a targeted experiment isolated the cause.
 - Heap profiles cover encode only. Read benchmarks reach their heap peak during setup, so read memory was not measured.
-- The network test checks correctness, not speed. It sends one request per workload, without repetitions or a fixed request rate, and HTTP overhead dominates its round-trip times.
 
 ## Future work
 
 - Add a workload built from real telemetry with longer strings and realistic values.
 - Profile the read and encode cases with `perf` on the same instance type to measure the explanations.
 - Count heap allocations inside the timed loop to measure read memory.
-- Run a load test at a fixed request rate with percentiles for each workload.
 - Repeat the benchmarks on an x86 instance to compare results on another CPU architecture.
 
 ## Repository layout
@@ -122,15 +120,9 @@ The correctness checks also cover empty batches and batches with metrics only or
 | `benchmarks/` | [Google Benchmark](https://github.com/google/benchmark) cases |
 | `src/telemetry/` | Shared C++ model (batch, metrics, logs, attributes), generator, and processing |
 | `src/serialization/` | Protobuf and FlatBuffers serializers |
-| `src/server/` | HTTP ingestion server |
-| `src/client/` | End-to-end client checks |
 | `schemas/` | Protobuf and FlatBuffers schemas |
 | `scripts/run_all.sh` | Build and measurement entry point |
-| `prometheus/`, `grafana/` | Monitoring configuration |
-| `Dockerfile` | Development image with Valgrind |
-| `Dockerfile.release` | Release image |
 | `results/` | Saved output files |
-| `docs/img/` | Dashboard screenshots |
 
 </details>
 
@@ -155,19 +147,17 @@ sh scripts/run_all.sh
 With no arguments, the script builds the project and runs `checks`, `benchmarks`, and `valgrind`.
 Pass one or more subcommands to run only those steps:
 
-- `sh scripts/run_all.sh checks` — build, correctness checks, and server/client round trip
-- `sh scripts/run_all.sh benchmarks` — 44 benchmark cases and an environment record
-- `sh scripts/run_all.sh valgrind` — Debug build and Valgrind memcheck (Linux)
-- `sh scripts/run_all.sh massif` — Valgrind memcheck and 8 Massif heap profiles, both encoders for every workload (Linux)
+- `sh scripts/run_all.sh checks` builds the project and runs the correctness checks.
+- `sh scripts/run_all.sh benchmarks` builds the project, runs the 44 benchmark cases, and saves an environment record.
+- `sh scripts/run_all.sh valgrind` makes a Debug build and runs Valgrind memcheck (Linux only).
+- `sh scripts/run_all.sh massif` runs Valgrind memcheck and 8 Massif heap profiles, one for each encoder and workload (Linux only).
 
 On Linux, pin the benchmarks to one core: `taskset -c 3 sh scripts/run_all.sh benchmarks`.
 
 To run the executables directly, use:
 
-- `./build/telemetry_benchmark` — correctness checks
-- `./build/telemetry_benchmarks` — Google Benchmark cases
-- `./build/telemetry_server 8080 0.0.0.0` — HTTP server
-- `./build/telemetry_client http://127.0.0.1:8080` — client checks
+- `./build/telemetry_benchmark` runs the correctness checks.
+- `./build/telemetry_benchmarks` runs the Google Benchmark cases.
 
 ## Dependencies
 
@@ -179,45 +169,5 @@ To run the executables directly, use:
 | Protobuf | installed package | First serialization format |
 | FlatBuffers | v25.12.19 | Second serialization format |
 | Google Benchmark | v1.9.5 | Microbenchmark harness |
-| cpp-httplib | v0.59.0 | HTTP server and client |
-| nlohmann/json | v3.12.0 | JSON responses |
-| prometheus-cpp | v1.3.0 (core only) | Metrics counters and histograms |
-| Prometheus | v2.54.1 | Metrics store (Docker) |
-| Grafana | v11.2.0 | Dashboard (Docker) |
-
-</details>
-
-## Service
-
-Copy `.env.example` to `.env` and set `GRAFANA_PASSWORD`.
-Then start the server, followed by Prometheus and Grafana.
-
-```
-cp .env.example .env
-./build/telemetry_server 8080 0.0.0.0
-docker compose up -d
-```
-
-Grafana is at `http://localhost:3000` and Prometheus is at `http://localhost:9090`.
-The server exposes `/metrics` on port 8080.
-Ports 8080 and 9090 have no authentication and 3000 has only a password. All three listen on every interface so Prometheus in Docker can reach the server; firewall them on a shared network.
-
-### Dashboard
-
-<details>
-<summary>Show the dashboard screenshots</summary>
-
-The images below come from one local run of the client against the server, with the standard workloads and malformed payloads that the server should reject.
-
-![Ingestion rate, processed rate, decode failures, and payload size](docs/img/dashboard-ingestion-overview.png)
-
-The p95 FlatBuffers payload is larger than the p95 Protobuf payload, which matches the encode results. The decode failures come from the malformed payloads, which the server rejects.
-The p50 lines sit near zero because about half of each client loop is Tiny, empty, or malformed requests, so p95 reflects the Large batches. Both formats get the same request rate, so their rate lines overlap.
-
-![Decode and processing latency percentiles for both formats](docs/img/dashboard-latency-percentiles.png)
-
-Protobuf parse time is in milliseconds and FlatBuffers verify time is in microseconds, which agrees with the read benchmarks. The processing panels show the field read time after validation.
-
-Rates depend on the client loop and the machine load. Compare latency ratios, not rates, with the Results section.
 
 </details>

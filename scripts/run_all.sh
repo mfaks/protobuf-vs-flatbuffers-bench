@@ -1,22 +1,15 @@
 #!/bin/sh
 
-# Build, check, and benchmark the two serialization formats.
-
-# Stop the script on the first error.
 set -e
 
-# Run from the repository root. The paths below are relative to this directory.
 cd "$(dirname "$0")/.."
 
 JOBS=${JOBS:-1}
 REPS=${REPS:-5}
-PORT=${PORT:-8091}
 
-# Use one time stamp for the whole run. Each output file name contains this stamp.
 STAMP=$(date +%Y%m%d-%H%M%S)
 mkdir -p results
 
-# Build the Release targets into the build directory.
 build() {
     echo "== Building (Release, $JOBS job(s)) =="
     cmake -S . -B build -DCMAKE_BUILD_TYPE=Release > /dev/null
@@ -25,28 +18,12 @@ build() {
 
 run_checks() {
     echo "== Correctness checks =="
-    ./build/telemetry_benchmark > /dev/null
+    ./build/telemetry_benchmark
     echo "Correctness checks passed"
-
-    ./build/telemetry_server "$PORT" 127.0.0.1 > /dev/null 2>&1 &
-    SERVER=$!
-    # The trap stops the server if the script exits early.
-    trap 'kill $SERVER 2>/dev/null' EXIT
-    sleep 1
-    if ./build/telemetry_client "http://127.0.0.1:$PORT" > "results/client-$STAMP.log"
-    then
-        tail -1 "results/client-$STAMP.log"
-    else
-        cat "results/client-$STAMP.log"
-        exit 1
-    fi
-    kill $SERVER
-    trap - EXIT
 }
 
 run_benchmarks() {
     echo "== Benchmarks ($REPS repetition(s)) =="
-    # Save the host environment with the results so later runs are comparable.
     {
         date
         uname -a
@@ -63,7 +40,6 @@ run_benchmarks() {
     echo "Saved results/benchmarks-$STAMP.json and results/env-$STAMP.txt"
 }
 
-# Use a separate Debug build so the Release build stays unchanged.
 run_valgrind() {
     echo "== Valgrind memcheck (separate Debug build) =="
     cmake -S . -B build-valgrind -DCMAKE_BUILD_TYPE=Debug > /dev/null
@@ -73,7 +49,6 @@ run_valgrind() {
     tail -4 "results/valgrind-$STAMP.log"
 }
 
-# Use the build-valgrind directory from run_valgrind.
 run_massif() {
     echo "== Massif heap profiles (encode, all workloads) =="
     # Only encode cases. A read case's heap peak occurs while setup encodes its input, not in the read.
