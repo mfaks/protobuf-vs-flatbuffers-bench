@@ -1,0 +1,205 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 9K of event 'armv8_pmuv3_0/cycles/P'
+# Event count (approx.): 23681097842
+#
+# Overhead  Command          Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+# ........  ...............  .....................  ........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    13.85%  telemetry_bench  libc.so.6              [.] _int_malloc
+            |          
+             --12.64%--_int_malloc
+                       malloc
+                       operator new(unsigned long)
+                       |          
+                       |--4.34%--0x16aaaaaaade3f3
+                       |          0x16aaaaaaade3f3
+                       |          google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+                       |          
+                        --3.08%--0x2eaaaaaab568ef
+                                  0x2eaaaaaab568ef
+                                  void absl::lts_20250512::functional_internal::InvokeObject<google::protobuf::internal::GenericTypeHandler<google::protobuf::MessageLite>::GetNewFromPrototypeFunc(google::protobuf::MessageLite const*)::{lambda(google::protobuf::Arena*, void*&)#1}, void, google::protobuf::Arena*, void*&>(absl::lts_20250512::functional_internal::VoidPtr, absl::lts_20250512::functional_internal::ForwardT<google::protobuf::Arena*>::type, absl::lts_20250512::functional_internal::ForwardT<void*&>::type)
+                                  typeinfo for telemetry::protobuf::TelemetryBatch
+
+    10.62%  telemetry_bench  libc.so.6              [.] malloc
+            |          
+             --7.40%--malloc
+                       operator new(unsigned long)
+                       |          
+                        --2.52%--0x16aaaaaaade3f3
+                                  0x16aaaaaaade3f3
+                                  google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+
+     9.39%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+            |
+            ---google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+               |          
+               |--5.05%--google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+               |          bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags)
+               |          operator() (inlined)
+               |          void (anonymous namespace)::BM_ReadProtobuf<true, false>(benchmark::State&)
+               |          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+               |          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+               |          std::function<void (int)>::operator()(int) const (inlined)
+               |          RunThreads (inlined)
+               |          benchmark::internal::BenchmarkRunner::DoNIterations()
+               |          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+               |          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+               |          
+                --4.34%--bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags)
+                          operator() (inlined)
+                          void (anonymous namespace)::BM_ReadProtobuf<true, false>(benchmark::State&)
+                          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                          std::function<void (int)>::operator()(int) const (inlined)
+                          RunThreads (inlined)
+                          benchmark::internal::BenchmarkRunner::DoNIterations()
+                          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     8.51%  telemetry_bench  libc.so.6              [.] _int_free
+            |          
+             --6.48%--_int_free
+                       cfree@GLIBC_2.17
+                       |          
+                       |--2.45%--google::protobuf::internal::RepeatedPtrFieldBase::DestroyProtos()
+                       |          
+                        --2.26%--telemetry::protobuf::Attribute::SharedDtor(google::protobuf::MessageLite&) (inlined)
+                                  telemetry::protobuf::Attribute::~Attribute()
+                                  telemetry::protobuf::Attribute::~Attribute()
+                                  google::protobuf::internal::RepeatedPtrFieldBase::DestroyProtos()
+                                  google::protobuf::RepeatedPtrField<telemetry::protobuf::Attribute>::~RepeatedPtrField() (inlined)
+
+     7.64%  telemetry_bench  libc.so.6              [.] malloc_consolidate
+            |
+            ---malloc_consolidate
+               |          
+                --6.94%--_int_free_maybe_consolidate.part.0
+                          cfree@GLIBC_2.17
+                          google::protobuf::internal::RepeatedPtrFieldBase::DestroyProtos()
+                          google::protobuf::RepeatedPtrField<telemetry::protobuf::Log>::~RepeatedPtrField() (inlined)
+                          telemetry::protobuf::TelemetryBatch::Impl_::~Impl_() (inlined)
+                          telemetry::protobuf::TelemetryBatch::SharedDtor(google::protobuf::MessageLite&) (inlined)
+                          telemetry::protobuf::TelemetryBatch::~TelemetryBatch()
+                          operator() (inlined)
+                          void (anonymous namespace)::BM_ReadProtobuf<true, false>(benchmark::State&)
+                          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                          std::function<void (int)>::operator()(int) const (inlined)
+                          RunThreads (inlined)
+                          benchmark::internal::BenchmarkRunner::DoNIterations()
+                          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     6.13%  telemetry_bench  telemetry_benchmarks   [.] utf8_range_IsValid
+            |
+            ---utf8_range_IsValid
+               google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+               google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+               |          
+                --4.19%--google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+                          bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags)
+                          operator() (inlined)
+                          void (anonymous namespace)::BM_ReadProtobuf<true, false>(benchmark::State&)
+                          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                          std::function<void (int)>::operator()(int) const (inlined)
+                          RunThreads (inlined)
+                          benchmark::internal::BenchmarkRunner::DoNIterations()
+                          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     4.51%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+            |
+            ---google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+               |          
+                --4.50%--google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+                          |          
+                           --3.20%--google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+                                     bool google::protobuf::internal::MergeFromImpl<false>(std::basic_string_view<char, std::char_traits<char> >, google::protobuf::MessageLite*, google::protobuf::internal::TcParseTableBase const*, google::protobuf::MessageLite::ParseFlags)
+                                     operator() (inlined)
+                                     void (anonymous namespace)::BM_ReadProtobuf<true, false>(benchmark::State&)
+                                     benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                                     benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                                     std::function<void (int)>::operator()(int) const (inlined)
+                                     RunThreads (inlined)
+                                     benchmark::internal::BenchmarkRunner::DoNIterations()
+                                     benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                                     benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     4.46%  telemetry_bench  telemetry_benchmarks   [.] telemetry::process_batch(telemetry::protobuf::TelemetryBatch const&)
+            |          
+             --2.38%--add_text (inlined)
+                       telemetry::process_batch(telemetry::protobuf::TelemetryBatch const&)
+                       read_batch<true, telemetry::protobuf::TelemetryBatch> (inlined)
+                       operator() (inlined)
+                       void (anonymous namespace)::BM_ReadProtobuf<true, false>(benchmark::State&)
+                       benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                       benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                       std::function<void (int)>::operator()(int) const (inlined)
+                       RunThreads (inlined)
+                       benchmark::internal::BenchmarkRunner::DoNIterations()
+                       benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                       benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     4.37%  telemetry_bench  libc.so.6              [.] unlink_chunk.isra.0
+            |
+            ---unlink_chunk.isra.0
+               |          
+                --4.30%--malloc_consolidate
+                          |          
+                           --3.75%--_int_free_maybe_consolidate.part.0
+                                     cfree@GLIBC_2.17
+                                     google::protobuf::internal::RepeatedPtrFieldBase::DestroyProtos()
+                                     google::protobuf::RepeatedPtrField<telemetry::protobuf::Log>::~RepeatedPtrField() (inlined)
+                                     telemetry::protobuf::TelemetryBatch::Impl_::~Impl_() (inlined)
+                                     telemetry::protobuf::TelemetryBatch::SharedDtor(google::protobuf::MessageLite&) (inlined)
+                                     telemetry::protobuf::TelemetryBatch::~TelemetryBatch()
+                                     operator() (inlined)
+                                     void (anonymous namespace)::BM_ReadProtobuf<true, false>(benchmark::State&)
+                                     benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                                     benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                                     std::function<void (int)>::operator()(int) const (inlined)
+                                     RunThreads (inlined)
+                                     benchmark::internal::BenchmarkRunner::DoNIterations()
+                                     benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                                     benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     3.51%  telemetry_bench  libc.so.6              [.] cfree@GLIBC_2.17
+            |          
+             --3.25%--cfree@GLIBC_2.17
+
+     2.86%  telemetry_bench  libc.so.6              [.] __memcpy_sve
+            |
+            ---__memcpy_sve
+               |          
+                --2.75%--google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+                          google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+
+     2.81%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*)
+            |
+            ---google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*)
+               google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+
+     2.79%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::internal::ArenaStringPtr::MutableNoCopy[abi:cxx11](google::protobuf::Arena*)
+            |
+            ---google::protobuf::internal::ArenaStringPtr::MutableNoCopy[abi:cxx11](google::protobuf::Arena*)
+               google::protobuf::internal::TcParser::FastUS1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+               google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+
+     2.71%  telemetry_bench  telemetry_benchmarks   [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace_aux(unsigned long, unsigned long, unsigned long, char) [clone .constprop.0] [clone .isra.0]
+     2.58%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::MessageLite::New(google::protobuf::Arena*) const
+            |
+            ---google::protobuf::MessageLite::New(google::protobuf::Arena*) const
+               void absl::lts_20250512::functional_internal::InvokeObject<google::protobuf::internal::GenericTypeHandler<google::protobuf::MessageLite>::GetNewFromPrototypeFunc(google::protobuf::MessageLite const*)::{lambda(google::protobuf::Arena*, void*&)#1}, void, google::protobuf::Arena*, void*&>(absl::lts_20250512::functional_internal::VoidPtr, absl::lts_20250512::functional_internal::ForwardT<google::protobuf::Arena*>::type, absl::lts_20250512::functional_internal::ForwardT<void*&>::type)
+               google::protobuf::internal::TcParser::AddMessage(google::protobuf::internal::ClassData const*, google::protobuf::internal::RepeatedPtrFieldBase&, google::protobuf::Arena*)
+               google::protobuf::internal::TcParser::FastMtR1(google::protobuf::MessageLite*, char const*, google::protobuf::internal::ParseContext*, google::protobuf::internal::TcFieldData, google::protobuf::internal::TcParseTableBase const*, unsigned long)
+
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

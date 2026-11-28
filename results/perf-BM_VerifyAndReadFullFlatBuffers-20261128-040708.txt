@@ -1,0 +1,186 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 10K of event 'armv8_pmuv3_0/cycles/P'
+# Event count (approx.): 25177428978
+#
+# Overhead  Command          Shared Object          Symbol                                                                                                                                                                                                  
+# ........  ...............  .....................  ........................................................................................................................................................................................................
+#
+    57.16%  telemetry_bench  telemetry_benchmarks   [.] telemetry::process_batch(telemetry::flatbuffers::TelemetryBatch const&)
+            |          
+            |--26.81%--add_text (inlined)
+            |          telemetry::process_batch(telemetry::flatbuffers::TelemetryBatch const&)
+            |          read_batch<true, telemetry::flatbuffers::TelemetryBatch> (inlined)
+            |          void (anonymous namespace)::BM_ReadFlatBuffers<true, true>(benchmark::State&)
+            |          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+            |          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+            |          std::function<void (int)>::operator()(int) const (inlined)
+            |          RunThreads (inlined)
+            |          benchmark::internal::BenchmarkRunner::DoNIterations()
+            |          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+            |          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+            |          
+            |--10.68%--flatbuffers::Table::GetOptionalFieldOffset(unsigned short) const (inlined)
+            |          |          
+            |          |--5.11%--flatbuffers::String const* flatbuffers::Table::GetPointer<flatbuffers::String const*, unsigned int>(unsigned short) (inlined)
+            |          |          flatbuffers::String const* flatbuffers::Table::GetPointer<flatbuffers::String const*, unsigned int>(unsigned short) const (inlined)
+            |          |          |          
+            |          |           --3.89%--telemetry::flatbuffers::Attribute::key() const (inlined)
+            |          |                     telemetry::process_batch(telemetry::flatbuffers::TelemetryBatch const&)
+            |          |                     read_batch<true, telemetry::flatbuffers::TelemetryBatch> (inlined)
+            |          |                     void (anonymous namespace)::BM_ReadFlatBuffers<true, true>(benchmark::State&)
+            |          |                     benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+            |          |                     benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+            |          |                     std::function<void (int)>::operator()(int) const (inlined)
+            |          |                     RunThreads (inlined)
+            |          |                     benchmark::internal::BenchmarkRunner::DoNIterations()
+            |          |                     benchmark::internal::BenchmarkRunner::DoOneRepetition()
+            |          |                     benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+            |          |          
+            |          |--3.22%--unsigned long flatbuffers::Table::GetField<unsigned long>(unsigned short, unsigned long) const (inlined)
+            |          |          telemetry::flatbuffers::Log::timestamp() const (inlined)
+            |          |          telemetry::process_batch(telemetry::flatbuffers::TelemetryBatch const&)
+            |          |          read_batch<true, telemetry::flatbuffers::TelemetryBatch> (inlined)
+            |          |          void (anonymous namespace)::BM_ReadFlatBuffers<true, true>(benchmark::State&)
+            |          |          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+            |          |          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+            |          |          std::function<void (int)>::operator()(int) const (inlined)
+            |          |          RunThreads (inlined)
+            |          |          benchmark::internal::BenchmarkRunner::DoNIterations()
+            |          |          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+            |          |          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+            |          |          
+            |           --2.02%--signed char flatbuffers::Table::GetField<signed char>(unsigned short, signed char) const (inlined)
+            |                     telemetry::flatbuffers::Log::severity() const (inlined)
+            |                     telemetry::process_batch(telemetry::flatbuffers::TelemetryBatch const&)
+            |                     read_batch<true, telemetry::flatbuffers::TelemetryBatch> (inlined)
+            |                     void (anonymous namespace)::BM_ReadFlatBuffers<true, true>(benchmark::State&)
+            |                     benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+            |                     benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+            |                     std::function<void (int)>::operator()(int) const (inlined)
+            |                     RunThreads (inlined)
+            |                     benchmark::internal::BenchmarkRunner::DoNIterations()
+            |                     benchmark::internal::BenchmarkRunner::DoOneRepetition()
+            |                     benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+            |          
+            |--6.45%--unsigned short flatbuffers::ReadScalar<unsigned short>(void const*) (inlined)
+            |          flatbuffers::Table::GetOptionalFieldOffset(unsigned short) const (inlined)
+            |          |          
+            |          |--3.46%--unsigned long flatbuffers::Table::GetField<unsigned long>(unsigned short, unsigned long) const (inlined)
+            |          |          telemetry::flatbuffers::Log::timestamp() const (inlined)
+            |          |          telemetry::process_batch(telemetry::flatbuffers::TelemetryBatch const&)
+            |          |          read_batch<true, telemetry::flatbuffers::TelemetryBatch> (inlined)
+            |          |          void (anonymous namespace)::BM_ReadFlatBuffers<true, true>(benchmark::State&)
+            |          |          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+            |          |          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+            |          |          std::function<void (int)>::operator()(int) const (inlined)
+            |          |          RunThreads (inlined)
+            |          |          benchmark::internal::BenchmarkRunner::DoNIterations()
+            |          |          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+            |          |          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+            |          |          
+            |           --2.70%--flatbuffers::String const* flatbuffers::Table::GetPointer<flatbuffers::String const*, unsigned int>(unsigned short) (inlined)
+            |                     flatbuffers::String const* flatbuffers::Table::GetPointer<flatbuffers::String const*, unsigned int>(unsigned short) const (inlined)
+            |                     |          
+            |                      --2.20%--telemetry::flatbuffers::Attribute::key() const (inlined)
+            |                                telemetry::process_batch(telemetry::flatbuffers::TelemetryBatch const&)
+            |                                read_batch<true, telemetry::flatbuffers::TelemetryBatch> (inlined)
+            |                                void (anonymous namespace)::BM_ReadFlatBuffers<true, true>(benchmark::State&)
+            |                                benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+            |                                benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+            |                                std::function<void (int)>::operator()(int) const (inlined)
+            |                                RunThreads (inlined)
+            |                                benchmark::internal::BenchmarkRunner::DoNIterations()
+            |                                benchmark::internal::BenchmarkRunner::DoOneRepetition()
+            |                                benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+            |          
+            |--5.40%--flatbuffers::IndirectHelper<flatbuffers::Offset<telemetry::flatbuffers::Log>, void>::Read(unsigned char const*, unsigned int) (inlined)
+            |          flatbuffers::VectorIterator<flatbuffers::Offset<telemetry::flatbuffers::Log>, telemetry::flatbuffers::Log const*, unsigned char const*, unsigned int>::operator*() const (inlined)
+            |          telemetry::process_batch(telemetry::flatbuffers::TelemetryBatch const&)
+            |          read_batch<true, telemetry::flatbuffers::TelemetryBatch> (inlined)
+            |          void (anonymous namespace)::BM_ReadFlatBuffers<true, true>(benchmark::State&)
+            |          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+            |          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+            |          std::function<void (int)>::operator()(int) const (inlined)
+            |          RunThreads (inlined)
+            |          benchmark::internal::BenchmarkRunner::DoNIterations()
+            |          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+            |          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+            |          
+             --3.75%--flatbuffers::String const* flatbuffers::Table::GetPointer<flatbuffers::String const*, unsigned int>(unsigned short) (inlined)
+                       flatbuffers::String const* flatbuffers::Table::GetPointer<flatbuffers::String const*, unsigned int>(unsigned short) const (inlined)
+                       |          
+                        --2.52%--telemetry::flatbuffers::Attribute::key() const (inlined)
+                                  telemetry::process_batch(telemetry::flatbuffers::TelemetryBatch const&)
+                                  read_batch<true, telemetry::flatbuffers::TelemetryBatch> (inlined)
+                                  void (anonymous namespace)::BM_ReadFlatBuffers<true, true>(benchmark::State&)
+                                  benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                                  benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                                  std::function<void (int)>::operator()(int) const (inlined)
+                                  RunThreads (inlined)
+                                  benchmark::internal::BenchmarkRunner::DoNIterations()
+                                  benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                                  benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+    21.43%  telemetry_bench  telemetry_benchmarks   [.] bool flatbuffers::VerifierTemplate<false>::VerifyVectorOfTables<telemetry::flatbuffers::Attribute>(flatbuffers::Vector<flatbuffers::Offset<telemetry::flatbuffers::Attribute>, unsigned int> const*)
+            |          
+            |--4.74%--flatbuffers::VerifierTemplate<false>::Verify(unsigned long, unsigned long) const (inlined)
+            |          
+            |--3.23%--unsigned long flatbuffers::VerifierTemplate<false>::VerifyOffset<unsigned int, int>(unsigned long) const (inlined)
+            |          unsigned long flatbuffers::VerifierTemplate<false>::VerifyOffset<unsigned int>(unsigned char const*, unsigned short) const (inlined)
+            |          bool flatbuffers::Table::VerifyOffset<unsigned int, false>(flatbuffers::VerifierTemplate<false> const&, unsigned short) const (inlined)
+            |          bool telemetry::flatbuffers::Attribute::Verify<false>(flatbuffers::VerifierTemplate<false>&) const (inlined)
+            |          bool flatbuffers::VerifierTemplate<false>::VerifyVectorOfTables<telemetry::flatbuffers::Attribute>(flatbuffers::Vector<flatbuffers::Offset<telemetry::flatbuffers::Attribute>, unsigned int> const*)
+            |          |          
+            |           --2.85%--bool telemetry::flatbuffers::Log::Verify<false>(flatbuffers::VerifierTemplate<false>&) const (inlined)
+            |                     bool flatbuffers::VerifierTemplate<false>::VerifyVectorOfTables<telemetry::flatbuffers::Log>(flatbuffers::Vector<flatbuffers::Offset<telemetry::flatbuffers::Log>, unsigned int> const*) (inlined)
+            |                     bool telemetry::flatbuffers::TelemetryBatch::Verify<false>(flatbuffers::VerifierTemplate<false>&) const
+            |                     bool flatbuffers::VerifierTemplate<false>::VerifyBufferFromStart<telemetry::flatbuffers::TelemetryBatch>(char const*, unsigned long) (inlined)
+            |                     bool flatbuffers::VerifierTemplate<false>::VerifyBuffer<telemetry::flatbuffers::TelemetryBatch>(char const*) (inlined)
+            |                     bool telemetry::flatbuffers::VerifyTelemetryBatchBuffer<false>(flatbuffers::VerifierTemplate<false>&) (inlined)
+            |                     void (anonymous namespace)::BM_ReadFlatBuffers<true, true>(benchmark::State&)
+            |                     benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+            |                     benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+            |                     std::function<void (int)>::operator()(int) const (inlined)
+            |                     RunThreads (inlined)
+            |                     benchmark::internal::BenchmarkRunner::DoNIterations()
+            |                     benchmark::internal::BenchmarkRunner::DoOneRepetition()
+            |                     benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+            |          
+            |--2.69%--flatbuffers::VerifierTemplate<false>::VerifyString(flatbuffers::String const*) const (inlined)
+            |          bool telemetry::flatbuffers::Attribute::Verify<false>(flatbuffers::VerifierTemplate<false>&) const (inlined)
+            |          bool flatbuffers::VerifierTemplate<false>::VerifyVectorOfTables<telemetry::flatbuffers::Attribute>(flatbuffers::Vector<flatbuffers::Offset<telemetry::flatbuffers::Attribute>, unsigned int> const*)
+            |          |          
+            |           --2.30%--bool telemetry::flatbuffers::Log::Verify<false>(flatbuffers::VerifierTemplate<false>&) const (inlined)
+            |                     bool flatbuffers::VerifierTemplate<false>::VerifyVectorOfTables<telemetry::flatbuffers::Log>(flatbuffers::Vector<flatbuffers::Offset<telemetry::flatbuffers::Log>, unsigned int> const*) (inlined)
+            |                     bool telemetry::flatbuffers::TelemetryBatch::Verify<false>(flatbuffers::VerifierTemplate<false>&) const
+            |                     bool flatbuffers::VerifierTemplate<false>::VerifyBufferFromStart<telemetry::flatbuffers::TelemetryBatch>(char const*, unsigned long) (inlined)
+            |                     bool flatbuffers::VerifierTemplate<false>::VerifyBuffer<telemetry::flatbuffers::TelemetryBatch>(char const*) (inlined)
+            |                     bool telemetry::flatbuffers::VerifyTelemetryBatchBuffer<false>(flatbuffers::VerifierTemplate<false>&) (inlined)
+            |                     void (anonymous namespace)::BM_ReadFlatBuffers<true, true>(benchmark::State&)
+            |                     benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+            |                     benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+            |                     std::function<void (int)>::operator()(int) const (inlined)
+            |                     RunThreads (inlined)
+            |                     benchmark::internal::BenchmarkRunner::DoNIterations()
+            |                     benchmark::internal::BenchmarkRunner::DoOneRepetition()
+            |                     benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+            |          
+             --2.12%--flatbuffers::String const* flatbuffers::Table::GetPointer<flatbuffers::String const*, unsigned int>(unsigned short) (inlined)
+                       flatbuffers::String const* flatbuffers::Table::GetPointer<flatbuffers::String const*, unsigned int>(unsigned short) const (inlined)
+
+    18.59%  telemetry_bench  telemetry_benchmarks   [.] bool telemetry::flatbuffers::TelemetryBatch::Verify<false>(flatbuffers::VerifierTemplate<false>&) const
+            |          
+            |--4.00%--flatbuffers::VerifierTemplate<false>::Verify(unsigned long, unsigned long) const (inlined)
+            |          
+             --2.47%--flatbuffers::VerifierTemplate<false>::VerifyString(flatbuffers::String const*) const (inlined)
+
+     2.64%  telemetry_bench  telemetry_benchmarks   [.] bool flatbuffers::VerifierTemplate<false>::VerifyVectorOrString<unsigned int>(unsigned char const*, unsigned long, unsigned long*) const
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

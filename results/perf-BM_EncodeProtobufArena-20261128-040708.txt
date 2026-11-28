@@ -1,0 +1,325 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 7K of event 'armv8_pmuv3_0/cycles/P'
+# Event count (approx.): 19078384172
+#
+# Overhead  Command          Shared Object          Symbol                                                                                                                                                                                                                      
+# ........  ...............  .....................  ............................................................................................................................................................................................................................
+#
+    11.44%  telemetry_bench  telemetry_benchmarks   [.] void google::protobuf::internal::ArenaStringPtr::Set<>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, google::protobuf::Arena*)
+            |
+            ---void google::protobuf::internal::ArenaStringPtr::Set<>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, google::protobuf::Arena*)
+               |          
+               |--4.19%--void telemetry::protobuf::Attribute::set_value<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (inlined)
+               |          telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+               |          telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+               |          operator() (inlined)
+               |          void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+               |          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+               |          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+               |          std::function<void (int)>::operator()(int) const (inlined)
+               |          RunThreads (inlined)
+               |          benchmark::internal::BenchmarkRunner::DoNIterations()
+               |          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+               |          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+               |          
+               |--3.43%--void telemetry::protobuf::Log::set_message<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (inlined)
+               |          telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+               |          telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+               |          operator() (inlined)
+               |          void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+               |          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+               |          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+               |          std::function<void (int)>::operator()(int) const (inlined)
+               |          RunThreads (inlined)
+               |          benchmark::internal::BenchmarkRunner::DoNIterations()
+               |          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+               |          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+               |          
+                --3.16%--void telemetry::protobuf::Attribute::set_key<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (inlined)
+                          telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+                          telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+                          operator() (inlined)
+                          void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+                          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                          std::function<void (int)>::operator()(int) const (inlined)
+                          RunThreads (inlined)
+                          benchmark::internal::BenchmarkRunner::DoNIterations()
+                          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+    10.67%  telemetry_bench  telemetry_benchmarks   [.] utf8_range_IsValid
+            |
+            ---utf8_range_IsValid
+               google::protobuf::internal::WireFormatLite::VerifyUtf8String(char const*, int, google::protobuf::internal::WireFormatLite::Operation, std::basic_string_view<char, std::char_traits<char> >)
+               |          
+               |--7.58%--telemetry::protobuf::Attribute::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+               |          |          
+               |           --6.53%--telemetry::protobuf::Log::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+               |                     telemetry::protobuf::TelemetryBatch::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+               |                     google::protobuf::MessageLite::SerializeToString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const
+               |                     telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+               |                     telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+               |                     operator() (inlined)
+               |                     void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+               |                     benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+               |                     benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+               |                     std::function<void (int)>::operator()(int) const (inlined)
+               |                     RunThreads (inlined)
+               |                     benchmark::internal::BenchmarkRunner::DoNIterations()
+               |                     benchmark::internal::BenchmarkRunner::DoOneRepetition()
+               |                     benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+               |          
+                --2.68%--telemetry::protobuf::Log::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+                          telemetry::protobuf::TelemetryBatch::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+                          google::protobuf::MessageLite::SerializeToString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const
+                          telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+                          telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+                          operator() (inlined)
+                          void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+                          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                          std::function<void (int)>::operator()(int) const (inlined)
+                          RunThreads (inlined)
+                          benchmark::internal::BenchmarkRunner::DoNIterations()
+                          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     7.20%  telemetry_bench  libc.so.6              [.] __memcpy_sve
+            |
+            ---__memcpy_sve
+               |          
+               |--4.30%--memcpy (inlined)
+               |          google::protobuf::io::EpsCopyOutputStream::WriteStringMaybeAliased(unsigned int, std::basic_string_view<char, std::char_traits<char> >, unsigned char*) (inlined)
+               |          |          
+               |           --3.30%--telemetry::protobuf::Attribute::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+               |                     |          
+               |                      --2.70%--telemetry::protobuf::Log::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+               |                                telemetry::protobuf::TelemetryBatch::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+               |                                google::protobuf::MessageLite::SerializeToString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const
+               |                                telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+               |                                telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+               |                                operator() (inlined)
+               |                                void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+               |                                benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+               |                                benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+               |                                std::function<void (int)>::operator()(int) const (inlined)
+               |                                RunThreads (inlined)
+               |                                benchmark::internal::BenchmarkRunner::DoNIterations()
+               |                                benchmark::internal::BenchmarkRunner::DoOneRepetition()
+               |                                benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+               |          
+                --2.61%--void google::protobuf::internal::ArenaStringPtr::Set<>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, google::protobuf::Arena*)
+
+     6.15%  telemetry_bench  telemetry_benchmarks   [.] telemetry::protobuf::Log::ByteSizeLong() const
+            |          
+             --2.04%--telemetry::protobuf::Attribute::ByteSizeLong() const (inlined)
+                       unsigned long google::protobuf::internal::WireFormatLite::MessageSize<telemetry::protobuf::Attribute>(telemetry::protobuf::Attribute const&) (inlined)
+                       telemetry::protobuf::Log::ByteSizeLong() const
+                       unsigned long google::protobuf::internal::WireFormatLite::MessageSize<telemetry::protobuf::Log>(telemetry::protobuf::Log const&) (inlined)
+                       telemetry::protobuf::TelemetryBatch::ByteSizeLong() const
+                       google::protobuf::MessageLite::SerializeToString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const
+                       telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+                       telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+                       operator() (inlined)
+                       void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+                       benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                       benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                       std::function<void (int)>::operator()(int) const (inlined)
+                       RunThreads (inlined)
+                       benchmark::internal::BenchmarkRunner::DoNIterations()
+                       benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                       benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     5.24%  telemetry_bench  telemetry_benchmarks   [.] telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+     5.23%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::Arena::Allocate(unsigned long)
+            |
+            ---google::protobuf::Arena::Allocate(unsigned long)
+               google::protobuf::Arena::AllocateAligned(unsigned long, unsigned long) (inlined)
+               |          
+               |--2.54%--void* google::protobuf::Arena::DefaultConstruct<telemetry::protobuf::Attribute>(google::protobuf::Arena*)
+               |          google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Attribute>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1}::operator()(google::protobuf::Arena*, void*&) const (inlined)
+               |          void std::__invoke_impl<void, google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Attribute>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*, void*&>(std::__invoke_other, google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Attribute>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*&&, void*&) (inlined)
+               |          std::__invoke_result<google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Attribute>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*, void*&>::type std::__invoke<google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Attribute>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*, void*&>(google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Attribute>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*&&, void*&) (inlined)
+               |          std::invoke_result<google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Attribute>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*, void*&>::type std::invoke<google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Attribute>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*, void*&>(google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Attribute>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*&&, void*&) (inlined)
+               |          void absl::lts_20250512::functional_internal::InvokeObject<google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Attribute>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1}, void, google::protobuf::Arena*, void*&>(absl::lts_20250512::functional_internal::VoidPtr, absl::lts_20250512::functional_internal::ForwardT<google::protobuf::Arena*>::type, absl::lts_20250512::functional_internal::ForwardT<void*&>::type) (inlined)
+               |          absl::lts_20250512::FunctionRef<void (google::protobuf::Arena*, void*&)>::operator()(google::protobuf::Arena*, void*&) const (inlined)
+               |          google::protobuf::internal::RepeatedPtrFieldBase::AddInternal(google::protobuf::Arena*, absl::lts_20250512::FunctionRef<void (google::protobuf::Arena*, void*&)>) (inlined)
+               |          google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Attribute>::Type* google::protobuf::internal::RepeatedPtrFieldBase::Add<google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Attribute> >(google::protobuf::Arena*) (inlined)
+               |          google::protobuf::RepeatedPtrField<telemetry::protobuf::Attribute>::AddWithArena(google::protobuf::Arena*) (inlined)
+               |          google::protobuf::RepeatedPtrField<telemetry::protobuf::Attribute>::InternalAddWithArena(google::protobuf::internal::InternalVisibility, google::protobuf::Arena*) (inlined)
+               |          |          
+               |           --2.24%--telemetry::protobuf::Log::add_attributes() (inlined)
+               |                     telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+               |                     telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+               |                     operator() (inlined)
+               |                     void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+               |                     benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+               |                     benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+               |                     std::function<void (int)>::operator()(int) const (inlined)
+               |                     RunThreads (inlined)
+               |                     benchmark::internal::BenchmarkRunner::DoNIterations()
+               |                     benchmark::internal::BenchmarkRunner::DoOneRepetition()
+               |                     benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+               |          
+                --2.32%--void* google::protobuf::Arena::DefaultConstruct<telemetry::protobuf::Log>(google::protobuf::Arena*)
+                          google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Log>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1}::operator()(google::protobuf::Arena*, void*&) const (inlined)
+                          void std::__invoke_impl<void, google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Log>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*, void*&>(std::__invoke_other, google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Log>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*&&, void*&) (inlined)
+                          std::__invoke_result<google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Log>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*, void*&>::type std::__invoke<google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Log>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*, void*&>(google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Log>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*&&, void*&) (inlined)
+                          std::invoke_result<google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Log>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*, void*&>::type std::invoke<google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Log>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*, void*&>(google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Log>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1} const&, google::protobuf::Arena*&&, void*&) (inlined)
+                          void absl::lts_20250512::functional_internal::InvokeObject<google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Log>::GetNewFunc()::{lambda(google::protobuf::Arena*, void*&)#1}, void, google::protobuf::Arena*, void*&>(absl::lts_20250512::functional_internal::VoidPtr, absl::lts_20250512::functional_internal::ForwardT<google::protobuf::Arena*>::type, absl::lts_20250512::functional_internal::ForwardT<void*&>::type) (inlined)
+                          absl::lts_20250512::FunctionRef<void (google::protobuf::Arena*, void*&)>::operator()(google::protobuf::Arena*, void*&) const (inlined)
+                          google::protobuf::internal::RepeatedPtrFieldBase::AddInternal(google::protobuf::Arena*, absl::lts_20250512::FunctionRef<void (google::protobuf::Arena*, void*&)>) (inlined)
+                          google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Log>::Type* google::protobuf::internal::RepeatedPtrFieldBase::Add<google::protobuf::internal::GenericTypeHandler<telemetry::protobuf::Log> >(google::protobuf::Arena*) (inlined)
+                          google::protobuf::RepeatedPtrField<telemetry::protobuf::Log>::AddWithArena(google::protobuf::Arena*) (inlined)
+                          google::protobuf::RepeatedPtrField<telemetry::protobuf::Log>::InternalAddWithArena(google::protobuf::internal::InternalVisibility, google::protobuf::Arena*) (inlined)
+                          telemetry::protobuf::TelemetryBatch::add_logs() (inlined)
+                          telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+                          telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+                          operator() (inlined)
+                          void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+                          benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                          benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                          std::function<void (int)>::operator()(int) const (inlined)
+                          RunThreads (inlined)
+                          benchmark::internal::BenchmarkRunner::DoNIterations()
+                          benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                          benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     5.02%  telemetry_bench  telemetry_benchmarks   [.] telemetry::protobuf::Log::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+            |          
+             --2.39%--telemetry::protobuf::Log::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+                       telemetry::protobuf::TelemetryBatch::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+                       google::protobuf::MessageLite::SerializeToString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const
+                       telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+                       telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+                       operator() (inlined)
+                       void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+                       benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                       benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                       std::function<void (int)>::operator()(int) const (inlined)
+                       RunThreads (inlined)
+                       benchmark::internal::BenchmarkRunner::DoNIterations()
+                       benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                       benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     4.70%  telemetry_bench  libc.so.6              [.] _int_malloc
+            |          
+             --4.35%--_int_malloc
+                       malloc
+                       operator new(unsigned long)
+                       |          
+                        --4.09%--0x75aaaaaaadddb3
+                                  0x75aaaaaaadddb3
+                                  void telemetry::protobuf::Log::set_message<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (inlined)
+                                  telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+
+     4.50%  telemetry_bench  telemetry_benchmarks   [.] telemetry::protobuf::Attribute::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+            |          
+             --2.37%--telemetry::protobuf::Attribute::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+                       |          
+                        --2.05%--telemetry::protobuf::Log::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+                                  telemetry::protobuf::TelemetryBatch::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+                                  google::protobuf::MessageLite::SerializeToString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const
+                                  telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+                                  telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+                                  operator() (inlined)
+                                  void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+                                  benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                                  benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                                  std::function<void (int)>::operator()(int) const (inlined)
+                                  RunThreads (inlined)
+                                  benchmark::internal::BenchmarkRunner::DoNIterations()
+                                  benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                                  benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     3.88%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::internal::ThreadSafeArena::AllocateFromStringBlock()
+            |
+            ---google::protobuf::internal::ThreadSafeArena::AllocateFromStringBlock()
+               void google::protobuf::internal::ArenaStringPtr::Set<>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, google::protobuf::Arena*)
+
+     3.85%  telemetry_bench  libc.so.6              [.] malloc_consolidate
+            |
+            ---malloc_consolidate
+               _int_free_maybe_consolidate.part.0
+               cfree@GLIBC_2.17
+               google::protobuf::internal::SizedPtr google::protobuf::internal::SerialArena::Free<google::protobuf::internal::(anonymous namespace)::GetDeallocator>(google::protobuf::internal::(anonymous namespace)::GetDeallocator)
+               google::protobuf::internal::ThreadSafeArena::~ThreadSafeArena()
+               google::protobuf::Arena::~Arena() (inlined)
+               telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+               operator() (inlined)
+               void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+               benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+               benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+               std::function<void (int)>::operator()(int) const (inlined)
+               RunThreads (inlined)
+               benchmark::internal::BenchmarkRunner::DoNIterations()
+               benchmark::internal::BenchmarkRunner::DoOneRepetition()
+               benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     3.77%  telemetry_bench  libc.so.6              [.] _int_free
+            |          
+             --2.97%--_int_free
+                       cfree@GLIBC_2.17
+                       |          
+                        --2.95%--google::protobuf::internal::SerialArena::FreeStringBlocks(google::protobuf::internal::StringBlock*, unsigned long)
+                                  google::protobuf::internal::SizedPtr google::protobuf::internal::SerialArena::Free<google::protobuf::internal::(anonymous namespace)::GetDeallocator>(google::protobuf::internal::(anonymous namespace)::GetDeallocator)
+                                  google::protobuf::internal::ThreadSafeArena::~ThreadSafeArena()
+                                  google::protobuf::Arena::~Arena() (inlined)
+                                  telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+                                  operator() (inlined)
+                                  void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+                                  benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                                  benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                                  std::function<void (int)>::operator()(int) const (inlined)
+                                  RunThreads (inlined)
+                                  benchmark::internal::BenchmarkRunner::DoNIterations()
+                                  benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                                  benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     3.77%  telemetry_bench  libc.so.6              [.] malloc
+            |          
+             --2.71%--malloc
+                       operator new(unsigned long)
+                       |          
+                        --2.66%--0x75aaaaaaadddb3
+                                  0x75aaaaaaadddb3
+                                  void telemetry::protobuf::Log::set_message<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) (inlined)
+                                  telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+
+     3.27%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::Message::MaybeComputeUnknownFieldsSize(unsigned long, google::protobuf::internal::CachedSize const*) const
+            |
+            ---google::protobuf::Message::MaybeComputeUnknownFieldsSize(unsigned long, google::protobuf::internal::CachedSize const*) const
+               |          
+                --2.24%--telemetry::protobuf::Attribute::ByteSizeLong() const (inlined)
+                          unsigned long google::protobuf::internal::WireFormatLite::MessageSize<telemetry::protobuf::Attribute>(telemetry::protobuf::Attribute const&) (inlined)
+
+     3.25%  telemetry_bench  telemetry_benchmarks   [.] telemetry::protobuf::TelemetryBatch::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+            |          
+             --2.11%--telemetry::protobuf::TelemetryBatch::_InternalSerialize(unsigned char*, google::protobuf::io::EpsCopyOutputStream*) const
+                       google::protobuf::MessageLite::SerializeToString(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const
+                       telemetry::(anonymous namespace)::fill_and_serialize(telemetry::protobuf::TelemetryBatch&, telemetry::TelemetryBatch const&)
+                       telemetry::serialize_protobuf[abi:cxx11](telemetry::TelemetryBatch const&, bool)
+                       operator() (inlined)
+                       void (anonymous namespace)::BM_Encode<(anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}>(benchmark::State&, (anonymous namespace)::benchmark_uniq_3_benchmark_::{lambda(benchmark::State&)#1}::operator()(benchmark::State&) const::{lambda(telemetry::TelemetryBatch const&)#1}) [clone .isra.0]
+                       benchmark::internal::BenchmarkInstance::Run(long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*) const
+                       benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*, benchmark::ProfilerManager*)
+                       std::function<void (int)>::operator()(int) const (inlined)
+                       RunThreads (inlined)
+                       benchmark::internal::BenchmarkRunner::DoNIterations()
+                       benchmark::internal::BenchmarkRunner::DoOneRepetition()
+                       benchmark::internal::(anonymous namespace)::RunBenchmarks(std::vector<benchmark::internal::BenchmarkInstance, std::allocator<benchmark::internal::BenchmarkInstance> > const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*)
+
+     2.62%  telemetry_bench  telemetry_benchmarks   [.] google::protobuf::internal::WireFormatLite::InternalWriteMessage(int, google::protobuf::MessageLite const&, int, unsigned char*, google::protobuf::io::EpsCopyOutputStream*)
+            |
+            ---google::protobuf::internal::WireFormatLite::InternalWriteMessage(int, google::protobuf::MessageLite const&, int, unsigned char*, google::protobuf::io::EpsCopyOutputStream*)
+
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
