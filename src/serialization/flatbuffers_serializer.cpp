@@ -21,11 +21,12 @@ namespace telemetry
         const auto service_name = builder.CreateString(batch.service_name);
         std::vector<::flatbuffers::Offset<flatbuffers::Metric>> metrics;
         metrics.reserve(batch.metrics.size());
+        std::vector<::flatbuffers::Offset<flatbuffers::Attribute>> attributes;
 
         for (const auto& metric : batch.metrics)
         {
             const auto name = builder.CreateString(metric.name);
-            std::vector<::flatbuffers::Offset<flatbuffers::Attribute>> attributes;
+            attributes.clear();
             attributes.reserve(metric.attributes.size());
 
             for (const auto& attribute : metric.attributes)
@@ -49,7 +50,7 @@ namespace telemetry
             const auto severity = static_cast<flatbuffers::Severity>(log.severity);
             const auto message = builder.CreateString(log.message);
 
-            std::vector<::flatbuffers::Offset<flatbuffers::Attribute>> attributes;
+            attributes.clear();
             attributes.reserve(log.attributes.size());
 
             for (const auto& attribute : log.attributes)
