@@ -132,6 +132,7 @@ The build needs CMake 3.28 or newer, Git, a C++20 compiler, and an installed Pro
 The first configuration needs network access to download the other dependencies at fixed versions.
 
 On macOS, run `brew install cmake git protobuf`.
+On Ubuntu 24.04, run `sh scripts/setup_ubuntu.sh`. It installs the build and profiling tools and builds Protobuf 36.2, the version used for the results, from source.
 
 ```
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -144,15 +145,16 @@ cmake --build build --parallel
 sh scripts/run_all.sh
 ```
 
-With no arguments, the script builds the project and runs `checks`, `benchmarks`, and `valgrind`.
+With no arguments, the script builds the project and runs `checks`, `benchmarks`, and `valgrind`. It skips `valgrind` when Valgrind is not installed.
 Pass one or more subcommands to run only those steps:
 
 - `sh scripts/run_all.sh checks` builds the project and runs the correctness checks.
 - `sh scripts/run_all.sh benchmarks` builds the project, runs the 44 benchmark cases, and saves an environment record.
 - `sh scripts/run_all.sh valgrind` makes a Debug build and runs Valgrind memcheck (Linux only).
 - `sh scripts/run_all.sh massif` runs Valgrind memcheck and 8 Massif heap profiles, one for each encoder and workload (Linux only).
+- `sh scripts/run_all.sh profile` makes a separate build with debug info and frame pointers. It saves `perf` profiles of four Large cases, heap allocations per operation for every Medium and Large case, and `mmap` counts for both Large FlatBuffers encoders (Linux only, uses `sudo`).
 
-On Linux, pin the benchmarks to one core: `taskset -c 3 sh scripts/run_all.sh benchmarks`.
+On Linux, pin the benchmarks to one core: `taskset -c 3 sh scripts/run_all.sh benchmarks profile`.
 
 To run the executables directly, use:
 
