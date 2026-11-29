@@ -2,7 +2,7 @@
 
 How much faster is zero-copy deserialization when a telemetry pipeline encodes and reads thousands of metrics and logs per batch? What does that speed cost in wire size, buffer verification, and allocator behavior?
 
-This benchmark compares [Protocol Buffers](https://protobuf.dev/) and [FlatBuffers](https://flatbuffers.dev/) in C++20 on one telemetry data model. It runs four batch sizes ranging from Tiny (1 metric, 0 logs) to Large (1,000 metrics, 5,000 logs). Google Benchmark records median CPU times for every case. Linux `perf` CPU profiles, glibc `malloc` allocation counts, `strace` syscall traces, and Valgrind Massif heap profiles show *why* each format wins or loses.
+This benchmark compares [Protocol Buffers](https://protobuf.dev/) and [FlatBuffers](https://flatbuffers.dev/) in C++ on one telemetry data model. It runs four batch sizes ranging from Tiny (1 metric, 0 logs) to Large (1,000 metrics, 5,000 logs). Google Benchmark records median CPU times for every case. Linux `perf` CPU profiles, glibc `malloc` allocation counts, `strace` syscall traces, and Valgrind Massif heap profiles show *why* each format wins or loses.
 
 ## What this benchmark measures
 
@@ -10,7 +10,7 @@ This benchmark compares [Protocol Buffers](https://protobuf.dev/) and [FlatBuffe
 - **Protobuf arena allocation:** pre-allocating one shared memory region (`google::protobuf::Arena`) for all objects in a batch, then freeing it in one step instead of calling `malloc` and `free` for every nested field.
 - **FlatBuffers presized builder:** initializing the FlatBuffers builder with the expected buffer size upfront so it does not repeatedly reallocate and grow as fields are written.
 - **Full read vs. partial read:** a full read traverses every metric, log, string, and attribute in the batch. A partial read pulls only the batch ID and the first metric value.
-- **Trusted vs. untrusted input:** trusted input comes from a source you control (such as your own process or internal storage), so FlatBuffers can read the buffer directly. Untrusted input arrives over a network from an external sender and could be malformed or maliciously crafted, so FlatBuffers needs to run its buffer verifier to check offsets and bounds before reading.
+- **Trusted vs. untrusted input:** trusted input comes from an internal, controlled source (such as the same process or internal storage), so FlatBuffers can read the buffer directly. Untrusted input arrives over a network from an external sender and could be malformed or maliciously crafted, so FlatBuffers needs to run its buffer verifier to check offsets and bounds before reading.
 
 ## Results
 
@@ -36,7 +36,7 @@ For an untrusted network payload, FlatBuffers needs to run its buffer verifier o
 
 ### Two surprises profiling uncovered
 
-1. Allocation profiling flagged 6,005 heap allocations per Large FlatBuffers encode where the format itself only needed a few. Our encoder was constructing a fresh `std::vector` of attribute offsets for every metric and log. Reusing one cleared vector dropped presized allocations from **6,005 to 6** and cut FlatBuffers encode time by **8 to 15%** across Small, Medium, and Large with byte-identical output.
+1. Allocation profiling flagged 6,005 heap allocations per Large FlatBuffers encode where the format itself only needed a few. The benchmark encoder was constructing a fresh `std::vector` of attribute offsets for every metric and log. Reusing one cleared vector dropped presized allocations from **6,005 to 6** and cut FlatBuffers encode time by **8 to 15%** across Small, Medium, and Large with byte-identical output.
 2. The default FlatBuffers builder grows to ~600 KB and frees its buffer after every Large encode. Under glibc defaults, the allocator returns that memory to the kernel each time and faults it back in on the next encode. That causes ~6 `brk` syscalls and 412 page faults, which adds ~0.64 ms of kernel time. Presizing the builder eliminates buffer growth and page faults. Large encode then holds steady at **0.66 ms** (see [glibc allocator effect](docs/results.md#why-default-flatbuffers-slows-down-at-large-glibc-allocator-effect)).
 
 ![Payload size ratio and FlatBuffers encoder fix speedup](results/payload_and_fix.png)

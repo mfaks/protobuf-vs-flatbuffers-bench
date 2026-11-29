@@ -93,7 +93,7 @@ Linux `perf` sampled four Large cases at 999 Hz with DWARF call stacks. The repo
 
 ### FlatBuffers encoder fix (profiling win)
 
-Initial allocation profiling revealed 6,005 heap allocations per Large FlatBuffers encode. FlatBuffers itself needs only a handful. Our encoder was constructing a fresh `std::vector` of attribute offsets for every metric and log. Reusing one cleared vector dropped presized allocations from 6,005 to 6. That cut encode time by 8 to 15% across Small, Medium, and Large with byte-identical output. Pre-fix timings are in `results/benchmarks-20261128-035300.json`.
+Initial allocation profiling revealed 6,005 heap allocations per Large FlatBuffers encode. FlatBuffers itself needs only a handful. The benchmark encoder was constructing a fresh `std::vector` of attribute offsets for every metric and log. Reusing one cleared vector dropped presized allocations from 6,005 to 6. That cut encode time by 8 to 15% across Small, Medium, and Large with byte-identical output. Pre-fix timings are in `results/benchmarks-20261128-035300.json`.
 
 | Workload | FlatBuffers before | after | FlatBuffers (presized) before | after |
 | :--- | ---: | ---: | ---: | ---: |
