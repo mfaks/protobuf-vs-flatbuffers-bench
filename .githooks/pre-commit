@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+cd "$(dirname "$0")/.."
+
+if [ -x "./build/telemetry_benchmark" ]; then
+    echo "Running correctness checks..."
+    ./build/telemetry_benchmark
+else
+    echo "Note: ./build/telemetry_benchmark not built; run 'sh scripts/run_all.sh checks' to verify."
+fi
