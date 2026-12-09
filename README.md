@@ -1,20 +1,16 @@
 # Protocol Buffers vs. FlatBuffers Benchmark
 
-[Protocol Buffers](https://protobuf.dev/) (Protobuf) and [FlatBuffers](https://flatbuffers.dev/) are two binary data serialization formats developed by Google to quickly transmit data over a network.
+[Protocol Buffers](https://protobuf.dev/) (Protobuf) and [FlatBuffers](https://flatbuffers.dev/) are two binary serialization formats from Google that make opposite trade-offs. Protobuf encodes data compactly using field tags. That keeps payloads small, but applications have to parse the message into heap-allocated objects before reading it. FlatBuffers stores data in an aligned binary buffer using vtables and relative offsets. Applications can read fields straight from the raw buffer with zero allocations, though payloads are larger and buffers have to be built bottom-up and stay immutable.
 
-Protobuf uses field tags to serialize structured data for things like Remote Procedure Calls (RPCs). Applications need to deserialize the data by parsing the message into memory objects before reading, which adds CPU and memory overhead from frequent heap allocations for each object. It is commonly used in microservices and [gRPC](https://grpc.io/) APIs.
-
-FlatBuffers was later developed to transfer data without the CPU, allocation, and garbage collection overhead from Protobuf. FlatBuffers lays out data in a flat binary buffer using vtables and relative offsets which allows applications to read fields directly from the raw buffer at the cost of a larger payload size. This is useful for applications with strict latency or memory requirements such as mobile apps, embedded/IoT devices, and high-throughput data pipelines.
-
-Both Protobuf and FlatBuffers are binary serialization formats, but they target different use cases. This project measures the latency, payload size, and memory behavior of both formats in C++ using synthetically generated telemetry batches across four sizes, from 1 to 6,000 records. Latency and payload size were measured with Google Benchmark. CPU hotspots were profiled with Linux `perf`, heap allocation counts for each encode and read with glibc `malloc` probes, memory syscalls with `strace`, and peak heap memory during serialization with Valgrind Massif.
+This project benchmarks latency, payload size, and memory behavior for both formats in C++ on synthetic telemetry batches from 1 to 6,000 records. Latency and payload size were measured with Google Benchmark. CPU hotspots were profiled with Linux `perf`, heap allocation counts with glibc `malloc` probes, memory syscalls with `strace`, and peak heap memory with Valgrind Massif.
 
 ## Results
 
-Compared to Protobuf, which needs to parse and validate an entire message before reading, FlatBuffers reads directly from memory and can access trusted data right away. Across all four batch sizes between 1 and 6,000 records, FlatBuffers reads **11–14× faster** than Protobuf when the input is trusted. If the input is untrusted, FlatBuffers has to run a verifier first to check that all offsets stay in bounds, but still reads **5–8× faster**. In both cases, FlatBuffers reads use **zero heap allocations**, and trusted partial reads take **3.56 ns** even on the largest batch compared to **2,084 µs** for Protobuf.
+Across all four batch sizes between 1 and 6,000 records, FlatBuffers reads **11–14× faster** than default Protobuf on trusted input. On untrusted input, FlatBuffers runs a verifier first to check that all offsets stay in bounds and still reads **5–8× faster**. In both cases, FlatBuffers reads use **zero heap allocations**. Trusted partial reads take **3.56 ns** even on the largest batch compared to **2,084 µs** for Protobuf, which parses the full message first.
 
-Because of the massive CPU and memory overhead caused by heap allocations when parsing Protobuf messages, Google built [Protobuf Arenas](https://protobuf.dev/reference/cpp/arenas/) to allocate messages in larger blocks of memory and avoid constant calls to `malloc` and `free`. I found using `google::protobuf::Arena` on the largest batch reduces Protobuf's allocations by **88%** and cuts read and encode latency by about half. Even with arenas, FlatBuffers still has **6–11×** lower read latency on trusted input and **3.4–5×** lower on untrusted input. Protobuf also produces **~2× smaller** serialized payloads than FlatBuffers, and with arenas it serializes the largest batch in **650.5 µs**, matching FlatBuffers at **660.2 µs** even when its buffer is sized up front (presized).
+I found using [`google::protobuf::Arena`](https://protobuf.dev/reference/cpp/arenas/) on the largest batch cuts Protobuf's allocations by **88%** and cuts read and encode latency roughly in half. Even with arenas, FlatBuffers still reads **6–11×** faster on trusted input and **3.4–5×** faster on untrusted input. Protobuf produces **~2× smaller** payloads, and with arenas it serializes the largest batch in **651 µs**. That matches presized FlatBuffers at **660 µs**.
 
-Median results for the largest batch (6,000 records: 1,000 metrics and 5,000 logs), timed with Google Benchmark (5 runs, less than 1.1% coefficient of variation) and counted for heap allocations with glibc `malloc` probes on an AWS EC2 `c7g.xlarge` (Graviton3, GCC 13.3 `-O3`). For scale, 6,000 records is close to the [OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector/tree/main/processor/batchprocessor) default batch size of 8,192 items, serializing to 306 KB in Protobuf (about a 5-page PDF or web-resolution JPEG) and 624 KB in FlatBuffers:
+Median results for the largest batch (6,000 records: 1,000 metrics and 5,000 logs), timed with Google Benchmark (5 runs, less than 1.1% coefficient of variation) on an AWS EC2 `c7g.xlarge` (Graviton3, GCC 13.3 `-O3`). For scale, 6,000 records is close to the [OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector/tree/main/processor/batchprocessor) default batch size of 8,192 items. It serializes to 306 KB in Protobuf and 624 KB in FlatBuffers:
 
 ![Animated read-latency comparison: FlatBuffers reads 6,000 records up to 14x faster than Protobuf](results/latency_balls.svg)
 
@@ -26,7 +22,7 @@ Median results for the largest batch (6,000 records: 1,000 metrics and 5,000 log
 | **Partial read latency** | 2,084 µs | 1,008 µs | **3.56 ns** | — |
 | **Read heap allocs** | 34,023 | 4,054 | **0** | **0** |
 
-*Untrusted reads run FlatBuffers' verifier across the entire buffer to check that all offsets stay in bounds, so an untrusted partial read cannot skip the rest of the payload; splitting out a separate routing header would break schema consistency with Protobuf.*
+*Untrusted reads run FlatBuffers' verifier across the entire buffer to check bounds, so an untrusted partial read cannot skip the rest of the payload. Splitting out a separate routing header would break schema consistency with Protobuf. Protobuf arena reads still make 4,054 heap allocations mostly because 4,000 log messages exceed `libstdc++`'s 15-byte small-string optimization and allocate their string buffers on the heap.*
 
 **Serialization**
 
@@ -36,30 +32,29 @@ Median results for the largest batch (6,000 records: 1,000 metrics and 5,000 log
 | **Serialization heap allocs** | 34,024 | 4,055 | 21 | **6** |
 | **Payload size** | **306 KB** | **306 KB** | 624 KB | 624 KB |
 
-*`FlatBuffers (default)` starts with a 1 KB buffer and grows it repeatedly during serialization; `FlatBuffers (presized)` allocates the final ~624 KB buffer up front, avoiding resizes and OS page faults.*
+*`FlatBuffers (default)` starts with a 1 KB buffer and grows it repeatedly during serialization. `FlatBuffers (presized)` allocates the ~624 KB buffer up front to avoid repeated resizes and OS page faults.*
 
 ## CPU and Memory Profiling
 
-- **Where Protobuf spends CPU time:** Linux `perf` shows default Protobuf spending at least **60%** of serialization time and **48%** of read time inside `malloc` and `free`, with only **4.5%** spent actually reading fields. Using `Arena` cuts allocations by 88% (`34,024` down to `4,055`) and cuts latency roughly in half.
-- **Peak memory usage during serialization:** Valgrind Massif measured similar peak heap usage on 6,000 records, at **3,357 KiB** for Protobuf and **2,978 KiB** for FlatBuffers including the input batch. It should be noted that Protobuf's slowdown came from calling `malloc` and `free` over 34,000 times and not from holding much more memory at once.
-- **Cost of verifying untrusted buffers:** Checking an untrusted FlatBuffers buffer accounts for **42.5%** of CPU time increasing a 6,000 record read latency from `155 µs` to `272 µs`. Even with that check though untrusted FlatBuffers reads are **5–8×** faster than default Protobuf (**3.4–5×** faster with arenas).
+- **Where Protobuf spends CPU time:** Linux `perf` shows default Protobuf spending at least **60%** of serialization time and **48%** of read time inside `malloc` and `free`, with only **4.5%** spent actually reading fields. With `Arena`, `malloc` and `free` drop to **16%** of encode time, leaving string copies (**11%**) and UTF-8 validation (**11%**) as the next biggest costs.
+- **Peak memory usage during serialization:** Valgrind Massif (Debug build, including the input batch and harness) measured similar peak heap usage on 6,000 records at **3,357 KiB** for Protobuf and **2,978 KiB** for FlatBuffers. Protobuf's slowdown came from calling `malloc` and `free` over 34,000 times and not from holding much more memory at once.
+- **Cost of verifying untrusted buffers:** Checking an untrusted FlatBuffers buffer accounts for **42.5%** of CPU time and raises 6,000-record read latency from `155 µs` to `272 µs`.
 - **Profiling caught a 6,000-allocation bug in the FlatBuffers serializer:** Early `malloc` probes exposed **6,005** heap allocations per 6,000-record serialization because a temporary `std::vector` was created inside the loop for every metric and log. Reusing one cleared vector dropped presized allocations from `6,005` to **6** and cut serialization latency by **8–15%** with identical output bytes.
-- **Why presizing FlatBuffers cuts latency almost in half:** Presizing drops 6,000-record serialization latency from `1,170 µs` to `660 µs`. Without presizing, FlatBuffers grows and frees its ~624 KB buffer on every batch. `strace` showed Linux's `glibc` allocator returning that memory to the OS and then reclaiming it on every run. That triggered about 6 `brk` system calls and 412 page faults per batch and added ~0.64 ms of kernel overhead. Sizing the buffer up front eliminates those page faults; see the [allocator notes](docs/results.md#glibc-allocator-effect-on-large-flatbuffers-encode) for the full logs.
+- **Why default FlatBuffers encode is slower on Linux `glibc`:** Presizing drops 6,000-record serialization latency from `1,170 µs` to `660 µs`, but the gap comes from `glibc`'s allocator behavior. On the grow-and-free pattern of the default builder, `strace` showed `glibc` returning memory to the OS and reclaiming it on every batch (~6 `brk` syscalls and 412 page faults, adding ~0.64 ms of kernel overhead). Raising `glibc`'s `mmap_threshold` and `trim_threshold` brings default encode down to `680 µs`. Sizing the buffer up front or reusing a `FlatBufferBuilder` via `Clear()` avoids those page faults under default settings. See the [allocator notes](docs/results.md#glibc-allocator-effect-on-large-flatbuffers-encode) for the full logs.
 
 ## Limitations
 
-- The benchmark uses deterministic synthetic batches with short strings and small integers. Production logs with longer text would narrow FlatBuffers' ~2× size overhead because both formats store raw string bytes the same way, leaving FlatBuffers' per-field metadata as a smaller share of the payload.
+- The benchmark uses synthetic batches with short strings, small integers, and no compression. Real logs with longer text or network compression (such as `zstd` or `gzip`) would narrow FlatBuffers' ~2× size overhead because raw string bytes take the same space in both formats and padding compresses well. In compressed pipelines, compression CPU cost can also outweigh serialization differences.
+- Each encode creates a fresh Protobuf `Arena` or `FlatBufferBuilder` instead of reusing them across batches, and the FlatBuffers encoder copies its finished buffer into a `std::string`. Production services typically reuse builders and arenas and send FlatBuffers' raw buffer directly, which would lower serialization latency for both formats.
+- Proto3 validates UTF-8 on every `string` field during encode and parse (4–11% of CPU time in these runs). FlatBuffers' verifier checks buffer bounds and string terminators but does not validate UTF-8, so Protobuf is doing extra work that FlatBuffers skips.
 - All timings are single-threaded CPU measurements on a warm cache, collected on one ARM64 Linux machine running `glibc 2.39` and GCC 13.3. Multithreaded workloads or another allocator such as `jemalloc` or `mimalloc` would change both default Protobuf's allocation cost and the OS page-fault overhead seen on default FlatBuffers.
-- Valgrind Massif and Memcheck ran before the FlatBuffers vector-reuse fix. Because the temporary vector held one element per loop iteration and was freed right away, peak heap usage barely changed, and post-fix allocation counts were re-measured with `malloc` probes.
 
-## Conclusion
+## Trade-offs and Recommendations
 
-Both Protobuf and FlatBuffers have their use cases depending on whether a workload is bounded by wire size or by read latency and allocator overhead.
+- **Protobuf:** best when payload size, network bandwidth, or storage costs matter most and full-message parsing overhead is acceptable. In C++, using `Arena` cuts most of the heap allocation cost.
+- **FlatBuffers:** best when low read latency, partial-field access without unpacking the full message, or zero-allocation reads matter most. You trade that for larger uncompressed payloads, immutable bottom-up construction, and reusing or presizing buffers on `glibc`.
 
-- **Protobuf:** best when payload size, network bandwidth, or storage costs matter most. Also useful when the overhead from parsing a full message is acceptable especially when `Arena` can be used in C++ to reduce the heap allocation overhead.
-- **FlatBuffers:** best when low read latency, partial-field access without unpacking the full message, or zero-allocation reads matter the most, as long as larger payloads and presized buffers are acceptable.
-
-## Setup and full data
+## Setup and Full Data
 
 Requires CMake 3.28+, Git, C++20, and `protoc` (`brew install cmake git protobuf` on macOS; `sh scripts/setup_ubuntu.sh` on Ubuntu 24.04).
 
